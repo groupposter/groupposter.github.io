@@ -20,7 +20,7 @@
 <!-- 把这个页面放到公开网址上（见《发布步骤.md》）。 -->
 
 <h1>隐私政策</h1>
-<p class="meta">群发助手（Chrome 扩展） · 生效日期：2026 年 11 月 26 日</p>
+<p class="meta">群发助手（Chrome 扩展） · 生效日期：2026 年 11 月 29 日</p>
 <p class="lang"><a href="#zh">中文</a><a href="#en">English</a></p>
 
 <section id="zh">
@@ -30,20 +30,21 @@
 <p>你的数据只保存在你自己的电脑上。开发者收不到你的群组、帖子、图片、视频、日志或账号信息，也不做任何统计或追踪。</p>
 
 <h2>扩展保存的数据</h2>
-<p>以下数据保存在你电脑上 Chrome 的扩展本地存储（chrome.storage.local）里，只供扩展自己使用：</p>
+<p>以下数据保存在你电脑上 Chrome 的扩展本地存储（chrome.storage.local；视频放在扩展自己的 IndexedDB 里）里，只供扩展自己使用：</p>
 <ul>
   <li>你添加的群组链接和群组名称，以及每个群上次发送的时间和结果；</li>
-  <li>你写的帖子文字和添加的图片、视频；</li>
+  <li>你写的帖子文字和添加的图片、视频，以及你存的帖子列表；</li>
   <li>定时排程（时间规则和对应的帖子内容）；</li>
-  <li>设置（等待时间、每日上限、测试模式、界面语言）；</li>
+  <li>"跟进"记录：你开了自动顶帖或第一条留言的帖子，记下它在哪个群、帖子链接、帖子第一行文字和下次要做的时间，用来认出你自己的帖子；</li>
+  <li>设置（等待时间、每日上限、测试模式、循环发送、界面语言和外观）；</li>
   <li>运行日志（最近 300 条）。</li>
 </ul>
 <p>这些数据不会上传到开发者或任何第三方的服务器。</p>
 
 <h2>扩展在 Facebook 页面上做什么</h2>
 <ul>
-  <li><strong>只在你开始操作时运行</strong>：只有在你开始发帖任务、某个排程到时间，或者点"识别已加入的群组"时，扩展才会打开 facebook.com 的页面。</li>
-  <li><strong>做什么</strong>：在页面里填入你写好的内容并点"发布"，或者读取"你的群组"页面上的群组链接和名称。</li>
+  <li><strong>只在你设定的时候运行</strong>：只有在你开始发帖任务、某个排程到时间、你开的自动顶帖或第一条留言到时间，或者点"识别已加入的群组"时，扩展才会打开 facebook.com 的页面。</li>
+  <li><strong>做什么</strong>：在页面里填入你写好的内容并点"发布"；在你自己的帖子下面留下你写好的留言（第一条留言、自动顶帖），为此会打开你自己的帖子或群里的"你的内容"页面，找出你的帖子和它的链接；或者读取"你的群组"页面上的群组链接和名称。扩展只在你自己的帖子下面留言。</li>
   <li><strong>在哪里处理</strong>：全部在你自己的浏览器里完成。扩展用的是你在 Chrome 里已经登录的 Facebook 账号，不会读取、保存或传送你的密码。</li>
   <li><strong>不会碰的内容</strong>：扩展不会读取你的私信、好友列表或其他个人资料。</li>
 </ul>
@@ -64,7 +65,8 @@
 </ul>
 
 <h2>删除数据</h2>
-<p>你可以在控制面板里删除群组、清除结果、清空日志、删除排程。卸载扩展时，Chrome 会删除扩展保存的全部数据。</p>
+<p>你可以在控制面板里删除群组、清除结果、清空日志、删除排程、帖子列表和跟进记录。卸载扩展时，Chrome 会删除扩展保存的全部数据。</p>
+<p>"备份"功能会把上面的数据（不含视频）存成一个文件，下载到你自己的电脑；这个文件不会上传到任何地方，由你自己保管。</p>
 
 <h2>儿童</h2>
 <p>本扩展不面向 13 岁以下儿童，也不会有意收集儿童的数据。</p>
@@ -83,7 +85,7 @@
 
 <section id="en" lang="en">
 <h1>Privacy Policy</h1>
-<p class="meta">Group Poster (Chrome extension) · Effective date: November 26, 2026</p>
+<p class="meta">Group Poster (Chrome extension) · Effective date: November 29, 2026</p>
 
 <p>Group Poster is a Chrome extension that helps you publish posts you wrote yourself to Facebook groups you have joined, at the times and intervals you choose. This policy explains what data the extension handles and how.</p>
 
@@ -91,20 +93,21 @@
 <p>Your data stays on your own computer. The developer never receives your groups, posts, images, videos, logs or account details, and the extension does no analytics or tracking.</p>
 
 <h2>Data the extension stores</h2>
-<p>The following is kept in Chrome's local extension storage (chrome.storage.local) on your computer and used only by the extension:</p>
+<p>The following is kept in Chrome's local extension storage (chrome.storage.local; videos are kept in the extension's own IndexedDB) on your computer and used only by the extension:</p>
 <ul>
   <li>the group links and names you add, and when each group was last posted to and with what result;</li>
-  <li>the post text, images and videos you add;</li>
+  <li>the post text, images and videos you add, and the post lists you save;</li>
   <li>your schedules (time rules and their post content);</li>
-  <li>your settings (wait times, daily limit, test mode, interface language);</li>
+  <li>follow-up records for posts where you turned on auto-bump or a first comment: which group, the post link, the post's first line and when to act next, used to recognise your own post;</li>
+  <li>your settings (wait times, daily limit, test mode, repeat sending, interface language and appearance);</li>
   <li>a log of the last 300 events.</li>
 </ul>
 <p>None of this is uploaded to the developer or to any third party.</p>
 
 <h2>What the extension does on Facebook pages</h2>
 <ul>
-  <li><strong>Only when you act</strong>: the extension opens facebook.com pages only when you start a posting task, when one of your schedules is due, or when you click "Find my groups".</li>
-  <li><strong>What it does there</strong>: it fills in your post and clicks "Post", or reads the group links and names on your "Your groups" page.</li>
+  <li><strong>Only when you set it up</strong>: the extension opens facebook.com pages only when you start a posting task, when one of your schedules is due, when an auto-bump or first comment you turned on is due, or when you click "Find my groups".</li>
+  <li><strong>What it does there</strong>: it fills in your post and clicks "Post"; it adds the comments you wrote (first comment, auto-bump) under your own posts, opening your own post or the group's "Your content" page to find your post and its link; or it reads the group links and names on your "Your groups" page. It only comments under your own posts.</li>
   <li><strong>Where it happens</strong>: everything runs inside your own browser, using the Facebook account you are already logged in to in Chrome. The extension never reads, stores or transmits your password.</li>
   <li><strong>What it doesn't touch</strong>: it does not read your messages, friends list or other profile information.</li>
 </ul>
@@ -125,7 +128,8 @@
 </ul>
 
 <h2>Deleting your data</h2>
-<p>You can delete groups, clear results, clear the log and delete schedules in the dashboard. Uninstalling the extension makes Chrome delete all of its stored data.</p>
+<p>You can delete groups, clear results, clear the log, and delete schedules, post lists and follow-ups in the dashboard. Uninstalling the extension makes Chrome delete all of its stored data.</p>
+<p>The "Backup" feature saves the data above (without videos) as a file downloaded to your own computer. The file is not uploaded anywhere; you keep it yourself.</p>
 
 <h2>Children</h2>
 <p>The extension is not directed at children under 13 and does not knowingly collect their data.</p>
