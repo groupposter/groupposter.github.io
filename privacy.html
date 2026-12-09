@@ -20,14 +20,14 @@
 <!-- 把这个页面放到公开网址上（见《发布步骤.md》）。 -->
 
 <h1>隐私政策</h1>
-<p class="meta">群发助手（Chrome 扩展） · 生效日期：2026 年 12 月 6 日</p>
+<p class="meta">群发助手（Chrome 扩展） · 生效日期：2026 年 12 月 10 日</p>
 <p class="lang"><a href="#zh">中文</a><a href="#en">English</a></p>
 
 <section id="zh">
 <p>群发助手是一个 Chrome 扩展，帮助用户把自己写好的帖子，按自己设定的时间和间隔，发到自己已经加入的 Facebook 群组，也可以把自己发过的帖子从群里删掉。本政策说明扩展处理哪些数据，以及如何处理。</p>
 
 <h2>一句话总结</h2>
-<p>你的数据只保存在你自己的电脑上。开发者收不到你的群组、帖子、图片、视频、日志或账号信息，也不做任何统计或追踪。例外只有两个：你自己按"意见反馈"的"发送"时，开发者会收到你写的内容；你自己登记早期用户时，开发者会收到你留的邮箱。</p>
+<p>你的数据只保存在你自己的电脑上。开发者收不到你的群组、帖子、图片、视频、日志或账号信息，也不做任何使用统计或追踪（"发帖统计"页面只在你自己的电脑上算）。例外只有两个：你自己按"意见反馈"的"发送"时，开发者会收到你写的内容；你自己登记早期用户时，开发者会收到你留的邮箱。</p>
 
 <h2>扩展保存的数据</h2>
 <p>以下数据保存在你电脑上 Chrome 的扩展本地存储（chrome.storage.local；视频放在扩展自己的 IndexedDB 里）里，只供扩展自己使用：</p>
@@ -43,13 +43,15 @@
   <li>设置（等待时间、每日上限、循环发送、界面语言和外观）；</li>
   <li>第一次安装扩展的日期，用来在推出专业版时认出早期用户；</li>
   <li>如果你登记了早期用户：你留的邮箱、登记的时间，以及一个随机生成的安装编号（不含任何个人资料，只用来在你改邮箱时找到原来那一笔）；</li>
+  <li>发帖统计：最近 90 天每次发帖、顶帖、补发首条评论、自动删除的时间和结果（在哪个群、帖子第一行文字、帖子链接），以及累计数字，只用来在"发帖统计"页面显示，你按"导出 Excel"时存成文件下载到你的电脑；</li>
+  <li>Facebook 的界面语言（例如 English、中文），用来在扩展认不得这个语言时提醒你；</li>
   <li>运行日志（最近 300 条）。</li>
 </ul>
 <p>这些数据不会上传到开发者或任何第三方的服务器。</p>
 
 <h2>扩展在 Facebook 页面上做什么</h2>
 <ul>
-  <li><strong>只在你设定的时候运行</strong>：只有在你开始发帖任务、某个定时发帖到时间、你开的自动顶帖或第一条留言到时间、你要求删除帖子或设好的自动删除到时间、你开始清理旧帖子，或者点"识别已加入的群组"时，扩展才会打开 facebook.com 的页面。你打开控制面板时，扩展会在后台读一次 Facebook 首页（不开窗口，几分钟最多一次），只用来看现在登录的是哪个账号。你自己打开 facebook.com 时，扩展只会读一下现在登录的是哪个账号（编号、名字、头像，以及可以切换的其他身份），不做别的。</li>
+  <li><strong>只在你设定的时候运行</strong>：只有在你开始发帖任务、某个定时发帖到时间、你开的自动顶帖或第一条留言到时间、你要求删除帖子或设好的自动删除到时间、你开始清理旧帖子，或者点"识别已加入的群组"时，扩展才会打开 facebook.com 的页面。你打开控制面板时，扩展会在后台读一次 Facebook 首页（不开窗口，几分钟最多一次），只用来看现在登录的是哪个账号。你自己打开 facebook.com 时，扩展只会读一下现在登录的是哪个账号（编号、名字、头像，以及可以切换的其他身份）和 Facebook 的界面语言，不做别的。</li>
   <li><strong>做什么</strong>：在页面里填入你写好的内容并点"发布"；在你自己的帖子下面留下你写好的留言（第一条留言、自动顶帖），为此会打开你自己的帖子或群里的"你的内容"页面，找出你的帖子和它的链接；或者读取"你的群组"页面上的群组链接和名称。扩展只在你自己的帖子下面留言。</li>
   <li><strong>删除你自己的帖子</strong>：只在你要求时（或你设好的自动删除到时间时），打开你自己的帖子，或群里的"你的内容""待审核"页面（这两页只显示你自己的帖子），找出帖子后按 Facebook 自己的"删除"并确认，删完再打开一次确认帖子真的没了。清理旧帖子时，扩展先在这些页面上把你的帖子找出来给你看，你勾选并确认后才会删除。扩展不会删除或改动别人的帖子。</li>
   <li><strong>让页面照常加载</strong>：扩展自己打开来找帖子、删帖子的窗口被别的窗口挡住时，Facebook 会停止加载后面的帖子。扩展在这些页面上告诉页面"一直看得见"，让它照常加载。只对扩展自己开的窗口有效，你自己打开的页面不受影响。</li>
@@ -96,12 +98,12 @@
 
 <section id="en" lang="en">
 <h1>Privacy Policy</h1>
-<p class="meta">Group Poster (Chrome extension) · Effective date: December 6, 2026</p>
+<p class="meta">Group Poster (Chrome extension) · Effective date: December 10, 2026</p>
 
 <p>Group Poster is a Chrome extension that helps you publish posts you wrote yourself to Facebook groups you have joined, at the times and intervals you choose, and delete your own posts from those groups. This policy explains what data the extension handles and how.</p>
 
 <h2>In short</h2>
-<p>Your data stays on your own computer. The developer never receives your groups, posts, images, videos, logs or account details, and the extension does no analytics or tracking. There are only two exceptions: when you press "Send" in Feedback, the developer receives what you wrote; and when you register as an early user, the developer receives the email address you enter.</p>
+<p>Your data stays on your own computer. The developer never receives your groups, posts, images, videos, logs or account details, and the extension does no analytics or tracking (the Post stats page is worked out only on your own computer). There are only two exceptions: when you press "Send" in Feedback, the developer receives what you wrote; and when you register as an early user, the developer receives the email address you enter.</p>
 
 <h2>Data the extension stores</h2>
 <p>The following is kept in Chrome's local extension storage (chrome.storage.local; videos are kept in the extension's own IndexedDB) on your computer and used only by the extension:</p>
@@ -117,13 +119,15 @@
   <li>your settings (wait times, daily limit, repeat sending, interface language and appearance);</li>
   <li>the date you first installed the extension, used to recognise early users when Pro launches;</li>
   <li>if you registered as an early user: the email address you entered, when you registered, and a randomly generated install ID (it contains no personal information and is only used to find your earlier entry if you change your email);</li>
+  <li>post statistics: when and how each post, bump, first comment and auto-delete went in the last 90 days (which group, the post's first line, the post link), plus running totals, used only to show the Post stats page, and saved as a file on your computer when you press "Export to Excel";</li>
+  <li>Facebook's interface language (e.g. English, Chinese), used to remind you if it's a language the extension can't read;</li>
   <li>a log of the last 300 events.</li>
 </ul>
 <p>None of this is uploaded to the developer or to any third party.</p>
 
 <h2>What the extension does on Facebook pages</h2>
 <ul>
-  <li><strong>Only when you set it up</strong>: the extension opens facebook.com pages only when you start a posting task, when one of your schedules is due, when an auto-bump or first comment you turned on is due, when you ask to delete your posts or an auto-delete you set is due, when you start cleaning up old posts, or when you click "Find my groups". When you open the dashboard, the extension reads the Facebook home page once in the background (no window, at most once every few minutes) only to see which account is logged in. When you open facebook.com yourself, the extension only reads which account is logged in (ID, name, profile picture, and the other identities you can switch to) and does nothing else.</li>
+  <li><strong>Only when you set it up</strong>: the extension opens facebook.com pages only when you start a posting task, when one of your schedules is due, when an auto-bump or first comment you turned on is due, when you ask to delete your posts or an auto-delete you set is due, when you start cleaning up old posts, or when you click "Find my groups". When you open the dashboard, the extension reads the Facebook home page once in the background (no window, at most once every few minutes) only to see which account is logged in. When you open facebook.com yourself, the extension only reads which account is logged in (ID, name, profile picture, and the other identities you can switch to) and Facebook's interface language, and does nothing else.</li>
   <li><strong>What it does there</strong>: it fills in your post and clicks "Post"; it adds the comments you wrote (first comment, auto-bump) under your own posts, opening your own post or the group's "Your content" page to find your post and its link; or it reads the group links and names on your "Your groups" page. It only comments under your own posts.</li>
   <li><strong>Deleting your own posts</strong>: only when you ask (or when an auto-delete you set is due), it opens your own post or the group's "Your content" / "Pending" pages (which show only your own posts), finds the post, uses Facebook's own "Delete" and confirms it, then opens it again to check it's really gone. When you clean up old posts, it first finds your posts on those pages and shows them to you; nothing is deleted until you tick them and confirm. It never deletes or changes other people's posts.</li>
   <li><strong>Keeping the page loading</strong>: when a window the extension opened to find or delete posts is covered by another window, Facebook stops loading more posts. On those pages the extension tells the page it is still visible so it keeps loading. This only applies to the extension's own windows; pages you open yourself are not affected.</li>
