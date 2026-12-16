@@ -341,7 +341,7 @@
     <p class="lead" data-t="lead">勾选你的 Facebook 群组，按开始。PostDing 一个一个群帮你发，每个群之间随机等几分钟。你去忙生意，它在后台慢慢发完。</p>
     <div class="ctas">
       <a class="btn btn-lime install" href="#" target="_blank" rel="noopener"><svg><use href="#i-plus"/></svg><span data-t="install">免费添加到 Chrome</span></a>
-      <a class="btn btn-line" href="#video"><svg><use href="#i-play"/></svg><span data-t="watch">看 45 秒示范</span></a>
+      <a class="btn btn-line" href="#video"><svg><use href="#i-play"/></svg><span data-t="watch">看 40 秒示范</span></a>
     </div>
     <div class="pc-note"><b data-t="pcTitle">要在电脑上安装</b><br><span data-t="pcBody">扩展只能装在电脑的 Chrome（Windows 或 Mac）。按上面的按钮复制链接，传给自己，到电脑上打开就好。</span></div>
     <p class="trust" data-t="trust">不用注册。资料只存在你的电脑。中文、English、Bahasa Melayu。</p>
@@ -392,12 +392,12 @@
   <section class="wrap video" id="video">
     <div class="video-grid">
       <div>
-        <h2 data-t="videoT">45 秒看完怎么用</h2>
+        <h2 data-t="videoT">40 秒看完怎么用</h2>
         <p class="intro" data-t="videoS">从找出群组、写帖子、勾选群组，到一个个发出去。</p>
       </div>
       <div class="screen">
-        <video class="wide" src="media/demo-wide.mp4" poster="media/poster-wide.jpg" muted loop playsinline controls preload="none" aria-label="PostDing 操作示范"></video>
-        <video class="tall" src="media/demo-tall.mp4" poster="media/poster-tall.jpg" muted loop playsinline controls preload="none" aria-label="PostDing 操作示范"></video>
+        <video class="wide" data-vid="wide" src="media/demo-zh-wide.mp4" poster="media/poster-zh-wide.jpg" muted loop playsinline controls preload="none" aria-label="PostDing 操作示范"></video>
+        <video class="tall" data-vid="tall" src="media/demo-zh-tall.mp4" poster="media/poster-zh-tall.jpg" muted loop playsinline controls preload="none" aria-label="PostDing 操作示范"></video>
       </div>
     </div>
     <ol class="steps">
@@ -524,7 +524,7 @@ const L = {
     name: 'PostDing', navFeat: 'Features', navPrice: 'Pricing', navFaq: 'Questions', installShort: 'Add free',
     h1a: 'Write once.', h1b: 'Post to every group.',
     lead: 'Tick your Facebook groups and press start. PostDing posts to them one by one, waiting a few random minutes between groups. You get on with your business while it works in the background.',
-    install: 'Add to Chrome, free', watch: 'Watch the 45-second demo',
+    install: 'Add to Chrome, free', watch: 'Watch the 40-second demo',
     pcTitle: 'Install it on a computer', pcBody: 'The extension only works in Chrome on a computer (Windows or Mac). Tap the button above to copy the link, send it to yourself and open it on your computer.',
     copy: 'Copy link for your computer', copied: 'Link copied. Open it in Chrome on your computer.',
     trust: 'No sign-up. Your data stays on your computer. 中文, English, Bahasa Melayu.',
@@ -541,7 +541,7 @@ const L = {
     f4t: 'Made a mistake? Delete it from every group at once', f4d: 'Wrong price, sold out? No need to hunt through every group. Posts from the last 30 days are in "My posts". Delete them in one go, and it checks again afterwards.',
     f4a: 'Delete the whole batch, or just some groups', f4b: 'Delete automatically after 7 days', f4c: 'Find and clean up older posts you made by hand',
     pro: 'Pro',
-    videoT: 'See how it works in 45 seconds', videoS: 'Finding groups, writing a post, ticking groups and posting one by one.',
+    videoT: 'See how it works in 40 seconds', videoS: 'Finding groups, writing a post, ticking groups and posting one by one.',
     s1t: 'Find your groups', s1d: "One click lists every group you've joined and sorts them by name, such as food, buy and sell, or Kuala Lumpur.",
     s2t: 'Write and pick groups', s2d: 'Write it once, with photos or a video. Tick the groups, or pick a whole category at once.',
     s3t: 'Press start', s3d: 'It opens each group, pastes and posts, waiting a random time in between. Try 1–2 groups the first time.',
@@ -581,7 +581,7 @@ const L = {
     name: 'PostDing', navFeat: 'Ciri', navPrice: 'Harga', navFaq: 'Soalan', installShort: 'Tambah percuma',
     h1a: 'Tulis sekali.', h1b: 'Hantar ke semua kumpulan.',
     lead: 'Tandakan kumpulan Facebook anda dan tekan mula. PostDing menyiar satu demi satu, dengan beberapa minit rawak antara kumpulan. Anda uruskan perniagaan, ia siapkan kerja di belakang.',
-    install: 'Tambah ke Chrome, percuma', watch: 'Tonton demo 45 saat',
+    install: 'Tambah ke Chrome, percuma', watch: 'Tonton demo 40 saat',
     pcTitle: 'Pasang di komputer', pcBody: 'Sambungan ini hanya untuk Chrome di komputer (Windows atau Mac). Tekan butang di atas untuk salin pautan, hantar kepada diri sendiri dan buka di komputer.',
     copy: 'Salin pautan untuk komputer', copied: 'Pautan disalin. Buka dengan Chrome di komputer anda.',
     trust: 'Tak perlu daftar. Data kekal dalam komputer anda. 中文, English, Bahasa Melayu.',
@@ -598,7 +598,7 @@ const L = {
     f4t: 'Tersilap? Padam dari semua kumpulan sekali gus', f4d: 'Harga salah atau stok habis? Tak perlu cari satu demi satu. Siaran 30 hari lepas ada dalam "Siaran saya". Padam sekali gus, dan ia semak semula selepas itu.',
     f4a: 'Padam semua, atau beberapa kumpulan sahaja', f4b: 'Padam automatik selepas 7 hari', f4c: 'Cari dan bersihkan siaran lama yang anda buat sendiri',
     pro: 'Pro',
-    videoT: 'Lihat cara guna dalam 45 saat', videoS: 'Cari kumpulan, tulis siaran, tandakan kumpulan dan hantar satu demi satu.',
+    videoT: 'Lihat cara guna dalam 40 saat', videoS: 'Cari kumpulan, tulis siaran, tandakan kumpulan dan hantar satu demi satu.',
     s1t: 'Cari kumpulan anda', s1d: 'Satu klik menyenaraikan semua kumpulan anda dan menyusunnya ikut nama, contohnya makanan, jual beli atau Kuala Lumpur.',
     s2t: 'Tulis dan pilih kumpulan', s2d: 'Tulis sekali, boleh tambah gambar atau video. Tandakan kumpulan, atau pilih satu kategori sekali gus.',
     s3t: 'Tekan mula', s3d: 'Ia buka setiap kumpulan, tampal dan siar, dengan jarak masa rawak. Kali pertama, cuba 1–2 kumpulan dahulu.',
@@ -693,6 +693,15 @@ function apply() {
   document.querySelectorAll('[data-t]').forEach((el) => { const v = d[el.dataset.t]; if (typeof v === 'string') el.innerHTML = v; });
   document.querySelectorAll('[data-t-alt]').forEach((el) => { const v = d[el.dataset.tAlt]; if (v) el.alt = v; });
   document.querySelectorAll('img[data-shot]').forEach((img) => { img.src = `media/shot-${img.dataset.shot}-${lang}.png`; });
+  // 示范视频跟着语言换；正在播的话换完接着播（从头开始）
+  document.querySelectorAll('video[data-vid]').forEach((v) => {
+    const src = `media/demo-${lang}-${v.dataset.vid}.mp4`;
+    if (v.getAttribute('src') === src) return;
+    const playing = !v.paused;
+    v.poster = `media/poster-${lang}-${v.dataset.vid}.jpg`;
+    v.src = src;
+    if (playing) v.play().catch(() => {});
+  });
   document.querySelectorAll('.langs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   document.getElementById('langNow').textContent = { zh: '中文', en: 'English', ms: 'Bahasa Melayu' }[lang];
   setBill(bill, false);
