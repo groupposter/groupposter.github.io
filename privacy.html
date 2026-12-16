@@ -65,6 +65,7 @@
 <h2>网络请求</h2>
 <ul>
   <li><strong>广告配置</strong>：扩展可能会定期从开发者的网址下载一个广告配置文件（纯数据，不是程序代码），用来在控制面板里显示广告。这个请求不附带任何关于你的信息。和访问任何网站一样，提供文件的服务器会看到你的 IP 地址。</li>
+  <li><strong>识别规则</strong>：扩展会定期从开发者的网址下载一个识别规则文件（纯数据，不是程序代码），里面是 Facebook 按钮和提示的不同说法，让扩展在 Facebook 改了用词后还认得出来。这个请求同样不附带任何关于你的信息。</li>
   <li><strong>广告和外部链接</strong>：控制面板里的广告和"请作者喝杯咖啡"等链接，只有在你点击时才会打开第三方网站。那些网站有各自的隐私政策。部分广告是推广链接（会标明"推广链接"），通过它购买时，开发者可能获得佣金。</li>
   <li><strong>意见反馈</strong>：只有你在"意见反馈"里按"发送"时，扩展才会把你写的内容、你选填的联系方式，以及你选择附上的问题报告（扩展版本、设置、群组和帖子列表的数量、最近的运行记录，记录里可能有群组名称和 Facebook 账号名字）发送到开发者的 Google Apps Script，再转寄到开发者的邮箱 grouppostersupport@gmail.com。这些只用来回复你和改进扩展，不会出售或分享给别人。</li>
   <li><strong>登记早期用户</strong>：只有你自己在控制面板里填上邮箱、按"登记"时，扩展才会把你的邮箱、第一次安装的日期、扩展版本、界面语言和上面说的安装编号发送到开发者的 Google Apps Script，记进开发者自己的 Google 表格。这些只用来在专业版推出时把早期用户的优惠码寄给你，不会出售或分享给别人，也不会拿去发广告。不登记也可以正常使用扩展的全部功能。</li>
@@ -144,6 +145,7 @@
 <h2>Network requests</h2>
 <ul>
   <li><strong>Ad configuration</strong>: the extension may periodically download an ad configuration file from the developer's website. The file is plain data, not program code, and is used to show ads in the dashboard. The request contains no information about you. As with any website, the server that provides the file can see your IP address.</li>
+  <li><strong>Recognition rules</strong>: the extension periodically downloads a recognition rules file from the developer's website. The file is plain data, not program code: it lists other wordings of Facebook buttons and notices, so the extension still recognises them after Facebook changes its wording. This request also contains no information about you.</li>
   <li><strong>Ads and outside links</strong>: ads and links such as "Buy the author a coffee" in the dashboard open third-party websites only when you click them. Those sites have their own privacy policies. Some ads are affiliate links and are labelled as such; the developer may earn a commission if you buy through them.</li>
   <li><strong>Feedback</strong>: only when you press "Send" in Feedback, the extension sends what you wrote, the contact details you chose to give, and the problem report if you chose to attach it (extension version, settings, number of groups and post lists, and recent activity, which may include group names and Facebook account names) to the developer's Google Apps Script, which forwards it to the developer's mailbox grouppostersupport@gmail.com. It is used only to reply to you and improve the extension, and is never sold or shared.</li>
   <li><strong>Early user registration</strong>: only when you enter your email in the dashboard and press "Register", the extension sends your email, the date you first installed it, the extension version, the interface language and the install ID mentioned above to the developer's Google Apps Script, which records them in the developer's own Google Sheet. They are used only to send you your early-user coupon code when Pro launches, and are never sold, shared or used for advertising. You can use every feature of the extension without registering.</li>
