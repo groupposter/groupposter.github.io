@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://postding.com/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postding.com/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://postding.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://postding.com/ms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://postding.com/"/>
+  </url>
+  <url>
+    <loc>https://postding.com/zh/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postding.com/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://postding.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://postding.com/ms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://postding.com/"/>
+  </url>
+  <url>
+    <loc>https://postding.com/ms/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postding.com/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://postding.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://postding.com/ms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://postding.com/"/>
+  </url>
+  <url><loc>https://postding.com/support.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://postding.com/privacy.html</loc><lastmod>2026-12-17</lastmod></url>
+</urlset>

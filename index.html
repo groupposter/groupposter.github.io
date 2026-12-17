@@ -1,15 +1,22 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="ms">
 <head>
 <meta charset="utf-8">
+<!-- 这个文件是 _dev/build-site.mjs 生成的，不要直接改：改 _dev/site/index.src.html -->
+<script>(function(){var q=new URLSearchParams(location.search).get('lang'),p={en:'/',zh:'/zh/',ms:'/ms/'};if(!p[q])return;try{localStorage.setItem('gp-lang',q);}catch(e){}if(p[q]!=="/ms/")location.replace(p[q]+location.hash);})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PostDing · 写一次，发遍你所有的 Facebook 群组</title>
-<meta name="description" content="Chrome 扩展：写一次帖子，自动一个个发到你加入的 Facebook 群组。首条评论、定时发帖、自动顶帖、发帖统计，资料只存在你自己的电脑。中文 · English · Bahasa Melayu">
+<title>PostDing: Hantar Siaran ke Banyak Kumpulan Facebook Sekali Gus (Sambungan Chrome Percuma)</title>
+<meta name="description" content="Sambungan Chrome percuma yang menghantar siaran ke kumpulan Facebook yang anda sertai, satu demi satu, dengan jarak masa rawak. Komen pertama, jadual, bump automatik dan statistik.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://postding.com/">
-<link rel="canonical" href="https://postding.com/">
-<meta property="og:title" content="PostDing · 写一次，发遍你所有的 Facebook 群组">
-<meta property="og:description" content="Chrome 扩展。写一次，自动一个个发到你加入的群。Write once, post to all your Facebook groups · Tulis sekali, hantar ke semua kumpulan">
+<meta property="og:url" content="https://postding.com/ms/">
+<meta property="og:locale" content="ms_MY">
+<link rel="canonical" href="https://postding.com/ms/">
+<link rel="alternate" hreflang="en" href="https://postding.com/">
+<link rel="alternate" hreflang="zh" href="https://postding.com/zh/">
+<link rel="alternate" hreflang="ms" href="https://postding.com/ms/">
+<link rel="alternate" hreflang="x-default" href="https://postding.com/">
+<meta property="og:title" content="PostDing: Hantar Siaran ke Banyak Kumpulan Facebook Sekali Gus (Sambungan Chrome Percuma)">
+<meta property="og:description" content="Sambungan Chrome percuma yang menghantar siaran ke kumpulan Facebook yang anda sertai, satu demi satu, dengan jarak masa rawak. Komen pertama, jadual, bump automatik dan statistik.">
 <meta property="og:image" content="https://postding.com/media/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -303,7 +310,14 @@
   .lang-menu button[aria-pressed="true"] { font-weight: 700; color: var(--blue); }
   .lang-menu button[aria-pressed="true"] svg { visibility: visible; }
   @media (max-width: 600px) { .lang-btn { padding: 7px 10px; font-size: 14px; } .lang-menu { min-width: 180px; } }
+  .lang-hint { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 60; display: flex; align-items: center; gap: 14px; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 8px 8px 8px 20px; box-shadow: 0 12px 32px rgba(10,20,80,.16); font-size: 15px; white-space: nowrap; max-width: calc(100% - 24px); }
+  .lang-hint[hidden] { display: none; }
+  .lang-hint a { background: var(--blue); color: #fff; text-decoration: none; font-weight: 700; border-radius: 999px; padding: 6px 16px; }
+  .lang-hint button { border: 0; background: none; color: var(--sub); font-size: 22px; line-height: 1; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; }
+  .lang-hint button:hover { background: var(--blue-soft); }
+  @media (max-width: 560px) { .lang-hint { left: 12px; right: 12px; transform: none; max-width: none; white-space: normal; gap: 8px; font-size: 14px; padding: 8px 6px 8px 16px; border-radius: 20px; } .lang-hint span { flex: 1; } .lang-hint a { flex: none; padding: 6px 12px; } }
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://postding.com/#org","name":"PostDing","url":"https://postding.com/","email":"grouppostersupport@gmail.com","sameAs":["https://chromewebstore.google.com/detail/bhmlmalkmgihoeimbohnkdndfigddnkb","https://www.facebook.com/postding.my"]},{"@type":"WebSite","@id":"https://postding.com/#site","name":"PostDing","url":"https://postding.com/","publisher":{"@id":"https://postding.com/#org"},"inLanguage":["en","zh-CN","ms"]},{"@type":"SoftwareApplication","@id":"https://postding.com/#app","name":"PostDing","url":"https://postding.com/ms/","description":"Sambungan Chrome percuma yang menghantar siaran ke kumpulan Facebook yang anda sertai, satu demi satu, dengan jarak masa rawak. Komen pertama, jadual, bump automatik dan statistik.","applicationCategory":"BrowserApplication","operatingSystem":"Windows, macOS (Google Chrome)","downloadUrl":"https://chromewebstore.google.com/detail/bhmlmalkmgihoeimbohnkdndfigddnkb","installUrl":"https://chromewebstore.google.com/detail/bhmlmalkmgihoeimbohnkdndfigddnkb","image":"https://postding.com/media/og.jpg","inLanguage":["en","zh-CN","ms"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://postding.com/#org"}},{"@type":"FAQPage","@id":"https://postding.com/ms/#faq","inLanguage":"ms","mainEntity":[{"@type":"Question","name":"Boleh guna di telefon?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Sambungan Chrome hanya untuk Chrome di komputer (Windows atau Mac). Hantar halaman ini kepada diri sendiri dan buka di komputer untuk memasang."}},{"@type":"Question","name":"Betul-betul percuma?","acceptedAnswer":{"@type":"Answer","text":"Ya. Semua ciri percuma sekarang, tak perlu daftar atau kad. Bila Pro dilancarkan, versi percuma boleh siar 10 kali sehari, dan ciri asas siaran kekal percuma."}},{"@type":"Question","name":"Akaun saya akan disekat?","acceptedAnswer":{"@type":"Answer","text":"Tiada alat yang boleh jamin. Siar terlalu laju, terlalu banyak atau ayat yang sama lebih mudah disekat. Beri jarak 5 minit atau lebih antara kumpulan, hadkan bilangan sehari dan ikut peraturan setiap kumpulan. PostDing ada jarak rawak, had harian dan berhenti automatik."}},{"@type":"Question","name":"Perlu beri kata laluan Facebook?","acceptedAnswer":{"@type":"Answer","text":"Tidak, dan jangan beri kepada sesiapa pun. Sambungan ini guna akaun Facebook yang sudah log masuk dalam Chrome. Kami tak nampak kata laluan anda."}},{"@type":"Question","name":"Komputer perlu dibuka?","acceptedAnswer":{"@type":"Answer","text":"Ya. Ia menghantar semasa komputer dan Chrome dibuka. Jika ditutup, tidur atau Chrome ditutup, ia berhenti dan sambung apabila dibuka semula."}},{"@type":"Question","name":"Kumpulan jual beli dan yang perlu kelulusan?","acceptedAnswer":{"@type":"Answer","text":"Kedua-duanya boleh. Kumpulan jual beli guna siaran perbincangan biasa. Untuk kumpulan yang perlu kelulusan admin, siaran muncul selepas diluluskan, dan komen pertama boleh ditambah automatik selepas itu."}},{"@type":"Question","name":"Kalau ada masalah?","acceptedAnswer":{"@type":"Answer","text":"Tekan \"Maklum balas\" di kanan atas sambungan dan hantar mesej kepada kami, atau e-mel grouppostersupport@gmail.com."}},{"@type":"Question","name":"Facebook saya dalam bahasa lain. Boleh guna?","acceptedAnswer":{"@type":"Answer","text":"Tetapkan bahasa Facebook kepada English, Cina (Ringkas atau Tradisional), Bahasa Melayu atau Bahasa Indonesia. PostDing mengenal butang Facebook melalui perkataannya, jadi dalam bahasa lain menyiar, mengulas atau memadam mungkin tidak berfungsi, dan sambungan ini akan mengingatkan anda. Siaran anda boleh dalam apa-apa bahasa."}},{"@type":"Question","name":"Bila Pro mula dikenakan bayaran?","acceptedAnswer":{"@type":"Answer","text":"Belum ditetapkan. Anda akan dimaklumkan dalam sambungan sebelum pelancaran. Daftar sebagai pengguna awal sekarang untuk dapat 3 bulan lagi percuma selepas pelancaran, kemudian separuh harga seumur hidup."}}]}]}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -327,28 +341,28 @@
 <header>
     <div class="wrap nav">
       <a class="brand" href="#top" aria-label="PostDing"><span class="mark"><svg style="color:var(--blue)"><use href="#i-plane"/></svg></span><span data-t="name">PostDing</span></a>
-      <nav class="links" aria-label="Menu"><a href="#features" data-t="navFeat">功能</a><a href="#price" data-t="navPrice">价格</a><a href="#faq" data-t="navFaq">常见问题</a></nav>
+      <nav class="links" aria-label="Menu"><a href="#features" data-t="navFeat">Ciri</a><a href="#price" data-t="navPrice">Harga</a><a href="#faq" data-t="navFaq">Soalan</a></nav>
       <div class="lang">
-        <button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Language"><svg><use href="#i-globe"/></svg><span id="langNow">中文</span><svg class="chev"><use href="#i-chev"/></svg></button>
+        <button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Language"><svg><use href="#i-globe"/></svg><span id="langNow">Bahasa Melayu</span><svg class="chev"><use href="#i-chev"/></svg></button>
         <div class="langs lang-menu" role="group" aria-label="Language"><button data-lang="zh">中文<svg><use href="#i-tick"/></svg></button><button data-lang="en">English<svg><use href="#i-tick"/></svg></button><button data-lang="ms">Bahasa Melayu<svg><use href="#i-tick"/></svg></button></div>
       </div>
-      <a class="btn pill install" href="#" target="_blank" rel="noopener"><span data-t="installShort">免费添加</span></a>
+      <a class="btn pill install" href="https://chromewebstore.google.com/detail/bhmlmalkmgihoeimbohnkdndfigddnkb" target="_blank" rel="noopener"><span data-t="installShort">Tambah percuma</span></a>
     </div>
 </header>
 <div class="hero" id="top">
   <section class="wrap hero-in">
-    <h1><span data-t="h1a">写一次。</span><span data-t="h1b">发遍所有群。</span></h1>
-    <p class="lead" data-t="lead">勾选你的 Facebook 群组，按开始。PostDing 一个一个群帮你发，每个群之间随机等几分钟。你去忙生意，它在后台慢慢发完。</p>
+    <h1><span data-t="h1a">Tulis sekali.</span><span data-t="h1b">Hantar ke semua kumpulan.</span></h1>
+    <p class="lead" data-t="lead">Tandakan kumpulan Facebook anda dan tekan mula. PostDing menyiar satu demi satu, dengan beberapa minit rawak antara kumpulan. Anda uruskan perniagaan, ia siapkan kerja di belakang.</p>
     <div class="ctas">
-      <a class="btn btn-lime install" href="#" target="_blank" rel="noopener"><svg><use href="#i-plus"/></svg><span data-t="install">免费添加到 Chrome</span></a>
-      <a class="btn btn-line" href="#video"><svg><use href="#i-play"/></svg><span data-t="watch">看 40 秒示范</span></a>
+      <a class="btn btn-lime install" href="https://chromewebstore.google.com/detail/bhmlmalkmgihoeimbohnkdndfigddnkb" target="_blank" rel="noopener"><svg><use href="#i-plus"/></svg><span data-t="install">Tambah ke Chrome, percuma</span></a>
+      <a class="btn btn-line" href="#video"><svg><use href="#i-play"/></svg><span data-t="watch">Tonton demo 40 saat</span></a>
     </div>
-    <div class="pc-note"><b data-t="pcTitle">要在电脑上安装</b><br><span data-t="pcBody">扩展只能装在电脑的 Chrome（Windows 或 Mac）。按上面的按钮复制链接，传给自己，到电脑上打开就好。</span></div>
-    <p class="trust" data-t="trust">不用注册。资料只存在你的电脑。中文、English、Bahasa Melayu。</p>
+    <div class="pc-note"><b data-t="pcTitle">Pasang di komputer</b><br><span data-t="pcBody">Sambungan ini hanya untuk Chrome di komputer (Windows atau Mac). Tekan butang di atas untuk salin pautan, hantar kepada diri sendiri dan buka di komputer.</span></div>
+    <p class="trust" data-t="trust">Tak perlu daftar. Data kekal dalam komputer anda. 中文, English, Bahasa Melayu.</p>
     <div class="device">
-      <img data-shot="1" src="media/shot-1-zh.png" width="1280" height="800" alt="PostDing 控制面板：正在一个个群发帖" data-t-alt="alt1">
-      <div class="chip c1" aria-hidden="true" data-t="chip1">每个群随机等 <b>3–6</b> 分钟</div>
-      <div class="chip c2" aria-hidden="true" data-t="chip2">定时发帖 <b>每天 12:00</b></div>
+      <img data-shot="1" src="/media/shot-1-ms.png" width="1280" height="800" alt="Papan pemuka PostDing sedang menyiar satu demi satu" data-t-alt="alt1">
+      <div class="chip c1" aria-hidden="true" data-t="chip1">Tunggu rawak <b>3–6</b> min</div>
+      <div class="chip c2" aria-hidden="true" data-t="chip2">Jadual <b>setiap hari 12:00</b></div>
     </div>
   </section>
 </div>
@@ -356,35 +370,35 @@
 <main>
   <section class="wrap math">
     <div class="math-row">
-      <div class="before"><div class="big" data-t="beforeBig">1 小时</div><p data-t="beforeP">24 个群，一个个打开、贴文字、加照片、发布，以前要花一个多小时。</p></div>
+      <div class="before"><div class="big" data-t="beforeBig">1 jam</div><p data-t="beforeP">24 kumpulan: buka satu demi satu, tampal teks, tambah gambar, siar. Dulu lebih sejam.</p></div>
       <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
-      <div class="now"><div class="big" data-t="nowBig">按 1 次</div><p data-t="nowP">现在写一次、勾选群组、按开始。发到哪里，控制面板上一目了然。</p></div>
+      <div class="now"><div class="big" data-t="nowBig">1 klik</div><p data-t="nowP">Sekarang tulis sekali, tandakan kumpulan dan tekan mula. Papan pemuka tunjuk ke mana sudah dihantar.</p></div>
     </div>
   </section>
 
   <section class="wrap tour" id="features">
-    <h2 data-t="tourT">它能帮你做什么</h2>
-    <div class="tabs" role="tablist"><button type="button" role="tab" id="tb1" aria-controls="tp1" aria-selected="true"><span data-t="tab1">专页一键加群</span><span class="prog"></span></button><button type="button" role="tab" id="tb2" aria-controls="tp2" aria-selected="false"><span data-t="tab2">自动换说法</span><span class="prog"></span></button><button type="button" role="tab" id="tb3" aria-controls="tp3" aria-selected="false"><span data-t="tab3">发完跟进</span><span class="prog"></span></button><button type="button" role="tab" id="tb4" aria-controls="tp4" aria-selected="false"><span data-t="tab4">定时发帖</span><span class="prog"></span></button><button type="button" role="tab" id="tb5" aria-controls="tp5" aria-selected="false"><span data-t="tab5">发帖统计</span><span class="prog"></span></button></div>
+    <h2 data-t="tourT">Apa yang ia buat untuk anda</h2>
+    <div class="tabs" role="tablist"><button type="button" role="tab" id="tb1" aria-controls="tp1" aria-selected="true"><span data-t="tab1">Sertai sebagai Halaman</span><span class="prog"></span></button><button type="button" role="tab" id="tb2" aria-controls="tp2" aria-selected="false"><span data-t="tab2">Ayat berbeza</span><span class="prog"></span></button><button type="button" role="tab" id="tb3" aria-controls="tp3" aria-selected="false"><span data-t="tab3">Susulan</span><span class="prog"></span></button><button type="button" role="tab" id="tb4" aria-controls="tp4" aria-selected="false"><span data-t="tab4">Jadual</span><span class="prog"></span></button><button type="button" role="tab" id="tb5" aria-controls="tp5" aria-selected="false"><span data-t="tab5">Statistik</span><span class="prog"></span></button></div>
     <div class="tview"><div class="ttrack">
       <div class="tslide" role="tabpanel" id="tp1" aria-labelledby="tb1" aria-hidden="false">
-        <div><h3 data-t="t1t">一按找出所有群，<br>专页也能一键加群</h3><p data-t="t1d">按一下就列出你加入的所有群，按群名自动分好类。新开的专页没几个群？它帮你用专页一个个加入个人号的群。</p><ul class="ticks"><li><svg><use href="#i-check"/></svg><span data-t="t1a">找出你加入的所有群，按名字分好类</span></li><li><svg><use href="#i-check"/></svg><span data-t="t1b">专页一键加入个人号的群，可以按分组选</span></li><li><svg><use href="#i-check"/></svg><span data-t="t1c">慢慢一个个加，Facebook 说不能再加就自动停</span></li></ul></div>
-        <div class="panel"><img data-shot="3" src="media/shot-3-zh.png" width="1280" height="800" loading="lazy" draggable="false" alt="用专页加入个人号的群" data-t-alt="altT1"></div>
+        <div><h3 data-t="t1t">Cari semua kumpulan anda,<br>dan sertai sebagai Halaman</h3><p data-t="t1d">Satu klik menyenaraikan semua kumpulan yang anda sertai dan menyusunnya ikut nama. Halaman baharu dengan sedikit kumpulan? Ia menyertai kumpulan akaun peribadi anda sebagai Halaman, satu demi satu.</p><ul class="ticks"><li><svg><use href="#i-check"/></svg><span data-t="t1a">Cari semua kumpulan yang anda sertai, disusun ikut nama</span></li><li><svg><use href="#i-check"/></svg><span data-t="t1b">Sertai kumpulan akaun peribadi sebagai Halaman, pilih ikut senarai</span></li><li><svg><use href="#i-check"/></svg><span data-t="t1c">Sertai perlahan-lahan satu demi satu, dan berhenti bila Facebook kata cukup</span></li></ul></div>
+        <div class="panel"><img data-shot="3" src="/media/shot-3-ms.png" width="1280" height="800" loading="lazy" draggable="false" alt="Menyertai kumpulan akaun peribadi sebagai Halaman" data-t-alt="altT1"></div>
       </div>
       <div class="tslide" role="tabpanel" id="tp2" aria-labelledby="tb2" aria-hidden="true">
-        <div><h3 data-t="t2t">每个群自动换说法，<br>发之前先看一眼</h3><p data-t="t2d">写一次就好。选一段字按"换几种说法"，每个群随机用一种，帖子不会一模一样。发之前按"预览"，看看在群里会是什么样子。</p><ul class="ticks"><li><svg><use href="#i-check"/></svg><span data-t="t2a">每个群随机换问候语、结尾</span></li><li><svg><use href="#i-check"/></svg><span data-t="t2b">预览：在群里看起来会是这样</span></li><li><svg><use href="#i-check"/></svg><span><span data-t="t2c">同一篇写中文、英文、马来文，每个群发它的语言</span><span class="pro" data-t="pro">专业版</span></span></li></ul></div>
-        <div class="panel"><img data-shot="2" src="media/shot-2-zh.png" width="1280" height="800" loading="lazy" draggable="false" alt="预览帖子，每个群自动换说法" data-t-alt="altT2"></div>
+        <div><h3 data-t="t2t">Ayat berbeza untuk setiap kumpulan,<br>dan pratonton dahulu</h3><p data-t="t2d">Tulis sekali. Pilih beberapa perkataan, tekan "Tambah ayat lain" dan setiap kumpulan dapat satu secara rawak, jadi siaran tidak sama. Tekan "Pratonton" untuk lihat rupanya dalam kumpulan.</p><ul class="ticks"><li><svg><use href="#i-check"/></svg><span data-t="t2a">Ucapan dan penutup berubah ikut kumpulan</span></li><li><svg><use href="#i-check"/></svg><span data-t="t2b">Pratonton: lihat rupanya dalam kumpulan</span></li><li><svg><use href="#i-check"/></svg><span><span data-t="t2c">Satu siaran dalam bahasa Cina, Inggeris dan Melayu; setiap kumpulan dapat bahasanya</span><span class="pro" data-t="pro">Pro</span></span></li></ul></div>
+        <div class="panel"><img data-shot="2" src="/media/shot-2-ms.png" width="1280" height="800" loading="lazy" draggable="false" alt="Pratonton siaran, ayat berbeza untuk setiap kumpulan" data-t-alt="altT2"></div>
       </div>
       <div class="tslide" role="tabpanel" id="tp3" aria-labelledby="tb3" aria-hidden="true">
-        <div><h3 data-t="t3t">发完会跟进，<br>发错能一键删掉</h3><p data-t="t3d">很多群不准在帖子里放链接，那就放在首条评论。帖子沉下去了，隔几小时帮你顶上来；发错了，整批从所有群删掉。</p><ul class="ticks"><li><svg><use href="#i-check"/></svg><span data-t="t3a">首条评论：链接、价格、地址放这里</span></li><li><svg><use href="#i-check"/></svg><span><span data-t="t3b">自动顶帖：隔多久、顶几次你来定</span><span class="pro" data-t="pro">专业版</span></span></li><li><svg><use href="#i-check"/></svg><span data-t="t3c">帖子被管理员删除、拒绝，很快就知道</span></li></ul></div>
-        <div class="panel"><img data-shot="6" src="media/shot-6-zh.png" width="1280" height="800" loading="lazy" draggable="false" alt="我的帖子：跟进和一键删除" data-t-alt="altT3"></div>
+        <div><h3 data-t="t3t">Ia buat susulan selepas siar,<br>dan padam kesilapan sekali gus</h3><p data-t="t3d">Banyak kumpulan tak benarkan pautan dalam siaran, jadi letak dalam komen pertama. Bila siaran tenggelam, ia naikkan semula setiap beberapa jam. Tersilap? Padam dari semua kumpulan sekali gus.</p><ul class="ticks"><li><svg><use href="#i-check"/></svg><span data-t="t3a">Komen pertama: letak pautan, harga atau alamat di sini</span></li><li><svg><use href="#i-check"/></svg><span><span data-t="t3b">Bump automatik: anda pilih berapa kerap dan berapa kali</span><span class="pro" data-t="pro">Pro</span></span></li><li><svg><use href="#i-check"/></svg><span data-t="t3c">Cepat tahu bila admin menolak atau membuang siaran</span></li></ul></div>
+        <div class="panel"><img data-shot="6" src="/media/shot-6-ms.png" width="1280" height="800" loading="lazy" draggable="false" alt="Siaran saya: susulan dan padam sekali gus" data-t-alt="altT3"></div>
       </div>
       <div class="tslide" role="tabpanel" id="tp4" aria-labelledby="tb4" aria-hidden="true">
-        <div><h3 data-t="t4t">定好时间，<br>到点自动发</h3><p data-t="t4d">每天中午的午餐、周末的促销、每周一和周四的招聘，各自设好内容和群组。到时间 Chrome 开着，它就自己开始。</p><ul class="ticks"><li><svg><use href="#i-check"/></svg><span><span data-t="t4a">一次、每天、每周、每月都可以</span><span class="pro" data-t="pro">专业版</span></span></li><li><svg><use href="#i-check"/></svg><span data-t="t4b">Chrome 关了就先不发，下次打开再补</span></li></ul></div>
-        <div class="panel"><img data-shot="5" src="media/shot-5-zh.png" width="1280" height="800" loading="lazy" draggable="false" alt="定时发帖" data-t-alt="altT4"></div>
+        <div><h3 data-t="t4t">Tetapkan masa,<br>ia siar ikut jadual</h3><p data-t="t4d">Makan tengah hari setiap hari, promosi hujung minggu, jawatan kosong setiap Isnin dan Khamis: setiap satu dengan siaran dan kumpulannya. Bila tiba masa dan Chrome dibuka, ia mula sendiri.</p><ul class="ticks"><li><svg><use href="#i-check"/></svg><span><span data-t="t4a">Sekali, harian, mingguan atau bulanan</span><span class="pro" data-t="pro">Pro</span></span></li><li><svg><use href="#i-check"/></svg><span data-t="t4b">Jika Chrome ditutup ia tunggu, dan sambung bila anda buka semula</span></li></ul></div>
+        <div class="panel"><img data-shot="5" src="/media/shot-5-ms.png" width="1280" height="800" loading="lazy" draggable="false" alt="Jadual" data-t-alt="altT4"></div>
       </div>
       <div class="tslide" role="tabpanel" id="tp5" aria-labelledby="tb5" aria-hidden="true">
-        <div><h3 data-t="t5t">哪些群有用，<br>一看就知道</h3><p data-t="t5d">每天发了多少、成功多少、还在等管理员审核的有几篇，哪个群老是拒绝或删帖，发帖统计都帮你记着。</p><ul class="ticks"><li><svg><use href="#i-check"/></svg><span data-t="t5a">今天、7 天、30 天，每天一根柱子</span></li><li><svg><use href="#i-check"/></svg><span data-t="t5b">认出被管理员拒绝、被删除的帖子</span></li><li><svg><use href="#i-check"/></svg><span><span data-t="t5c">群组表现，导出 Excel</span><span class="pro" data-t="pro">专业版</span></span></li></ul></div>
-        <div class="panel"><img data-shot="4" src="media/shot-4-zh.png" width="1280" height="800" loading="lazy" draggable="false" alt="发帖统计" data-t-alt="altT5"></div>
+        <div><h3 data-t="t5t">Tahu kumpulan mana<br>yang berbaloi</h3><p data-t="t5d">Berapa siaran setiap hari, berapa berjaya, berapa menunggu kelulusan admin, dan kumpulan mana yang selalu menolak atau membuang siaran anda. Statistik siaran rekodkan semuanya.</p><ul class="ticks"><li><svg><use href="#i-check"/></svg><span data-t="t5a">Hari ini, 7 hari atau 30 hari, satu bar sehari</span></li><li><svg><use href="#i-check"/></svg><span data-t="t5b">Kenal pasti siaran yang ditolak atau dibuang admin</span></li><li><svg><use href="#i-check"/></svg><span><span data-t="t5c">Prestasi kumpulan dan eksport Excel</span><span class="pro" data-t="pro">Pro</span></span></li></ul></div>
+        <div class="panel"><img data-shot="4" src="/media/shot-4-ms.png" width="1280" height="800" loading="lazy" draggable="false" alt="Statistik siaran" data-t-alt="altT5"></div>
       </div>
     </div></div>
   </section>
@@ -392,102 +406,102 @@
   <section class="wrap video" id="video">
     <div class="video-grid">
       <div>
-        <h2 data-t="videoT">40 秒看完怎么用</h2>
-        <p class="intro" data-t="videoS">从找出群组、写帖子、勾选群组，到一个个发出去。</p>
+        <h2 data-t="videoT">Lihat cara guna dalam 40 saat</h2>
+        <p class="intro" data-t="videoS">Cari kumpulan, tulis siaran, tandakan kumpulan dan hantar satu demi satu.</p>
       </div>
       <div class="screen">
-        <video class="wide" data-vid="wide" src="media/demo-zh-wide.mp4" poster="media/poster-zh-wide.jpg" muted loop playsinline controls preload="none" aria-label="PostDing 操作示范"></video>
-        <video class="tall" data-vid="tall" src="media/demo-zh-tall.mp4" poster="media/poster-zh-tall.jpg" muted loop playsinline controls preload="none" aria-label="PostDing 操作示范"></video>
+        <video class="wide" data-vid="wide" src="/media/demo-ms-wide.mp4" poster="/media/poster-ms-wide.jpg" muted loop playsinline controls preload="none" aria-label="Demo PostDing"></video>
+        <video class="tall" data-vid="tall" src="/media/demo-ms-tall.mp4" poster="/media/poster-ms-tall.jpg" muted loop playsinline controls preload="none" aria-label="Demo PostDing"></video>
       </div>
     </div>
     <ol class="steps">
-      <li><h4 data-t="s1t">找出你的群组</h4><p data-t="s1d">按一下，就会列出你加入的所有群，还会按群名自动分好类，例如餐饮、二手买卖、吉隆坡。</p></li>
-      <li><h4 data-t="s2t">写帖子、选群</h4><p data-t="s2d">写一次就好，可以加照片和视频。勾选要发的群，或按分类一次选好。</p></li>
-      <li><h4 data-t="s3t">按开始</h4><p data-t="s3d">它会一个个打开群、贴上、发布，每个群之间随机等待。第一次建议先试 1–2 个群。</p></li>
+      <li><h4 data-t="s1t">Cari kumpulan anda</h4><p data-t="s1d">Satu klik menyenaraikan semua kumpulan anda dan menyusunnya ikut nama, contohnya makanan, jual beli atau Kuala Lumpur.</p></li>
+      <li><h4 data-t="s2t">Tulis dan pilih kumpulan</h4><p data-t="s2d">Tulis sekali, boleh tambah gambar atau video. Tandakan kumpulan, atau pilih satu kategori sekali gus.</p></li>
+      <li><h4 data-t="s3t">Tekan mula</h4><p data-t="s3d">Ia buka setiap kumpulan, tampal dan siar, dengan jarak masa rawak. Kali pertama, cuba 1–2 kumpulan dahulu.</p></li>
     </ol>
-    <p class="steps-note" data-t="howS">开始前，先在电脑的 Chrome 里登录 Facebook。</p>
+    <p class="steps-note" data-t="howS">Sebelum mula, log masuk ke Facebook dalam Chrome di komputer anda.</p>
   </section>
 
   <section class="safe">
     <div class="wrap">
-      <h2 data-t="safeT">慢慢发，比较不容易被限制</h2>
-      <p class="intro" data-t="safeS">发太快、太密，最容易被 Facebook 限制。PostDing 默认就照真人的节奏发，遇到不对劲就先停下来。</p>
+      <h2 data-t="safeT">Perlahan-lahan, kurang risiko disekat</h2>
+      <p class="intro" data-t="safeS">Siar terlalu laju atau terlalu kerap paling mudah disekat oleh Facebook. PostDing ikut rentak manusia secara lalai dan berhenti bila ada yang tak kena.</p>
       <ul class="safe-grid">
-        <li><svg><use href="#i-dice"/></svg><b data-t="g1t">随机间隔</b><span data-t="g1d">每个群之间等多久由你决定，每次再随机加减一点，不会一下子连着发。</span></li>
-        <li><svg><use href="#i-gauge"/></svg><b data-t="g2t">每日上限、分批休息</b><span data-t="g2d">今天发够了就自动暂停，明天再继续。也可以每发几个群就休息几分钟。</span></li>
-        <li><svg><use href="#i-shield"/></svg><b data-t="g3t">遇到警告就暂停</b><span data-t="g3d">Facebook 出现限制提示、没登录或窗口被关掉，就会先停下来。</span></li>
-        <li><svg><use href="#i-lock"/></svg><b data-t="g4t">不碰你的密码</b><span data-t="g4d">用的是你在 Chrome 里已经登录的 Facebook。我们看不到、也不会要你的密码。</span></li>
-        <li><svg><use href="#i-laptop"/></svg><b data-t="g5t">资料只在你的电脑</b><span data-t="g5d">群组、帖子、照片、记录都不会传给我们，也没有追踪。</span></li>
-        <li><svg><use href="#i-people"/></svg><b data-t="g6t">只发你加入的群</b><span data-t="g6d">留言、顶帖也只在你自己的帖子下面，不会去碰别人的帖子。</span></li>
+        <li><svg><use href="#i-dice"/></svg><b data-t="g1t">Jarak masa rawak</b><span data-t="g1d">Anda tetapkan jarak antara kumpulan, dan setiap satu berubah sedikit, jadi tidak menyiar ke banyak kumpulan secara tergesa-gesa.</span></li>
+        <li><svg><use href="#i-gauge"/></svg><b data-t="g2t">Had harian dan rehat</b><span data-t="g2d">Berhenti apabila had hari ini dicapai, sambung esok. Boleh juga rehat beberapa minit selepas beberapa kumpulan.</span></li>
+        <li><svg><use href="#i-shield"/></svg><b data-t="g3t">Berhenti jika ada amaran</b><span data-t="g3d">Jika Facebook beri amaran sekatan, anda terlog keluar atau tetingkap ditutup, ia dijeda.</span></li>
+        <li><svg><use href="#i-lock"/></svg><b data-t="g4t">Tak sentuh kata laluan anda</b><span data-t="g4d">Ia guna akaun Facebook yang sudah log masuk dalam Chrome. Kami tak nampak kata laluan anda dan tak akan minta.</span></li>
+        <li><svg><use href="#i-laptop"/></svg><b data-t="g5t">Data kekal dalam komputer anda</b><span data-t="g5d">Kumpulan, siaran, gambar dan log tidak dihantar kepada kami. Tiada penjejakan.</span></li>
+        <li><svg><use href="#i-people"/></svg><b data-t="g6t">Hanya kumpulan yang anda sertai</b><span data-t="g6d">Komen dan bump hanya di bawah siaran anda sendiri, bukan siaran orang lain.</span></li>
       </ul>
     </div>
   </section>
 
   <section class="wrap price" id="price">
-    <h2 data-t="priceT">现在所有功能都免费</h2>
-    <p class="intro" data-t="priceS">专业版推出之前，在插件里登记早期用户：推出后再免费用 3 个月，之后终身半价。基本的发帖功能会一直免费。</p>
+    <h2 data-t="priceT">Semua ciri percuma sekarang</h2>
+    <p class="intro" data-t="priceS">Sebelum Pro dilancarkan, daftar sebagai pengguna awal dalam sambungan: dapat 3 bulan lagi percuma selepas pelancaran, kemudian separuh harga seumur hidup. Ciri asas siaran kekal percuma.</p>
     <div class="plans">
       <div class="plan free">
-        <h3><span data-t="freeT">免费版</span><span class="freetag" data-t="freeTag">专业版推出后</span></h3>
-        <div class="amt">RM0 <small data-t="forever">永久</small></div>
-        <p class="note" data-t="freeNote">现在什么都能用；专业版推出后，免费版有这些</p>
+        <h3><span data-t="freeT">Percuma</span><span class="freetag" data-t="freeTag">selepas Pro dilancarkan</span></h3>
+        <div class="amt">RM0 <small data-t="forever">selamanya</small></div>
+        <p class="note" data-t="freeNote">Semua boleh digunakan sekarang; selepas Pro dilancarkan, pelan percuma termasuk ini</p>
         <ul>
-          <li><svg><use href="#i-check"/></svg><span data-t="fr1"><b>每天发 10 次</b>（发到 1 个群算 1 次）</span></li>
-          <li><svg><use href="#i-check"/></svg><span data-t="fr2">每篇最多 10 张照片或 1 个视频</span></li>
-          <li><svg><use href="#i-check"/></svg><span data-t="fr3">首条评论</span></li>
-          <li><svg><use href="#i-check"/></svg><span data-t="fr4">自动找出你加入的群，按名字分组</span></li>
-          <li><svg><use href="#i-check"/></svg><span data-t="fr5">随机间隔、每日上限、分批休息</span></li>
-          <li><svg><use href="#i-check"/></svg><span data-t="fr6">"我的帖子"一键删除</span></li>
-          <li><svg><use href="#i-check"/></svg><span data-t="fr7">发帖统计（今天、7 天、30 天）</span></li>
-          <li><svg><use href="#i-check"/></svg><span data-t="fr8">清理群里的旧帖子，每天 20 条</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-t="fr1"><b>10 siaran sehari</b> (siar ke 1 kumpulan dikira 1)</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-t="fr2">Sehingga 10 gambar atau 1 video setiap siaran</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-t="fr3">Komen pertama</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-t="fr4">Cari kumpulan yang anda sertai dan susun ikut nama</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-t="fr5">Jarak rawak, had harian, rehat</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-t="fr6">Padam dari "Siaran saya" sekali gus</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-t="fr7">Statistik siaran (hari ini, 7 hari, 30 hari)</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-t="fr8">Bersihkan siaran lama dalam kumpulan, 20 sehari</span></li>
         </ul>
-        <a class="btn btn-blue install" href="#" target="_blank" rel="noopener"><svg><use href="#i-plus"/></svg><span data-t="install">免费添加到 Chrome</span></a>
+        <a class="btn btn-blue install" href="https://chromewebstore.google.com/detail/bhmlmalkmgihoeimbohnkdndfigddnkb" target="_blank" rel="noopener"><svg><use href="#i-plus"/></svg><span data-t="install">Tambah ke Chrome, percuma</span></a>
       </div>
       <div class="plan paid">
         <div class="plan-head">
-          <h3 data-t="paidT">专业版</h3>
-          <div class="bill" role="group" aria-label="月付或年付"><button type="button" data-bill="m" aria-pressed="true" data-t="billM">月付</button><button type="button" data-bill="y" aria-pressed="false" data-t="billY">年付省 33%</button></div>
+          <h3 data-t="paidT">Pro</h3>
+          <div class="bill" role="group" aria-label="Bulanan atau tahunan"><button type="button" data-bill="m" aria-pressed="true" data-t="billM">Bulanan</button><button type="button" data-bill="y" aria-pressed="false" data-t="billY">Tahunan, jimat 33%</button></div>
         </div>
-        <div class="amt" id="pAmtBox"><span id="pAmt">RM19.90</span> <small id="pUnit">/ 月</small></div>
-        <p class="note" id="pNote">或 RM159.90 / 年，省 33%</p>
+        <div class="amt" id="pAmtBox"><span id="pAmt">RM19.90</span> <small id="pUnit">/ bulan</small></div>
+        <p class="note" id="pNote">atau RM159.90 / tahun, jimat 33%</p>
         <div class="early">
-          <b data-t="earlyT">早期用户终身半价</b>
-          <span id="eBox"><span class="e-amt" id="eAmt">RM9.90</span> <span id="eUnit">/ 月</span></span><br><span data-t="earlyD">推出前在插件里登记，推出后先再免费 3 个月。</span>
+          <b data-t="earlyT">Pengguna awal: separuh harga seumur hidup</b>
+          <span id="eBox"><span class="e-amt" id="eAmt">RM9.90</span> <span id="eUnit">/ bulan</span></span><br><span data-t="earlyD">Daftar dalam sambungan sebelum pelancaran, dan dapat 3 bulan lagi percuma selepas itu.</span>
         </div>
         <ul>
-          <li><svg><use href="#i-check"/></svg><b data-t="pd1">发帖次数不限</b></li>
-          <li><svg><use href="#i-check"/></svg><span data-t="pd2">定时发帖</span></li>
-          <li><svg><use href="#i-check"/></svg><span data-t="pd3">自动顶帖</span></li>
-          <li><svg><use href="#i-check"/></svg><span data-t="pd4">审核通过后补评论</span></li>
-          <li><svg><use href="#i-check"/></svg><span data-t="pd5">自动删除</span></li>
-          <li><svg><use href="#i-check"/></svg><span data-t="pd6">中英马多种语言版本</span></li>
-          <li><svg><use href="#i-check"/></svg><span data-t="pd7">发帖模板、群组列表</span></li>
-          <li><svg><use href="#i-check"/></svg><span data-t="pd8">循环发送</span></li>
-          <li><svg><use href="#i-check"/></svg><span data-t="pd9">每个群换不同照片</span></li>
-          <li><svg><use href="#i-check"/></svg><span data-t="pd10">清理旧帖子不限条数</span></li>
-          <li><svg><use href="#i-check"/></svg><span data-t="pd11">群组表现、导出 Excel</span></li>
+          <li><svg><use href="#i-check"/></svg><b data-t="pd1">Siaran tanpa had</b></li>
+          <li><svg><use href="#i-check"/></svg><span data-t="pd2">Jadual</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-t="pd3">Bump automatik</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-t="pd4">Komen selepas kelulusan</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-t="pd5">Padam automatik</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-t="pd6">Siaran dalam bahasa Cina, Inggeris dan Melayu</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-t="pd7">Templat dan senarai kumpulan</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-t="pd8">Hantar berulang</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-t="pd9">Gambar berbeza setiap kumpulan</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-t="pd10">Bersihkan siaran lama tanpa had</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-t="pd11">Prestasi kumpulan, eksport Excel</span></li>
         </ul>
-        <a class="btn btn-lime install" href="#" target="_blank" rel="noopener"><svg><use href="#i-plus"/></svg><span data-t="join">免费添加，在插件里登记</span></a>
+        <a class="btn btn-lime install" href="https://chromewebstore.google.com/detail/bhmlmalkmgihoeimbohnkdndfigddnkb" target="_blank" rel="noopener"><svg><use href="#i-plus"/></svg><span data-t="join">Tambah percuma dan daftar</span></a>
       </div>
     </div>
-    <p class="intl" data-t="intl">马来西亚以外：专业版 US$4.99 / 月或 US$39.99 / 年；早期用户 US$2.49 / 月或 US$19.99 / 年。现在还不收费，推出时会在插件里通知你。</p>
+    <p class="intl" data-t="intl">Di luar Malaysia: Pro US$4.99 / bulan atau US$39.99 / tahun; pengguna awal US$2.49 / bulan atau US$19.99 / tahun. Belum ada caj lagi. Anda akan dimaklumkan dalam sambungan bila Pro dilancarkan.</p>
   </section>
 
   <section class="wrap faq" id="faq">
-    <h2 data-t="faqT">常见问题</h2>
+    <h2 data-t="faqT">Soalan lazim</h2>
     <div class="faq-grid">
       <div>
-        <details><summary data-t="q1">手机可以用吗？</summary><p data-t="a1">不行。Chrome 扩展只能装在电脑上（Windows 或 Mac 的 Chrome）。你可以在手机上把这个网页的链接传给自己，再到电脑上打开安装。</p></details>
-        <details><summary data-t="q2">真的免费吗？</summary><p data-t="a2">是的，现在全部功能都免费，不用注册，也不用绑卡。以后推出专业版，免费版每天可以发 10 次，基本的发帖功能会一直免费。</p></details>
-        <details><summary data-t="q3">会不会被 Facebook 封号？</summary><p data-t="a3">任何工具都不能保证。发太快、太多，或内容一模一样，都比较容易被限制。建议每个群之间隔 5 分钟以上、每天不要发太多群、遵守每个群的规定。PostDing 默认就有随机间隔、每日上限和遇到警告自动暂停。</p></details>
-        <details><summary data-t="q4">要给你我的 Facebook 密码吗？</summary><p data-t="a4">不用，也绝对不要给任何人。扩展用的是你在 Chrome 里已经登录的 Facebook，你的密码我们看不到。</p></details>
-        <details><summary data-t="q5">发送的时候电脑要开着吗？</summary><p data-t="a5">要。电脑和 Chrome 开着才会发。关机、睡眠或关掉 Chrome 的话会停下来，打开后再继续。</p></details>
+        <details><summary data-t="q1">Boleh guna di telefon?</summary><p data-t="a1">Tidak. Sambungan Chrome hanya untuk Chrome di komputer (Windows atau Mac). Hantar halaman ini kepada diri sendiri dan buka di komputer untuk memasang.</p></details>
+        <details><summary data-t="q2">Betul-betul percuma?</summary><p data-t="a2">Ya. Semua ciri percuma sekarang, tak perlu daftar atau kad. Bila Pro dilancarkan, versi percuma boleh siar 10 kali sehari, dan ciri asas siaran kekal percuma.</p></details>
+        <details><summary data-t="q3">Akaun saya akan disekat?</summary><p data-t="a3">Tiada alat yang boleh jamin. Siar terlalu laju, terlalu banyak atau ayat yang sama lebih mudah disekat. Beri jarak 5 minit atau lebih antara kumpulan, hadkan bilangan sehari dan ikut peraturan setiap kumpulan. PostDing ada jarak rawak, had harian dan berhenti automatik.</p></details>
+        <details><summary data-t="q4">Perlu beri kata laluan Facebook?</summary><p data-t="a4">Tidak, dan jangan beri kepada sesiapa pun. Sambungan ini guna akaun Facebook yang sudah log masuk dalam Chrome. Kami tak nampak kata laluan anda.</p></details>
+        <details><summary data-t="q5">Komputer perlu dibuka?</summary><p data-t="a5">Ya. Ia menghantar semasa komputer dan Chrome dibuka. Jika ditutup, tidur atau Chrome ditutup, ia berhenti dan sambung apabila dibuka semula.</p></details>
       </div>
       <div>
-        <details><summary data-t="q6">买卖群、需要审核的群也可以吗？</summary><p data-t="a6">可以。买卖群会用一般的"讨论"发帖；需要管理员审核的群，帖子会等审核通过才出现，通过后还能自动补上首条评论。</p></details>
-        <details><summary data-t="q8">我的 Facebook 是其他语言，可以用吗？</summary><p data-t="a8">Facebook 本身的语言要设成 English、简体或繁體中文、Bahasa Melayu 或 Bahasa Indonesia。PostDing 是认 Facebook 按钮上的字来操作的，其他语言可能无法正常发帖、评论或删除帖子，扩展会提醒你。帖子内容用什么语言都可以。</p></details>
-        <details><summary data-t="q9">专业版什么时候开始收费？</summary><p data-t="a9">还没定，推出前会在插件里通知你。现在在插件里登记早期用户，推出后再免费 3 个月，之后终身半价。</p></details>
-        <details><summary data-t="q7">遇到问题怎么办？</summary><p data-t="a7">在扩展右上角按"意见反馈"，写下问题直接发送给我们。也可以写信到 grouppostersupport@gmail.com。</p></details>
+        <details><summary data-t="q6">Kumpulan jual beli dan yang perlu kelulusan?</summary><p data-t="a6">Kedua-duanya boleh. Kumpulan jual beli guna siaran perbincangan biasa. Untuk kumpulan yang perlu kelulusan admin, siaran muncul selepas diluluskan, dan komen pertama boleh ditambah automatik selepas itu.</p></details>
+        <details><summary data-t="q8">Facebook saya dalam bahasa lain. Boleh guna?</summary><p data-t="a8">Tetapkan bahasa Facebook kepada English, Cina (Ringkas atau Tradisional), Bahasa Melayu atau Bahasa Indonesia. PostDing mengenal butang Facebook melalui perkataannya, jadi dalam bahasa lain menyiar, mengulas atau memadam mungkin tidak berfungsi, dan sambungan ini akan mengingatkan anda. Siaran anda boleh dalam apa-apa bahasa.</p></details>
+        <details><summary data-t="q9">Bila Pro mula dikenakan bayaran?</summary><p data-t="a9">Belum ditetapkan. Anda akan dimaklumkan dalam sambungan sebelum pelancaran. Daftar sebagai pengguna awal sekarang untuk dapat 3 bulan lagi percuma selepas pelancaran, kemudian separuh harga seumur hidup.</p></details>
+        <details><summary data-t="q7">Kalau ada masalah?</summary><p data-t="a7">Tekan "Maklum balas" di kanan atas sambungan dan hantar mesej kepada kami, atau e-mel grouppostersupport@gmail.com.</p></details>
       </div>
     </div>
   </section>
@@ -495,9 +509,9 @@
   <section class="final">
     <div class="wrap">
       <svg class="fly" aria-hidden="true"><use href="#i-plane"/></svg>
-      <h2 data-t="finalT">今天就把那一个小时省下来</h2>
-      <p data-t="finalS">免费、不用注册，装好就能发第一篇。</p>
-      <a class="btn btn-ink install" href="#" target="_blank" rel="noopener"><svg><use href="#i-plus"/></svg><span data-t="install">免费添加到 Chrome</span></a>
+      <h2 data-t="finalT">Jimatkan sejam itu, mulai hari ini</h2>
+      <p data-t="finalS">Percuma, tak perlu daftar. Siar yang pertama sebaik dipasang.</p>
+      <a class="btn btn-ink install" href="https://chromewebstore.google.com/detail/bhmlmalkmgihoeimbohnkdndfigddnkb" target="_blank" rel="noopener"><svg><use href="#i-plus"/></svg><span data-t="install">Tambah ke Chrome, percuma</span></a>
     </div>
   </section>
 </main>
@@ -505,15 +519,16 @@
 <footer>
   <div class="wrap foot">
     <a class="brand" href="#top"><span class="mark"><svg style="color:var(--blue)"><use href="#i-plane"/></svg></span><span data-t="name">PostDing</span></a>
-    <a href="support.html" data-t="support">使用帮助</a>
-    <a href="privacy.html" data-t="privacy">隐私政策</a>
+    <a href="/support.html" data-t="support">Bantuan</a>
+    <a href="/privacy.html" data-t="privacy">Dasar privasi</a>
     <a href="mailto:grouppostersupport@gmail.com">grouppostersupport@gmail.com</a>
-    <a href="https://www.facebook.com/groupposter.my" target="_blank" rel="noopener" data-t="fbPage">Facebook 专页</a>
-    <p data-t="disclaimer">PostDing 是独立开发的工具，与 Meta Platforms, Inc. 或 Facebook 没有任何关联，也没有获得它们的认可或赞助。Facebook 是 Meta Platforms, Inc. 的商标。</p>
+    <a href="https://www.facebook.com/postding.my" target="_blank" rel="noopener" data-t="fbPage">Halaman Facebook</a>
+    <p data-t="disclaimer">PostDing ialah alat bebas dan tiada kaitan dengan, tidak disokong atau ditaja oleh Meta Platforms, Inc. atau Facebook. Facebook ialah tanda dagangan Meta Platforms, Inc.</p>
   </div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
-<dialog id="zoom"><button type="button" class="zclose" aria-label="关闭">×</button><img alt=""></dialog>
+<div class="lang-hint" id="langHint" hidden><span id="langHintText"></span><a id="langHintGo" href="/"></a><button type="button" id="langHintX" aria-label="×">×</button></div>
+<dialog id="zoom"><button type="button" class="zclose" aria-label="Tutup">×</button><img alt=""></dialog>
 
 <script>
 // 应用店链接
@@ -682,9 +697,9 @@ L.zh = ZH;
 
 const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
 if (isMobile) document.body.classList.add('mobile');
-const urlLang = new URLSearchParams(location.search).get('lang');
 const saved = (() => { try { return localStorage.getItem('gp-lang'); } catch { return null; } })();
-let lang = L[urlLang] ? urlLang : saved || (/^zh/i.test(navigator.language) ? 'zh' : /^(ms|id)/i.test(navigator.language) ? 'ms' : 'en');
+let lang = "ms";
+const PAGES = {"en":{"path":"/","bar":["This page is also in English","Switch to English"]},"zh":{"path":"/zh/","bar":["这个网页有中文版","看中文版"]},"ms":{"path":"/ms/","bar":["Laman ini ada dalam Bahasa Melayu","Tukar ke Bahasa Melayu"]}};
 if (!L[lang]) lang = 'en';
 
 function apply() {
@@ -692,13 +707,13 @@ function apply() {
   document.documentElement.lang = { zh: 'zh-CN', en: 'en', ms: 'ms' }[lang];
   document.querySelectorAll('[data-t]').forEach((el) => { const v = d[el.dataset.t]; if (typeof v === 'string') el.innerHTML = v; });
   document.querySelectorAll('[data-t-alt]').forEach((el) => { const v = d[el.dataset.tAlt]; if (v) el.alt = v; });
-  document.querySelectorAll('img[data-shot]').forEach((img) => { img.src = `media/shot-${img.dataset.shot}-${lang}.png`; });
+  document.querySelectorAll('img[data-shot]').forEach((img) => { img.src = `/media/shot-${img.dataset.shot}-${lang}.png`; });
   // 示范视频跟着语言换；正在播的话换完接着播（从头开始）
   document.querySelectorAll('video[data-vid]').forEach((v) => {
-    const src = `media/demo-${lang}-${v.dataset.vid}.mp4`;
+    const src = `/media/demo-${lang}-${v.dataset.vid}.mp4`;
     if (v.getAttribute('src') === src) return;
     const playing = !v.paused;
-    v.poster = `media/poster-${lang}-${v.dataset.vid}.jpg`;
+    v.poster = `/media/poster-${lang}-${v.dataset.vid}.jpg`;
     v.src = src;
     if (playing) v.play().catch(() => {});
   });
@@ -726,7 +741,7 @@ function setBill(v, anim) {
   if (anim) ['pAmtBox', 'eBox'].forEach((id) => { const el = document.getElementById(id); el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); });
 }
 document.querySelectorAll('.bill button').forEach((b) => b.addEventListener('click', () => setBill(b.dataset.bill, true)));
-document.querySelectorAll('.langs button').forEach((b) => b.addEventListener('click', () => { lang = b.dataset.lang; try { localStorage.setItem('gp-lang', lang); } catch {} apply(); }));
+document.querySelectorAll('.langs button').forEach((b) => b.addEventListener('click', () => { try { localStorage.setItem('gp-lang', b.dataset.lang); } catch {} if (b.dataset.lang !== lang) location.href = PAGES[b.dataset.lang].path + location.hash; }));
 document.querySelectorAll('.install').forEach((a) => a.addEventListener('click', async (e) => {
   if (!isMobile) return;
   e.preventDefault();
@@ -739,6 +754,21 @@ document.querySelectorAll('.install').forEach((a) => a.addEventListener('click',
 }));
 
 apply();
+// 语言提示
+(() => {
+  let saved = null;
+  try { saved = localStorage.getItem('gp-lang'); } catch {}
+  const nav = navigator.language || '';
+  const want = PAGES[saved] ? saved : /^zh/i.test(nav) ? 'zh' : /^(ms|id)/i.test(nav) ? 'ms' : 'en';
+  if (want === lang) return;
+  const box = document.getElementById('langHint'), go = document.getElementById('langHintGo');
+  document.getElementById('langHintText').textContent = PAGES[want].bar[0];
+  go.textContent = PAGES[want].bar[1];
+  go.href = PAGES[want].path + location.hash;
+  go.addEventListener('click', () => { try { localStorage.setItem('gp-lang', want); } catch {} });
+  document.getElementById('langHintX').addEventListener('click', () => { box.hidden = true; try { localStorage.setItem('gp-lang', lang); } catch {} });
+  box.hidden = false;
+})();
 // ---------- 往下滑时出现 ----------
 const REVEAL = '.math-row > *, .feat-grid > *, .video-grid > *, .steps li, .safe h2, .safe .intro, .safe-grid li, .price h2, .price .intro, .plan, .intl, .faq h2, .faq details, .final h2, .final p, .final .btn';
 const revealEls = [...document.querySelectorAll(REVEAL), document.querySelector('.final')];
