@@ -24,6 +24,54 @@
     <xhtml:link rel="alternate" hreflang="ms" href="https://postding.com/ms/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://postding.com/"/>
   </url>
+  <url>
+    <loc>https://postding.com/guides/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postding.com/guides/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://postding.com/zh/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://postding.com/ms/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://postding.com/guides/"/>
+  </url>
+  <url>
+    <loc>https://postding.com/zh/guides/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postding.com/guides/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://postding.com/zh/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://postding.com/ms/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://postding.com/guides/"/>
+  </url>
+  <url>
+    <loc>https://postding.com/ms/guides/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postding.com/guides/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://postding.com/zh/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://postding.com/ms/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://postding.com/guides/"/>
+  </url>
+  <url>
+    <loc>https://postding.com/guides/post-to-multiple-facebook-groups/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postding.com/guides/post-to-multiple-facebook-groups/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://postding.com/zh/guides/post-to-multiple-facebook-groups/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://postding.com/ms/guides/post-to-multiple-facebook-groups/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://postding.com/guides/post-to-multiple-facebook-groups/"/>
+  </url>
+  <url>
+    <loc>https://postding.com/zh/guides/post-to-multiple-facebook-groups/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postding.com/guides/post-to-multiple-facebook-groups/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://postding.com/zh/guides/post-to-multiple-facebook-groups/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://postding.com/ms/guides/post-to-multiple-facebook-groups/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://postding.com/guides/post-to-multiple-facebook-groups/"/>
+  </url>
+  <url>
+    <loc>https://postding.com/ms/guides/post-to-multiple-facebook-groups/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postding.com/guides/post-to-multiple-facebook-groups/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://postding.com/zh/guides/post-to-multiple-facebook-groups/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://postding.com/ms/guides/post-to-multiple-facebook-groups/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://postding.com/guides/post-to-multiple-facebook-groups/"/>
+  </url>
   <url><loc>https://postding.com/support.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://postding.com/privacy.html</loc><lastmod>2026-12-17</lastmod></url>
 </urlset>
