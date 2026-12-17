@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<!-- 这个文件是 _dev/build-site.mjs 生成的，不要直接改：改 _dev/site/index.src.html -->
+<script>(function(){var q=new URLSearchParams(location.search).get('lang'),p={en:'/',zh:'/zh/',ms:'/ms/'};if(!p[q])return;try{localStorage.setItem('gp-lang',q);}catch(e){}if(p[q]!=="/zh/")location.replace(p[q]+location.hash);})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PostDing · 写一次，发遍你所有的 Facebook 群组（免费 Chrome 扩展）</title>
+<meta name="description" content="Chrome 扩展：写一次帖子，自动一个个发到你加入的 Facebook 群组。首条评论、定时发帖、自动顶帖、发帖统计，资料只存在你自己的电脑。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://postding.com/zh/">
+<meta property="og:locale" content="zh_CN">
+<link rel="canonical" href="https://postding.com/zh/">
+<link rel="alternate" hreflang="en" href="https://postding.com/">
+<link rel="alternate" hreflang="zh" href="https://postding.com/zh/">
+<link rel="alternate" hreflang="ms" href="https://postding.com/ms/">
+<link rel="alternate" hreflang="x-default" href="https://postding.com/">
+<meta property="og:title" content="PostDing · 写一次，发遍你所有的 Facebook 群组（免费 Chrome 扩展）">
+<meta property="og:description" content="Chrome 扩展：写一次帖子，自动一个个发到你加入的 Facebook 群组。首条评论、定时发帖、自动顶帖、发帖统计，资料只存在你自己的电脑。">
+<meta property="og:image" content="https://postding.com/media/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232448FF'/%3E%3Cpath fill='%23fff' d='M7.5 15.2 23.3 9c.5-.2 1 .3.8.8l-5.9 15.4c-.2.5-1 .6-1.2.1l-2.7-5.6-5.7-2.8c-.5-.3-.4-1 .9-1.7Z'/%3E%3C/svg%3E">
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #2448FF;
+    --blue-soft: #EEF1FF;
+    --ink: #0A1450;
+    --lime: #D7FF5A;
+    --sub: #4F5779;
+    --line: #E2E6F5;
+    --font: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; interpolate-size: allow-keywords; }
+  body { margin: 0; font: 17px/1.75 var(--font); color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; }
+  main { overflow-x: clip; }
+  a { color: inherit; }
+  img, video { display: block; max-width: 100%; height: auto; }
+  .wrap { width: min(1160px, 100% - 48px); margin: 0 auto; }
+  :focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; border-radius: 8px; }
+  h2 { font-size: clamp(34px, 4.4vw, 56px); line-height: 1.12; font-weight: 900; letter-spacing: -0.02em; margin: 0 0 18px; text-wrap: balance; }
+  h3 { font-size: clamp(26px, 3vw, 38px); line-height: 1.2; font-weight: 900; letter-spacing: -0.01em; margin: 0 0 16px; text-wrap: balance; }
+  .intro { color: var(--sub); max-width: 640px; margin: 0 0 44px; }
+
+  .btn { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; font-weight: 900; text-decoration: none; white-space: nowrap; border: 0; cursor: pointer; font-family: inherit; transition: transform .2s, box-shadow .2s, background .2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0) scale(.98); }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .btn-lime { background: var(--lime); color: var(--ink); padding: 16px 30px; font-size: 18px; }
+  .btn-lime:hover { background: #E4FF85; box-shadow: 0 14px 30px -10px rgba(215,255,90,.75); }
+  .btn-line { color: #fff; padding: 16px 26px; font-size: 17px; font-weight: 700; box-shadow: inset 0 0 0 2px rgba(255,255,255,.35); }
+  .btn-line:hover { box-shadow: inset 0 0 0 2px #fff; }
+  .btn-blue { background: var(--blue); color: #fff; padding: 14px 26px; font-size: 17px; }
+  .btn-blue:hover { background: #1B3BE6; }
+  .btn-ink { background: var(--ink); color: #fff; padding: 16px 30px; font-size: 18px; }
+
+  /* ---------- 第一屏 ---------- */
+  .hero { background: var(--blue); color: #fff; overflow: hidden; }
+  .nav { display: flex; align-items: center; gap: 28px; height: 76px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 19px; text-decoration: none; color: #fff; }
+  .mark { width: 34px; height: 34px; border-radius: 9px; background: #fff; display: grid; place-items: center; flex: none; }
+  .mark svg { width: 19px; height: 19px; }
+  .links { display: flex; gap: 26px; margin-left: 14px; font-size: 15.5px; }
+  .links a { text-decoration: none; color: #fff; opacity: .82; }
+  .links a:hover { opacity: 1; }
+  .pill { background: #fff; color: var(--blue); padding: 10px 20px; font-size: 15px; }
+  .hero-in { text-align: center; padding-top: 52px; }
+  .hero h1 { font-size: clamp(46px, 8vw, 104px); line-height: 1.04; font-weight: 900; letter-spacing: -0.035em; margin: 0; }
+  .hero h1 span { display: block; }
+  html[lang="ms"] .hero h1 { font-size: clamp(42px, 6.4vw, 82px); }
+  .hero .lead { font-size: 19px; color: rgba(255,255,255,.88); margin: 26px auto 32px; max-width: 32em; }
+  .ctas { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  .trust { margin: 22px auto 0; font-size: 14.5px; color: rgba(255,255,255,.75); max-width: 40em; }
+  .pc-note { display: none; max-width: 30em; margin: 20px auto 0; background: rgba(255,255,255,.12); border-radius: 16px; padding: 14px 18px; font-size: 15px; text-align: left; }
+  body.mobile .pc-note { display: block; }
+  body.mobile .install svg { display: none; }
+  .device { width: min(1060px, 100%); margin: 56px auto 0; border-radius: 24px 24px 0 0; background: #fff; padding: 10px 10px 0; box-shadow: 0 -24px 90px rgba(10,20,80,.45); position: relative; animation: rise 1s cubic-bezier(.2,.7,.2,1) .45s both; transition: transform .4s ease-out; will-change: transform; }
+  .device img { width: 100%; border-radius: 16px 16px 0 0; aspect-ratio: 1280 / 800; cursor: zoom-in; }
+  .chip { position: absolute; background: var(--ink); color: #fff; border-radius: 16px; padding: 12px 16px; font-size: 14px; font-weight: 700; display: flex; gap: 10px; align-items: center; box-shadow: 0 20px 40px -16px rgba(0,0,0,.55); white-space: nowrap; }
+  .chip b { color: var(--lime); font-size: 20px; }
+  .c1 { left: -64px; top: 70px; animation: bob 6s ease-in-out infinite; }
+  .c2 { right: -56px; top: 340px; animation: bob 6s ease-in-out -3s infinite; }
+  @keyframes rise { from { translate: 0 110px; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+  @keyframes bob { 50% { translate: 0 -10px; } }
+  @keyframes up { from { opacity: 0; translate: 0 34px; } to { opacity: 1; translate: 0 0; } }
+  .js .hero h1 span, .js .hero .lead, .js .hero .ctas, .js .hero .trust { animation: up .8s cubic-bezier(.2,.7,.2,1) both; }
+  .js .hero h1 span + span { animation-delay: .12s; }
+  .js .hero .lead { animation-delay: .24s; }
+  .js .hero .ctas { animation-delay: .32s; }
+  .js .hero .trust { animation-delay: .4s; }
+
+  /* 往下滑时出现：只在有 js、没开"减少动态"时才藏起来 */
+  .js :is(.math-row > *, .feat-grid > *, .video-grid > *, .steps li, .safe h2, .safe .intro, .safe-grid li, .price h2, .price .intro, .plan, .intl, .faq h2, .faq details, .final h2, .final p, .final .btn) {
+    opacity: 0; translate: 0 32px; transition: opacity .75s ease var(--d, 0s), translate .75s cubic-bezier(.2,.7,.2,1) var(--d, 0s);
+  }
+  .js .feat .panel { translate: 70px 0; }
+  .js .feat.flip .panel { translate: -70px 0; }
+  .js :is(.math-row > *, .feat-grid > *, .video-grid > *, .steps li, .safe h2, .safe .intro, .safe-grid li, .price h2, .price .intro, .plan, .intl, .faq h2, .faq details, .final h2, .final p, .final .btn).in { opacity: 1; translate: 0 0; }
+
+  /* ---------- 以前 / 现在 ---------- */
+  .math { padding: 112px 0 24px; }
+  .math-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 40px; }
+  .big { font-size: clamp(60px, 9vw, 132px); font-weight: 900; line-height: .95; letter-spacing: -0.04em; }
+  .before .big { color: #C9CFE8; position: relative; display: inline-block; }
+  .before .big::after { content: ""; position: absolute; left: -3%; right: -3%; top: 50%; height: 9px; border-radius: 9px; background: rgba(10,20,80,.32); transform-origin: left; }
+  .js .before .big::after { transform: scaleX(0); transition: transform .6s cubic-bezier(.6,0,.2,1) .55s; }
+  .js .before.in .big::after { transform: scaleX(1); }
+  .js .now .big { display: inline-block; transition: scale .5s cubic-bezier(.3,1.6,.5,1) .9s; scale: .7; }
+  .js .now.in .big { scale: 1; }
+  .now .big { color: var(--blue); }
+  .math-row p { margin: 14px 0 0; color: var(--sub); max-width: 22em; }
+  .arrow { width: 72px; height: 72px; color: var(--ink); margin-bottom: 30px; }
+
+  /* ---------- 功能 ---------- */
+  .feat { padding: 112px 0 0; }
+  .feat + .feat { padding-top: 96px; }
+  .feat-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 64px; align-items: center; }
+  .feat.flip .feat-grid { grid-template-columns: 1.2fr 0.8fr; }
+  .feat.flip .panel { order: -1; }
+  .feat p { color: var(--sub); margin: 0 0 22px; }
+  .ticks { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .ticks li { display: flex; gap: 10px; align-items: flex-start; }
+  .ticks li svg { width: 20px; height: 20px; flex: none; margin-top: 4px; color: var(--blue); }
+  .pro { display: inline-block; font-size: 12px; font-weight: 700; color: var(--blue); background: var(--blue-soft); border-radius: 999px; padding: 0 9px; margin-left: 8px; vertical-align: 2px; white-space: nowrap; }
+  .panel { background: var(--blue-soft); border-radius: 32px; padding: 36px 0 0 36px; overflow: hidden; cursor: zoom-in; }
+  .feat.flip .panel { padding: 36px 36px 0 0; }
+  .panel img { border-radius: 14px 0 0 0; box-shadow: 0 24px 50px -24px rgba(10,20,80,.4); aspect-ratio: 1280 / 800; transition: transform .6s cubic-bezier(.2,.7,.2,1); transform-origin: 0 0; }
+  .panel:hover img { transform: scale(1.035); }
+  .feat.flip .panel img { transform-origin: 100% 0; }
+  .feat.flip .panel img { border-radius: 0 14px 0 0; }
+
+  /* ---------- 视频、三步 ---------- */
+  .video { padding: 120px 0 0; }
+  .video-grid { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 56px; align-items: center; }
+  .screen video { width: 100%; border-radius: 24px; background: var(--ink); }
+  .screen .tall { display: none; }
+  .steps { list-style: none; margin: 72px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; counter-reset: s; }
+  .steps li { counter-increment: s; border-top: 3px solid var(--ink); padding-top: 22px; }
+  .steps li::before { transition: color .3s, translate .3s; content: counter(s); display: block; font-size: 56px; font-weight: 900; line-height: 1; color: var(--blue); margin-bottom: 14px; }
+  .steps h4 { font-size: 21px; margin: 0 0 8px; font-weight: 900; }
+  .steps p { margin: 0; color: var(--sub); font-size: 16px; }
+  .steps li:hover::before { color: var(--ink); translate: 6px 0; }
+  .steps-note { margin: 26px 0 0; color: var(--sub); font-size: 15.5px; }
+
+  /* ---------- 安全 ---------- */
+  .safe { background: var(--blue); color: #fff; padding: 104px 0; margin-top: 120px; }
+  .safe .intro { color: rgba(255,255,255,.85); }
+  .safe-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px 40px; }
+  .safe-grid svg { width: 34px; height: 34px; color: var(--lime); margin-bottom: 14px; transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+  .safe-grid li:hover svg { transform: rotate(-10deg) scale(1.18); }
+  .safe-grid b { display: block; font-size: 19px; margin-bottom: 6px; }
+  .safe-grid span { font-size: 15.5px; color: rgba(255,255,255,.8); line-height: 1.65; }
+
+  /* ---------- 价格 ---------- */
+  .price { padding: 112px 0 0; }
+  .plans { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 24px; }
+  .plan { border-radius: 32px; padding: 40px; display: flex; flex-direction: column; }
+  .plan-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .bill { display: inline-flex; background: rgba(255,255,255,.1); border-radius: 999px; padding: 4px; }
+  .bill button { all: unset; cursor: pointer; padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 700; color: rgba(255,255,255,.75); transition: background .25s, color .25s; }
+  .bill button:focus-visible { outline: 3px solid var(--lime); }
+  .bill button[aria-pressed="true"] { background: var(--lime); color: var(--ink); }
+  .swap { animation: swap .45s cubic-bezier(.2,.7,.2,1); }
+  @keyframes swap { from { opacity: 0; translate: 0 12px; } }
+  .plan.free { background: var(--blue-soft); }
+  .plan.paid { background: var(--ink); color: #fff; }
+  .plan h3 { font-size: 22px; margin: 0; }
+  .amt { font-size: clamp(48px, 5vw, 64px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.05; margin: 16px 0 6px; }
+  .amt small { font-size: 18px; font-weight: 500; letter-spacing: 0; opacity: .7; }
+  .plan .note { margin: 0 0 26px; font-size: 15px; opacity: .75; }
+  .plan ul { list-style: none; padding: 0; margin: 0 0 32px; display: grid; gap: 9px; font-size: 15.5px; }
+  .plan li { display: flex; gap: 10px; }
+  .plan li svg { width: 18px; height: 18px; flex: none; margin-top: 5px; color: var(--blue); }
+  .plan.paid li svg { color: var(--lime); }
+  .plan.paid ul { grid-template-columns: 1fr 1fr; column-gap: 20px; }
+  .plan .btn { margin-top: auto; align-self: flex-start; }
+  .early { background: var(--lime); color: var(--ink); border-radius: 20px; padding: 20px 22px; margin: 0 0 28px; }
+  .early b { display: block; font-size: 17px; }
+  .early span { font-size: 15px; }
+  .early .e-amt { font-size: 34px; font-weight: 900; letter-spacing: -0.02em; }
+  .intl { margin: 20px 0 0; font-size: 14.5px; color: var(--sub); }
+
+  /* ---------- 常见问题 ---------- */
+  .faq { padding: 112px 0; }
+  .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; margin-top: 26px; align-items: start; }
+  .faq details { border-top: 2px solid var(--line); }
+  .faq summary { cursor: pointer; list-style: none; padding: 18px 0; font-weight: 700; font-size: 18px; display: flex; justify-content: space-between; gap: 16px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; color: var(--blue); font-size: 26px; line-height: 1; font-weight: 500; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq details p { margin: 0 0 20px; color: var(--sub); font-size: 16px; }
+  .faq summary::after { transition: transform .3s; }
+  .faq summary:hover { color: var(--blue); }
+  .faq details::details-content { block-size: 0; overflow: clip; transition: block-size .35s ease, content-visibility .35s allow-discrete; }
+  .faq details[open]::details-content { block-size: auto; }
+
+  /* ---------- 最后 ---------- */
+  .final { background: var(--lime); padding: 104px 0; text-align: center; position: relative; overflow: hidden; }
+  .fly { position: absolute; left: 0; top: 70%; width: 70px; height: 70px; color: var(--ink); opacity: 0; pointer-events: none; }
+  .js .final.in .fly { animation: fly 2.6s cubic-bezier(.5,0,.4,1) .3s both; }
+  @keyframes fly { 0% { opacity: 0; translate: -120px 60px; rotate: 10deg; } 12% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; translate: calc(100vw + 40px) -260px; rotate: -12deg; } }
+  #zoom { border: 0; padding: 0; background: transparent; width: min(1280px, 94vw); max-width: none; overflow: visible; }
+  #zoom[open] { animation: zin .3s cubic-bezier(.2,.7,.2,1); }
+  @keyframes zin { from { opacity: 0; scale: .94; } }
+  #zoom::backdrop { background: rgba(10,20,80,.82); backdrop-filter: blur(4px); }
+  #zoom img { width: 100%; border-radius: 16px; box-shadow: 0 40px 80px -20px rgba(0,0,0,.6); cursor: zoom-out; }
+  .zclose { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--ink); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
+  .final h2 { font-size: clamp(38px, 6.4vw, 84px); line-height: 1.06; letter-spacing: -0.035em; margin: 0 auto 18px; max-width: 14em; }
+  .final p { margin: 0 0 34px; opacity: .75; }
+  footer { background: var(--ink); color: rgba(255,255,255,.72); padding: 44px 0 52px; font-size: 14px; }
+  .foot { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; }
+  .foot a { text-decoration: none; }
+  .foot a:hover { color: #fff; }
+  .foot .brand { font-size: 16px; margin-right: 12px; }
+  .foot .mark { width: 28px; height: 28px; }
+  .foot p { width: 100%; margin: 10px 0 0; font-size: 13px; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 14px; font-size: 15px; opacity: 0; pointer-events: none; transition: .25s; max-width: calc(100% - 32px); text-align: center; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 1020px) {
+    .chip { display: none; }
+    .links { display: none; }
+  }
+  @media (max-width: 900px) {
+    .math-row { grid-template-columns: 1fr; gap: 24px; }
+    .arrow { transform: rotate(90deg); margin: 0; width: 52px; height: 52px; }
+    .feat-grid, .feat.flip .feat-grid, .video-grid, .plans, .faq-grid { grid-template-columns: 1fr; gap: 36px; }
+    .feat.flip .panel { order: 0; padding: 28px 0 0 28px; }
+    .feat.flip .panel img { border-radius: 14px 0 0 0; }
+    .panel { padding: 28px 0 0 28px; }
+    .screen { max-width: 420px; margin: 0 auto; width: 100%; }
+    .screen .wide { display: none; }
+    .screen .tall { display: block; }
+    .steps { grid-template-columns: 1fr; gap: 28px; margin-top: 48px; }
+    .safe-grid { grid-template-columns: 1fr 1fr; gap: 32px 24px; }
+    .plan { padding: 30px 24px; }
+    .plan.paid ul { grid-template-columns: 1fr; }
+    .math, .feat, .price, .faq { padding-top: 80px; }
+    .video { padding-top: 88px; }
+    .safe { margin-top: 88px; padding: 80px 0; }
+  }
+  @media (max-width: 600px) {
+    .pill { display: none; }
+    .nav { height: 64px; gap: 12px; }
+    .hero-in { padding-top: 32px; }
+    .hero .lead { font-size: 17px; }
+    .safe-grid { grid-template-columns: 1fr; }
+    .btn-lime, .btn-ink { padding: 15px 24px; font-size: 17px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+  /* 功能：一排按钮，每 5 秒自动换下一个；按了或滑过就不再自动换；手机可以左右滑 */
+  .tour { padding: 112px 0 0; }
+  .tour h2 { margin-bottom: 24px; }
+  .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 36px; }
+  .tabs button { font: inherit; font-size: 16px; font-weight: 700; line-height: 1.4; border: 2px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 10px 20px; cursor: pointer; position: relative; overflow: hidden; flex: none; transition: background .2s, border-color .2s, color .2s; }
+  .tabs button:hover { border-color: var(--ink); }
+  .tabs button[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .tabs button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .tabs .prog { position: absolute; left: 0; bottom: 0; height: 4px; width: 0; background: var(--lime); }
+  .tview { overflow: hidden; touch-action: pan-y; user-select: none; }
+  .ttrack { display: flex; will-change: transform; }
+  .tslide { flex: 0 0 100%; min-width: 0; display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 64px; align-items: center; }
+  .tslide p { color: var(--sub); margin: 0 0 22px; }
+  .tslide img { -webkit-user-drag: none; }
+  .freetag { display: inline-block; font-size: 12px; font-weight: 700; color: var(--blue); background: var(--blue-soft); border-radius: 999px; padding: 2px 10px; margin-left: 10px; vertical-align: 3px; letter-spacing: 0; }
+  @media (max-width: 900px) {
+    .tour { padding-top: 80px; }
+    .tabs { flex-wrap: nowrap; overflow-x: auto; margin: 0 -24px 28px 0; padding-right: 24px; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tabs button { white-space: nowrap; font-size: 15px; padding: 8px 16px; }
+    .tslide { grid-template-columns: 1fr; gap: 26px; align-content: start; }
+  }
+
+  /* 顶栏（改）：一直跟着；在蓝色第一屏上是蓝的，滑过第一屏变白色半透明 */
+  header { position: sticky; top: 0; z-index: 30; background: var(--blue); color: #fff; transition: background .3s, box-shadow .3s; }
+  header .nav { transition: height .3s; }
+  header.light { background: rgba(255,255,255,.9); backdrop-filter: saturate(1.6) blur(14px); box-shadow: 0 1px 0 var(--line), 0 10px 30px -18px rgba(10,20,80,.35); }
+  header.light .nav { height: 64px; }
+  header.light .brand, header.light .links a { color: var(--ink); }
+  header.light .mark { background: var(--blue); }
+  header.light .mark svg { color: #fff !important; }
+  header.light .pill { background: var(--blue); color: #fff; }
+  .links a { position: relative; padding: 6px 0; }
+  .links a.on { opacity: 1; font-weight: 700; }
+  .links a.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; border-radius: 3px; background: var(--lime); }
+  header.light .links a.on::after { background: var(--blue); }
+  /* 语言：地球＋现在的语言，按了往下开 */
+  .lang { margin-left: auto; position: relative; }
+  .lang-btn { all: unset; cursor: pointer; display: flex; align-items: center; gap: 7px; padding: 8px 12px 8px 11px; border-radius: 999px; font-size: 15px; font-weight: 700; color: #fff; border: 1.5px solid rgba(255,255,255,.35); transition: background .2s, border-color .2s; }
+  .lang-btn:hover, .lang-btn[aria-expanded="true"] { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.6); }
+  .lang-btn svg { width: 18px; height: 18px; }
+  .lang-btn .chev { width: 15px; height: 15px; opacity: .8; transition: transform .2s; }
+  .lang-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+  .lang-btn:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
+  header.light .lang-btn { color: var(--ink); border-color: var(--line); }
+  header.light .lang-btn:hover, header.light .lang-btn[aria-expanded="true"] { background: var(--blue-soft); border-color: #C9D2FF; }
+  .lang-menu { position: absolute; right: 0; top: calc(100% + 10px); min-width: 200px; background: #fff; border-radius: 16px; padding: 6px; box-shadow: 0 18px 50px -12px rgba(10,20,80,.35), 0 0 0 1px rgba(10,20,80,.06); display: none; flex-direction: column; gap: 2px; }
+  .lang.open .lang-menu { display: flex; animation: lmIn .18s ease-out; }
+  @keyframes lmIn { from { opacity: 0; transform: translateY(-6px); } }
+  .lang-menu button { all: unset; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 11px 14px; border-radius: 11px; font-size: 15.5px; color: var(--ink); white-space: nowrap; }
+  .lang-menu button:hover, .lang-menu button:focus-visible { background: var(--blue-soft); }
+  .lang-menu button svg { width: 18px; height: 18px; color: var(--blue); visibility: hidden; }
+  .lang-menu button[aria-pressed="true"] { font-weight: 700; color: var(--blue); }
+  .lang-menu button[aria-pressed="true"] svg { visibility: visible; }
+  @media (max-width: 600px) { .lang-btn { padding: 7px 10px; font-size: 14px; } .lang-menu { min-width: 180px; } }
+  .lang-hint { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 60; display: flex; align-items: center; gap: 14px; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 8px 8px 8px 20px; box-shadow: 0 12px 32px rgba(10,20,80,.16); font-size: 15px; white-space: nowrap; max-width: calc(100% - 24px); }
+  .lang-hint[hidden] { display: none; }
+  .lang-hint a { background: var(--blue); color: #fff; text-decoration: none; font-weight: 700; border-radius: 999px; padding: 6px 16px; }
+  .lang-hint button { border: 0; background: none; color: var(--sub); font-size: 22px; line-height: 1; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; }
+  .lang-hint button:hover { background: var(--blue-soft); }
+  @media (max-width: 560px) { .lang-hint { left: 12px; right: 12px; transform: none; max-width: none; white-space: normal; gap: 8px; font-size: 14px; padding: 8px 6px 8px 16px; border-radius: 20px; } .lang-hint span { flex: 1; } .lang-hint a { flex: none; padding: 6px 12px; } }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://postding.com/#org","name":"PostDing","url":"https://postding.com/","email":"grouppostersupport@gmail.com","sameAs":["https://chromewebstore.google.com/detail/bhmlmalkmgihoeimbohnkdndfigddnkb","https://www.facebook.com/postding.my"]},{"@type":"WebSite","@id":"https://postding.com/#site","name":"PostDing","url":"https://postding.com/","publisher":{"@id":"https://postding.com/#org"},"inLanguage":["en","zh-CN","ms"]},{"@type":"SoftwareApplication","@id":"https://postding.com/#app","name":"PostDing","url":"https://postding.com/zh/","description":"Chrome 扩展：写一次帖子，自动一个个发到你加入的 Facebook 群组。首条评论、定时发帖、自动顶帖、发帖统计，资料只存在你自己的电脑。","applicationCategory":"BrowserApplication","operatingSystem":"Windows, macOS (Google Chrome)","downloadUrl":"https://chromewebstore.google.com/detail/bhmlmalkmgihoeimbohnkdndfigddnkb","installUrl":"https://chromewebstore.google.com/detail/bhmlmalkmgihoeimbohnkdndfigddnkb","image":"https://postding.com/media/og.jpg","inLanguage":["en","zh-CN","ms"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://postding.com/#org"}},{"@type":"FAQPage","@id":"https://postding.com/zh/#faq","inLanguage":"zh-CN","mainEntity":[{"@type":"Question","name":"手机可以用吗？","acceptedAnswer":{"@type":"Answer","text":"不行。Chrome 扩展只能装在电脑上（Windows 或 Mac 的 Chrome）。你可以在手机上把这个网页的链接传给自己，再到电脑上打开安装。"}},{"@type":"Question","name":"真的免费吗？","acceptedAnswer":{"@type":"Answer","text":"是的，现在全部功能都免费，不用注册，也不用绑卡。以后推出专业版，免费版每天可以发 10 次，基本的发帖功能会一直免费。"}},{"@type":"Question","name":"会不会被 Facebook 封号？","acceptedAnswer":{"@type":"Answer","text":"任何工具都不能保证。发太快、太多，或内容一模一样，都比较容易被限制。建议每个群之间隔 5 分钟以上、每天不要发太多群、遵守每个群的规定。PostDing 默认就有随机间隔、每日上限和遇到警告自动暂停。"}},{"@type":"Question","name":"要给你我的 Facebook 密码吗？","acceptedAnswer":{"@type":"Answer","text":"不用，也绝对不要给任何人。扩展用的是你在 Chrome 里已经登录的 Facebook，你的密码我们看不到。"}},{"@type":"Question","name":"发送的时候电脑要开着吗？","acceptedAnswer":{"@type":"Answer","text":"要。电脑和 Chrome 开着才会发。关机、睡眠或关掉 Chrome 的话会停下来，打开后再继续。"}},{"@type":"Question","name":"买卖群、需要审核的群也可以吗？","acceptedAnswer":{"@type":"Answer","text":"可以。买卖群会用一般的\"讨论\"发帖；需要管理员审核的群，帖子会等审核通过才出现，通过后还能自动补上首条评论。"}},{"@type":"Question","name":"遇到问题怎么办？","acceptedAnswer":{"@type":"Answer","text":"在扩展右上角按\"意见反馈\"，写下问题直接发送给我们。也可以写信到 grouppostersupport@gmail.com。"}},{"@type":"Question","name":"我的 Facebook 是其他语言，可以用吗？","acceptedAnswer":{"@type":"Answer","text":"Facebook 本身的语言要设成 English、简体或繁體中文、Bahasa Melayu 或 Bahasa Indonesia。PostDing 是认 Facebook 按钮上的字来操作的，其他语言可能无法正常发帖、评论或删除帖子，扩展会提醒你。帖子内容用什么语言都可以。"}},{"@type":"Question","name":"专业版什么时候开始收费？","acceptedAnswer":{"@type":"Answer","text":"还没定，推出前会在插件里通知你。现在在插件里登记早期用户，推出后再免费 3 个月，之后终身半价。"}}]}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M2.6 10.4 21 3.2c.6-.2 1.1.4.9 1l-6.9 17.9c-.2.6-1.1.7-1.4.1l-3.1-6.5-6.6-3.3c-.6-.3-.5-1.2.2-1.4Z" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 72 72"><path d="M8 36h52M42 18l18 18-18 18" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 16a8 8 0 1116 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 16l4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 8h13v5a6 6 0 01-6 6h-1a6 6 0 01-6-6V8z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17 10h1.5a2.5 2.5 0 010 5H17" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3.5v2M12 3.5v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6l7-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="10" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 18.5h19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3 19c.8-3 3.2-4.5 6-4.5s5.2 1.5 6 4.5M17 11l2 2 3-3.5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3Z"/></g></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-tick" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+<header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="PostDing"><span class="mark"><svg style="color:var(--blue)"><use href="#i-plane"/></svg></span><span data-t="name">PostDing</span></a>
+      <nav class="links" aria-label="Menu"><a href="#features" data-t="navFeat">功能</a><a href="#price" data-t="navPrice">价格</a><a href="#faq" data-t="navFaq">常见问题</a></nav>
+      <div class="lang">
+        <button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Language"><svg><use href="#i-globe"/></svg><span id="langNow">中文</span><svg class="chev"><use href="#i-chev"/></svg></button>
+        <div class="langs lang-menu" role="group" aria-label="Language"><button data-lang="zh">中文<svg><use href="#i-tick"/></svg></button><button data-lang="en">English<svg><use href="#i-tick"/></svg></button><button data-lang="ms">Bahasa Melayu<svg><use href="#i-tick"/></svg></button></div>
+      </div>
+      <a class="btn pill install" href="https://chromewebstore.google.com/detail/bhmlmalkmgihoeimbohnkdndfigddnkb" target="_blank" rel="noopener"><span data-t="installShort">免费添加</span></a>
+    </div>
+</header>
+<div class="hero" id="top">
+  <section class="wrap hero-in">
+    <h1><span data-t="h1a">写一次。</span><span data-t="h1b">发遍所有群。</span></h1>
+    <p class="lead" data-t="lead">勾选你的 Facebook 群组，按开始。PostDing 一个一个群帮你发，每个群之间随机等几分钟。你去忙生意，它在后台慢慢发完。</p>
+    <div class="ctas">
+      <a class="btn btn-lime install" href="https://chromewebstore.google.com/detail/bhmlmalkmgihoeimbohnkdndfigddnkb" target="_blank" rel="noopener"><svg><use href="#i-plus"/></svg><span data-t="install">免费添加到 Chrome</span></a>
+      <a class="btn btn-line" href="#video"><svg><use href="#i-play"/></svg><span data-t="watch">看 40 秒示范</span></a>
+    </div>
+    <div class="pc-note"><b data-t="pcTitle">要在电脑上安装</b><br><span data-t="pcBody">扩展只能装在电脑的 Chrome（Windows 或 Mac）。按上面的按钮复制链接，传给自己，到电脑上打开就好。</span></div>
+    <p class="trust" data-t="trust">不用注册。资料只存在你的电脑。中文、English、Bahasa Melayu。</p>
+    <div class="device">
+      <img data-shot="1" src="/media/shot-1-zh.png" width="1280" height="800" alt="PostDing 控制面板：正在一个个群发帖" data-t-alt="alt1">
+      <div class="chip c1" aria-hidden="true" data-t="chip1">每个群随机等 <b>3–6</b> 分钟</div>
+      <div class="chip c2" aria-hidden="true" data-t="chip2">定时发帖 <b>每天 12:00</b></div>
+    </div>
+  </section>
+</div>
+
+<main>
+  <section class="wrap math">
+    <div class="math-row">
+      <div class="before"><div class="big" data-t="beforeBig">1 小时</div><p data-t="beforeP">24 个群，一个个打开、贴文字、加照片、发布，以前要花一个多小时。</p></div>
+      <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+      <div class="now"><div class="big" data-t="nowBig">按 1 次</div><p data-t="nowP">现在写一次、勾选群组、按开始。发到哪里，控制面板上一目了然。</p></div>
+    </div>
+  </section>
+
+  <section class="wrap tour" id="features">
+    <h2 data-t="tourT">它能帮你做什么</h2>
+    <div class="tabs" role="tablist"><button type="button" role="tab" id="tb1" aria-controls="tp1" aria-selected="true"><span data-t="tab1">专页一键加群</span><span class="prog"></span></button><button type="button" role="tab" id="tb2" aria-controls="tp2" aria-selected="false"><span data-t="tab2">自动换说法</span><span class="prog"></span></button><button type="button" role="tab" id="tb3" aria-controls="tp3" aria-selected="false"><span data-t="tab3">发完跟进</span><span class="prog"></span></button><button type="button" role="tab" id="tb4" aria-controls="tp4" aria-selected="false"><span data-t="tab4">定时发帖</span><span class="prog"></span></button><button type="button" role="tab" id="tb5" aria-controls="tp5" aria-selected="false"><span data-t="tab5">发帖统计</span><span class="prog"></span></button></div>
+    <div class="tview"><div class="ttrack">
+      <div class="tslide" role="tabpanel" id="tp1" aria-labelledby="tb1" aria-hidden="false">
+        <div><h3 data-t="t1t">一按找出所有群，<br>专页也能一键加群</h3><p data-t="t1d">按一下就列出你加入的所有群，按群名自动分好类。新开的专页没几个群？它帮你用专页一个个加入个人号的群。</p><ul class="ticks"><li><svg><use href="#i-check"/></svg><span data-t="t1a">找出你加入的所有群，按名字分好类</span></li><li><svg><use href="#i-check"/></svg><span data-t="t1b">专页一键加入个人号的群，可以按分组选</span></li><li><svg><use href="#i-check"/></svg><span data-t="t1c">慢慢一个个加，Facebook 说不能再加就自动停</span></li></ul></div>
+        <div class="panel"><img data-shot="3" src="/media/shot-3-zh.png" width="1280" height="800" loading="lazy" draggable="false" alt="用专页加入个人号的群" data-t-alt="altT1"></div>
+      </div>
+      <div class="tslide" role="tabpanel" id="tp2" aria-labelledby="tb2" aria-hidden="true">
+        <div><h3 data-t="t2t">每个群自动换说法，<br>发之前先看一眼</h3><p data-t="t2d">写一次就好。选一段字按"换几种说法"，每个群随机用一种，帖子不会一模一样。发之前按"预览"，看看在群里会是什么样子。</p><ul class="ticks"><li><svg><use href="#i-check"/></svg><span data-t="t2a">每个群随机换问候语、结尾</span></li><li><svg><use href="#i-check"/></svg><span data-t="t2b">预览：在群里看起来会是这样</span></li><li><svg><use href="#i-check"/></svg><span><span data-t="t2c">同一篇写中文、英文、马来文，每个群发它的语言</span><span class="pro" data-t="pro">专业版</span></span></li></ul></div>
+        <div class="panel"><img data-shot="2" src="/media/shot-2-zh.png" width="1280" height="800" loading="lazy" draggable="false" alt="预览帖子，每个群自动换说法" data-t-alt="altT2"></div>
+      </div>
+      <div class="tslide" role="tabpanel" id="tp3" aria-labelledby="tb3" aria-hidden="true">
+        <div><h3 data-t="t3t">发完会跟进，<br>发错能一键删掉</h3><p data-t="t3d">很多群不准在帖子里放链接，那就放在首条评论。帖子沉下去了，隔几小时帮你顶上来；发错了，整批从所有群删掉。</p><ul class="ticks"><li><svg><use href="#i-check"/></svg><span data-t="t3a">首条评论：链接、价格、地址放这里</span></li><li><svg><use href="#i-check"/></svg><span><span data-t="t3b">自动顶帖：隔多久、顶几次你来定</span><span class="pro" data-t="pro">专业版</span></span></li><li><svg><use href="#i-check"/></svg><span data-t="t3c">帖子被管理员删除、拒绝，很快就知道</span></li></ul></div>
+        <div class="panel"><img data-shot="6" src="/media/shot-6-zh.png" width="1280" height="800" loading="lazy" draggable="false" alt="我的帖子：跟进和一键删除" data-t-alt="altT3"></div>
+      </div>
+      <div class="tslide" role="tabpanel" id="tp4" aria-labelledby="tb4" aria-hidden="true">
+        <div><h3 data-t="t4t">定好时间，<br>到点自动发</h3><p data-t="t4d">每天中午的午餐、周末的促销、每周一和周四的招聘，各自设好内容和群组。到时间 Chrome 开着，它就自己开始。</p><ul class="ticks"><li><svg><use href="#i-check"/></svg><span><span data-t="t4a">一次、每天、每周、每月都可以</span><span class="pro" data-t="pro">专业版</span></span></li><li><svg><use href="#i-check"/></svg><span data-t="t4b">Chrome 关了就先不发，下次打开再补</span></li></ul></div>
+        <div class="panel"><img data-shot="5" src="/media/shot-5-zh.png" width="1280" height="800" loading="lazy" draggable="false" alt="定时发帖" data-t-alt="altT4"></div>
+      </div>
+      <div class="tslide" role="tabpanel" id="tp5" aria-labelledby="tb5" aria-hidden="true">
+        <div><h3 data-t="t5t">哪些群有用，<br>一看就知道</h3><p data-t="t5d">每天发了多少、成功多少、还在等管理员审核的有几篇，哪个群老是拒绝或删帖，发帖统计都帮你记着。</p><ul class="ticks"><li><svg><use href="#i-check"/></svg><span data-t="t5a">今天、7 天、30 天，每天一根柱子</span></li><li><svg><use href="#i-check"/></svg><span data-t="t5b">认出被管理员拒绝、被删除的帖子</span></li><li><svg><use href="#i-check"/></svg><span><span data-t="t5c">群组表现，导出 Excel</span><span class="pro" data-t="pro">专业版</span></span></li></ul></div>
+        <div class="panel"><img data-shot="4" src="/media/shot-4-zh.png" width="1280" height="800" loading="lazy" draggable="false" alt="发帖统计" data-t-alt="altT5"></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="wrap video" id="video">
+    <div class="video-grid">
+      <div>
+        <h2 data-t="videoT">40 秒看完怎么用</h2>
+        <p class="intro" data-t="videoS">从找出群组、写帖子、勾选群组，到一个个发出去。</p>
+      </div>
+      <div class="screen">
+        <video class="wide" data-vid="wide" src="/media/demo-zh-wide.mp4" poster="/media/poster-zh-wide.jpg" muted loop playsinline controls preload="none" aria-label="PostDing 操作示范"></video>
+        <video class="tall" data-vid="tall" src="/media/demo-zh-tall.mp4" poster="/media/poster-zh-tall.jpg" muted loop playsinline controls preload="none" aria-label="PostDing 操作示范"></video>
+      </div>
+    </div>
+    <ol class="steps">
+      <li><h4 data-t="s1t">找出你的群组</h4><p data-t="s1d">按一下，就会列出你加入的所有群，还会按群名自动分好类，例如餐饮、二手买卖、吉隆坡。</p></li>
+      <li><h4 data-t="s2t">写帖子、选群</h4><p data-t="s2d">写一次就好，可以加照片和视频。勾选要发的群，或按分类一次选好。</p></li>
+      <li><h4 data-t="s3t">按开始</h4><p data-t="s3d">它会一个个打开群、贴上、发布，每个群之间随机等待。第一次建议先试 1–2 个群。</p></li>
+    </ol>
+    <p class="steps-note" data-t="howS">开始前，先在电脑的 Chrome 里登录 Facebook。</p>
+  </section>
+
+  <section class="safe">
+    <div class="wrap">
+      <h2 data-t="safeT">慢慢发，比较不容易被限制</h2>
+      <p class="intro" data-t="safeS">发太快、太密，最容易被 Facebook 限制。PostDing 默认就照真人的节奏发，遇到不对劲就先停下来。</p>
+      <ul class="safe-grid">
+        <li><svg><use href="#i-dice"/></svg><b data-t="g1t">随机间隔</b><span data-t="g1d">每个群之间等多久由你决定，每次再随机加减一点，不会一下子连着发。</span></li>
+        <li><svg><use href="#i-gauge"/></svg><b data-t="g2t">每日上限、分批休息</b><span data-t="g2d">今天发够了就自动暂停，明天再继续。也可以每发几个群就休息几分钟。</span></li>
+        <li><svg><use href="#i-shield"/></svg><b data-t="g3t">遇到警告就暂停</b><span data-t="g3d">Facebook 出现限制提示、没登录或窗口被关掉，就会先停下来。</span></li>
+        <li><svg><use href="#i-lock"/></svg><b data-t="g4t">不碰你的密码</b><span data-t="g4d">用的是你在 Chrome 里已经登录的 Facebook。我们看不到、也不会要你的密码。</span></li>
+        <li><svg><use href="#i-laptop"/></svg><b data-t="g5t">资料只在你的电脑</b><span data-t="g5d">群组、帖子、照片、记录都不会传给我们，也没有追踪。</span></li>
+        <li><svg><use href="#i-people"/></svg><b data-t="g6t">只发你加入的群</b><span data-t="g6d">留言、顶帖也只在你自己的帖子下面，不会去碰别人的帖子。</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap price" id="price">
+    <h2 data-t="priceT">现在所有功能都免费</h2>
+    <p class="intro" data-t="priceS">专业版推出之前，在插件里登记早期用户：推出后再免费用 3 个月，之后终身半价。基本的发帖功能会一直免费。</p>
+    <div class="plans">
+      <div class="plan free">
+        <h3><span data-t="freeT">免费版</span><span class="freetag" data-t="freeTag">专业版推出后</span></h3>
+        <div class="amt">RM0 <small data-t="forever">永久</small></div>
+        <p class="note" data-t="freeNote">现在什么都能用；专业版推出后，免费版有这些</p>
+        <ul>
+          <li><svg><use href="#i-check"/></svg><span data-t="fr1"><b>每天发 10 次</b>（发到 1 个群算 1 次）</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-t="fr2">每篇最多 10 张照片或 1 个视频</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-t="fr3">首条评论</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-t="fr4">自动找出你加入的群，按名字分组</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-t="fr5">随机间隔、每日上限、分批休息</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-t="fr6">"我的帖子"一键删除</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-t="fr7">发帖统计（今天、7 天、30 天）</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-t="fr8">清理群里的旧帖子，每天 20 条</span></li>
+        </ul>
+        <a class="btn btn-blue install" href="https://chromewebstore.google.com/detail/bhmlmalkmgihoeimbohnkdndfigddnkb" target="_blank" rel="noopener"><svg><use href="#i-plus"/></svg><span data-t="install">免费添加到 Chrome</span></a>
+      </div>
+      <div class="plan paid">
+        <div class="plan-head">
+          <h3 data-t="paidT">专业版</h3>
+          <div class="bill" role="group" aria-label="月付或年付"><button type="button" data-bill="m" aria-pressed="true" data-t="billM">月付</button><button type="button" data-bill="y" aria-pressed="false" data-t="billY">年付省 33%</button></div>
+        </div>
+        <div class="amt" id="pAmtBox"><span id="pAmt">RM19.90</span> <small id="pUnit">/ 月</small></div>
+        <p class="note" id="pNote">或 RM159.90 / 年，省 33%</p>
+        <div class="early">
+          <b data-t="earlyT">早期用户终身半价</b>
+          <span id="eBox"><span class="e-amt" id="eAmt">RM9.90</span> <span id="eUnit">/ 月</span></span><br><span data-t="earlyD">推出前在插件里登记，推出后先再免费 3 个月。</span>
+        </div>
+        <ul>
+          <li><svg><use href="#i-check"/></svg><b data-t="pd1">发帖次数不限</b></li>
+          <li><svg><use href="#i-check"/></svg><span data-t="pd2">定时发帖</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-t="pd3">自动顶帖</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-t="pd4">审核通过后补评论</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-t="pd5">自动删除</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-t="pd6">中英马多种语言版本</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-t="pd7">发帖模板、群组列表</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-t="pd8">循环发送</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-t="pd9">每个群换不同照片</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-t="pd10">清理旧帖子不限条数</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-t="pd11">群组表现、导出 Excel</span></li>
+        </ul>
+        <a class="btn btn-lime install" href="https://chromewebstore.google.com/detail/bhmlmalkmgihoeimbohnkdndfigddnkb" target="_blank" rel="noopener"><svg><use href="#i-plus"/></svg><span data-t="join">免费添加，在插件里登记</span></a>
+      </div>
+    </div>
+    <p class="intl" data-t="intl">马来西亚以外：专业版 US$4.99 / 月或 US$39.99 / 年；早期用户 US$2.49 / 月或 US$19.99 / 年。现在还不收费，推出时会在插件里通知你。</p>
+  </section>
+
+  <section class="wrap faq" id="faq">
+    <h2 data-t="faqT">常见问题</h2>
+    <div class="faq-grid">
+      <div>
+        <details><summary data-t="q1">手机可以用吗？</summary><p data-t="a1">不行。Chrome 扩展只能装在电脑上（Windows 或 Mac 的 Chrome）。你可以在手机上把这个网页的链接传给自己，再到电脑上打开安装。</p></details>
+        <details><summary data-t="q2">真的免费吗？</summary><p data-t="a2">是的，现在全部功能都免费，不用注册，也不用绑卡。以后推出专业版，免费版每天可以发 10 次，基本的发帖功能会一直免费。</p></details>
+        <details><summary data-t="q3">会不会被 Facebook 封号？</summary><p data-t="a3">任何工具都不能保证。发太快、太多，或内容一模一样，都比较容易被限制。建议每个群之间隔 5 分钟以上、每天不要发太多群、遵守每个群的规定。PostDing 默认就有随机间隔、每日上限和遇到警告自动暂停。</p></details>
+        <details><summary data-t="q4">要给你我的 Facebook 密码吗？</summary><p data-t="a4">不用，也绝对不要给任何人。扩展用的是你在 Chrome 里已经登录的 Facebook，你的密码我们看不到。</p></details>
+        <details><summary data-t="q5">发送的时候电脑要开着吗？</summary><p data-t="a5">要。电脑和 Chrome 开着才会发。关机、睡眠或关掉 Chrome 的话会停下来，打开后再继续。</p></details>
+      </div>
+      <div>
+        <details><summary data-t="q6">买卖群、需要审核的群也可以吗？</summary><p data-t="a6">可以。买卖群会用一般的"讨论"发帖；需要管理员审核的群，帖子会等审核通过才出现，通过后还能自动补上首条评论。</p></details>
+        <details><summary data-t="q8">我的 Facebook 是其他语言，可以用吗？</summary><p data-t="a8">Facebook 本身的语言要设成 English、简体或繁體中文、Bahasa Melayu 或 Bahasa Indonesia。PostDing 是认 Facebook 按钮上的字来操作的，其他语言可能无法正常发帖、评论或删除帖子，扩展会提醒你。帖子内容用什么语言都可以。</p></details>
+        <details><summary data-t="q9">专业版什么时候开始收费？</summary><p data-t="a9">还没定，推出前会在插件里通知你。现在在插件里登记早期用户，推出后再免费 3 个月，之后终身半价。</p></details>
+        <details><summary data-t="q7">遇到问题怎么办？</summary><p data-t="a7">在扩展右上角按"意见反馈"，写下问题直接发送给我们。也可以写信到 grouppostersupport@gmail.com。</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <svg class="fly" aria-hidden="true"><use href="#i-plane"/></svg>
+      <h2 data-t="finalT">今天就把那一个小时省下来</h2>
+      <p data-t="finalS">免费、不用注册，装好就能发第一篇。</p>
+      <a class="btn btn-ink install" href="https://chromewebstore.google.com/detail/bhmlmalkmgihoeimbohnkdndfigddnkb" target="_blank" rel="noopener"><svg><use href="#i-plus"/></svg><span data-t="install">免费添加到 Chrome</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#top"><span class="mark"><svg style="color:var(--blue)"><use href="#i-plane"/></svg></span><span data-t="name">PostDing</span></a>
+    <a href="/support.html" data-t="support">使用帮助</a>
+    <a href="/privacy.html" data-t="privacy">隐私政策</a>
+    <a href="mailto:grouppostersupport@gmail.com">grouppostersupport@gmail.com</a>
+    <a href="https://www.facebook.com/postding.my" target="_blank" rel="noopener" data-t="fbPage">Facebook 专页</a>
+    <p data-t="disclaimer">PostDing 是独立开发的工具，与 Meta Platforms, Inc. 或 Facebook 没有任何关联，也没有获得它们的认可或赞助。Facebook 是 Meta Platforms, Inc. 的商标。</p>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<div class="lang-hint" id="langHint" hidden><span id="langHintText"></span><a id="langHintGo" href="/"></a><button type="button" id="langHintX" aria-label="×">×</button></div>
+<dialog id="zoom"><button type="button" class="zclose" aria-label="关闭">×</button><img alt=""></dialog>
+
+<script>
+// 应用店链接
+const STORE_URL = 'https://chromewebstore.google.com/detail/bhmlmalkmgihoeimbohnkdndfigddnkb';
+
+const L = {
+  en: {
+    name: 'PostDing', navFeat: 'Features', navPrice: 'Pricing', navFaq: 'Questions', installShort: 'Add free',
+    h1a: 'Write once.', h1b: 'Post to every group.',
+    lead: 'Tick your Facebook groups and press start. PostDing posts to them one by one, waiting a few random minutes between groups. You get on with your business while it works in the background.',
+    install: 'Add to Chrome, free', watch: 'Watch the 40-second demo',
+    pcTitle: 'Install it on a computer', pcBody: 'The extension only works in Chrome on a computer (Windows or Mac). Tap the button above to copy the link, send it to yourself and open it on your computer.',
+    copy: 'Copy link for your computer', copied: 'Link copied. Open it in Chrome on your computer.',
+    trust: 'No sign-up. Your data stays on your computer. 中文, English, Bahasa Melayu.',
+    chip1: 'Random wait <b>3–6</b> min per group', chip2: 'Scheduled <b>daily 12:00</b>',
+    alt1: 'PostDing dashboard posting to groups one by one', alt2: 'After posting: first comment, auto-bump, auto-delete', alt3: 'Post stats', alt4: 'Schedules', alt5: 'My posts: delete in one go',
+    beforeBig: '1 hour', beforeP: '24 groups: open each one, paste the text, add photos, post. It used to take over an hour.',
+    nowBig: '1 click', nowP: 'Now write once, tick the groups and press start. The dashboard shows where it has posted.',
+    f1t: 'After posting, it follows up for you', f1d: "Many groups don't allow links in posts, so put them in the first comment. When your post sinks, it bumps it back up every few hours; when the promotion ends, it deletes the post on time.",
+    f1a: 'First comment: put the link, price or address here', f1b: 'Auto-bump: you choose how often and how many times', f1c: 'Posts waiting for approval get their comment once approved',
+    f2t: 'Set a time, it posts on schedule', f2d: 'Lunch every noon, weekend promotions, hiring every Monday and Thursday: each with its own post and groups. When the time comes and Chrome is open, it starts by itself.',
+    f2a: 'Once, daily, weekly or monthly', f2b: 'Write one post in Chinese, English and Malay; each group gets its own language', f2c: "If Chrome is closed it waits, and catches up next time you open it",
+    f3t: 'See which groups are worth it', f3d: 'How many you posted each day, how many went through, how many are waiting for admin approval, and which groups keep declining or removing your posts. Post stats keeps track.',
+    f3a: 'Today, 7 days or 30 days, one bar per day', f3b: 'Spots posts declined or removed by admins', f3c: 'Group performance and Excel export',
+    f4t: 'Made a mistake? Delete it from every group at once', f4d: 'Wrong price, sold out? No need to hunt through every group. Posts from the last 30 days are in "My posts". Delete them in one go, and it checks again afterwards.',
+    f4a: 'Delete the whole batch, or just some groups', f4b: 'Delete automatically after 7 days', f4c: 'Find and clean up older posts you made by hand',
+    pro: 'Pro',
+    videoT: 'See how it works in 40 seconds', videoS: 'Finding groups, writing a post, ticking groups and posting one by one.',
+    s1t: 'Find your groups', s1d: "One click lists every group you've joined and sorts them by name, such as food, buy and sell, or Kuala Lumpur.",
+    s2t: 'Write and pick groups', s2d: 'Write it once, with photos or a video. Tick the groups, or pick a whole category at once.',
+    s3t: 'Press start', s3d: 'It opens each group, pastes and posts, waiting a random time in between. Try 1–2 groups the first time.',
+    howS: 'Before you start, log in to Facebook in Chrome on your computer.',
+    safeT: 'Slow and steady is less likely to get restricted', safeS: 'Posting too fast or too often is the quickest way to get restricted by Facebook. PostDing keeps a human pace by default and stops when something looks wrong.',
+    g1t: 'Random wait', g1d: 'You choose the wait between groups, and each one varies a little, so it never posts to many groups in a rush.',
+    g2t: 'Daily limit and rests', g2d: "Pauses when today's limit is reached and continues tomorrow. It can also rest a few minutes after every few groups.",
+    g3t: 'Stops on warnings', g3d: 'If Facebook shows a restriction, you are logged out or the window is closed, it pauses.',
+    g4t: 'Never touches your password', g4d: "It uses the Facebook account you are already logged in to in Chrome. We can't see your password and never ask for it.",
+    g5t: 'Your data stays on your computer', g5d: 'Groups, posts, photos and logs are never sent to us. No tracking.',
+    g6t: "Only groups you've joined", g6d: "Comments and bumps go only under your own posts, never anyone else's.",
+    priceT: 'Everything is free right now', priceS: 'Before Pro launches, register as an early user in the extension: you get 3 more months free after launch, then half price for life. Basic posting will always be free.',
+    freeT: 'Free', forever: 'forever', freeNote: 'Everything you need to post group by group',
+    fr1: '<b>10 posts a day</b> (posting to 1 group counts as 1)', fr2: 'Up to 10 photos or 1 video per post', fr3: 'First comment', fr4: "Finds the groups you've joined and sorts them by name",
+    fr5: 'Random wait, daily limit, rests', fr6: 'Delete from "My posts" in one go', fr7: 'Post stats (today, 7 days, 30 days)', fr8: 'Clean up old group posts, 20 a day',
+    paidT: 'Pro', perMonth: '/ month', perYear: '/ year', paidYear: 'or RM159.90 / year, save 33%', paidMonthEq: 'Works out to RM13.33 a month, 33% less than monthly', billM: 'Monthly', billY: 'Yearly, save 33%', close: 'Close',
+    earlyT: 'Early users: half price for life', earlyD: 'Register in the extension before launch, then get 3 more months free after launch.',
+    pd1: 'Unlimited posts', pd2: 'Schedules', pd3: 'Auto-bump', pd4: 'Comment after approval', pd5: 'Auto-delete', pd6: 'Posts in Chinese, English and Malay',
+    pd7: 'Templates and group lists', pd8: 'Repeat sending', pd9: 'Different photos per group', pd10: 'Unlimited old-post cleanup', pd11: 'Group performance, Excel export',
+    join: 'Add free and register',
+    intl: 'Outside Malaysia: Pro is US$4.99 / month or US$39.99 / year; early users pay US$2.49 / month or US$19.99 / year. Nothing is charged yet. You will be told in the extension when Pro launches.',
+    faqT: 'Questions',
+    q1: 'Can I use it on my phone?', a1: 'No. Chrome extensions only work in Chrome on a computer (Windows or Mac). Send this page to yourself and open it on your computer to install.',
+    q2: 'Is it really free?', a2: 'Yes. Everything is free right now, with no sign-up and no card. When Pro launches, the free version can post 10 times a day, and basic posting will always be free.',
+    q3: 'Will Facebook ban my account?', a3: "No tool can promise that. Posting too fast, too much or the exact same text makes restrictions more likely. Keep 5 minutes or more between groups, limit how many you post to per day and follow each group's rules. PostDing has random waits, a daily limit and auto-pause built in.",
+    q4: 'Do I give you my Facebook password?', a4: "No, and never give it to anyone. The extension uses the Facebook account you're already logged in to in Chrome. We can't see your password.",
+    q5: 'Does my computer need to stay on?', a5: 'Yes. It posts while the computer and Chrome are open. If you shut down, sleep or close Chrome, it pauses and continues when you are back.',
+    q6: 'Buy-and-sell groups and groups with approval?', a6: 'Both work. Buy-and-sell groups use the normal discussion post. In groups that need admin approval, the post shows after approval, and the first comment can be added automatically then.',
+    q8: 'My Facebook is in another language. Will it work?', a8: "Set Facebook itself to English, Chinese (Simplified or Traditional), Bahasa Melayu or Bahasa Indonesia. PostDing finds Facebook's buttons by their words, so in other languages posting, commenting or deleting may not work, and the extension will remind you. Your posts can be in any language.",
+    q9: 'When will Pro start charging?', a9: "It isn't decided yet. You will be told in the extension before it launches. Register as an early user in the extension now to get 3 more months free after launch, then half price for life.",
+    q7: 'What if something goes wrong?', a7: 'Press "Feedback" at the top right of the extension and send us a message, or email grouppostersupport@gmail.com.',
+    finalT: 'Get that hour back, starting today', finalS: 'Free, no sign-up. Post your first one right after installing.',
+    support: 'Help', privacy: 'Privacy policy', fbPage: 'Facebook Page',
+    disclaimer: 'PostDing is an independent tool and is not affiliated with, endorsed by or sponsored by Meta Platforms, Inc. or Facebook. Facebook is a trademark of Meta Platforms, Inc.'
+  },
+  ms: {
+    name: 'PostDing', navFeat: 'Ciri', navPrice: 'Harga', navFaq: 'Soalan', installShort: 'Tambah percuma',
+    h1a: 'Tulis sekali.', h1b: 'Hantar ke semua kumpulan.',
+    lead: 'Tandakan kumpulan Facebook anda dan tekan mula. PostDing menyiar satu demi satu, dengan beberapa minit rawak antara kumpulan. Anda uruskan perniagaan, ia siapkan kerja di belakang.',
+    install: 'Tambah ke Chrome, percuma', watch: 'Tonton demo 40 saat',
+    pcTitle: 'Pasang di komputer', pcBody: 'Sambungan ini hanya untuk Chrome di komputer (Windows atau Mac). Tekan butang di atas untuk salin pautan, hantar kepada diri sendiri dan buka di komputer.',
+    copy: 'Salin pautan untuk komputer', copied: 'Pautan disalin. Buka dengan Chrome di komputer anda.',
+    trust: 'Tak perlu daftar. Data kekal dalam komputer anda. 中文, English, Bahasa Melayu.',
+    chip1: 'Tunggu rawak <b>3–6</b> min', chip2: 'Jadual <b>setiap hari 12:00</b>',
+    alt1: 'Papan pemuka PostDing sedang menyiar satu demi satu', alt2: 'Selepas siaran: komen pertama, bump automatik, padam automatik', alt3: 'Statistik siaran', alt4: 'Jadual', alt5: 'Siaran saya: padam sekali gus',
+    beforeBig: '1 jam', beforeP: '24 kumpulan: buka satu demi satu, tampal teks, tambah gambar, siar. Dulu lebih sejam.',
+    nowBig: '1 klik', nowP: 'Sekarang tulis sekali, tandakan kumpulan dan tekan mula. Papan pemuka tunjuk ke mana sudah dihantar.',
+    f1t: 'Selepas siar, ia buat susulan untuk anda', f1d: 'Banyak kumpulan tak benarkan pautan dalam siaran, jadi letak dalam komen pertama. Bila siaran tenggelam, ia naikkan semula setiap beberapa jam; bila promosi tamat, ia padam tepat pada masanya.',
+    f1a: 'Komen pertama: letak pautan, harga atau alamat di sini', f1b: 'Bump automatik: anda pilih berapa kerap dan berapa kali', f1c: 'Siaran yang menunggu kelulusan dapat komennya selepas diluluskan',
+    f2t: 'Tetapkan masa, ia siar ikut jadual', f2d: 'Makan tengah hari setiap hari, promosi hujung minggu, jawatan kosong setiap Isnin dan Khamis: setiap satu dengan siaran dan kumpulannya. Bila tiba masa dan Chrome dibuka, ia mula sendiri.',
+    f2a: 'Sekali, harian, mingguan atau bulanan', f2b: 'Satu siaran dalam bahasa Cina, Inggeris dan Melayu; setiap kumpulan dapat bahasanya', f2c: 'Jika Chrome ditutup ia tunggu, dan sambung bila anda buka semula',
+    f3t: 'Tahu kumpulan mana yang berbaloi', f3d: 'Berapa siaran setiap hari, berapa berjaya, berapa menunggu kelulusan admin, dan kumpulan mana yang selalu menolak atau membuang siaran anda. Statistik siaran rekodkan semuanya.',
+    f3a: 'Hari ini, 7 hari atau 30 hari, satu bar sehari', f3b: 'Kenal pasti siaran yang ditolak atau dibuang admin', f3c: 'Prestasi kumpulan dan eksport Excel',
+    f4t: 'Tersilap? Padam dari semua kumpulan sekali gus', f4d: 'Harga salah atau stok habis? Tak perlu cari satu demi satu. Siaran 30 hari lepas ada dalam "Siaran saya". Padam sekali gus, dan ia semak semula selepas itu.',
+    f4a: 'Padam semua, atau beberapa kumpulan sahaja', f4b: 'Padam automatik selepas 7 hari', f4c: 'Cari dan bersihkan siaran lama yang anda buat sendiri',
+    pro: 'Pro',
+    videoT: 'Lihat cara guna dalam 40 saat', videoS: 'Cari kumpulan, tulis siaran, tandakan kumpulan dan hantar satu demi satu.',
+    s1t: 'Cari kumpulan anda', s1d: 'Satu klik menyenaraikan semua kumpulan anda dan menyusunnya ikut nama, contohnya makanan, jual beli atau Kuala Lumpur.',
+    s2t: 'Tulis dan pilih kumpulan', s2d: 'Tulis sekali, boleh tambah gambar atau video. Tandakan kumpulan, atau pilih satu kategori sekali gus.',
+    s3t: 'Tekan mula', s3d: 'Ia buka setiap kumpulan, tampal dan siar, dengan jarak masa rawak. Kali pertama, cuba 1–2 kumpulan dahulu.',
+    howS: 'Sebelum mula, log masuk ke Facebook dalam Chrome di komputer anda.',
+    safeT: 'Perlahan-lahan, kurang risiko disekat', safeS: 'Siar terlalu laju atau terlalu kerap paling mudah disekat oleh Facebook. PostDing ikut rentak manusia secara lalai dan berhenti bila ada yang tak kena.',
+    g1t: 'Jarak masa rawak', g1d: 'Anda tetapkan jarak antara kumpulan, dan setiap satu berubah sedikit, jadi tidak menyiar ke banyak kumpulan secara tergesa-gesa.',
+    g2t: 'Had harian dan rehat', g2d: 'Berhenti apabila had hari ini dicapai, sambung esok. Boleh juga rehat beberapa minit selepas beberapa kumpulan.',
+    g3t: 'Berhenti jika ada amaran', g3d: 'Jika Facebook beri amaran sekatan, anda terlog keluar atau tetingkap ditutup, ia dijeda.',
+    g4t: 'Tak sentuh kata laluan anda', g4d: 'Ia guna akaun Facebook yang sudah log masuk dalam Chrome. Kami tak nampak kata laluan anda dan tak akan minta.',
+    g5t: 'Data kekal dalam komputer anda', g5d: 'Kumpulan, siaran, gambar dan log tidak dihantar kepada kami. Tiada penjejakan.',
+    g6t: 'Hanya kumpulan yang anda sertai', g6d: 'Komen dan bump hanya di bawah siaran anda sendiri, bukan siaran orang lain.',
+    priceT: 'Semua ciri percuma sekarang', priceS: 'Sebelum Pro dilancarkan, daftar sebagai pengguna awal dalam sambungan: dapat 3 bulan lagi percuma selepas pelancaran, kemudian separuh harga seumur hidup. Ciri asas siaran kekal percuma.',
+    freeT: 'Percuma', forever: 'selamanya', freeNote: 'Semua yang anda perlukan untuk siar ke kumpulan',
+    fr1: '<b>10 siaran sehari</b> (siar ke 1 kumpulan dikira 1)', fr2: 'Sehingga 10 gambar atau 1 video setiap siaran', fr3: 'Komen pertama', fr4: 'Cari kumpulan yang anda sertai dan susun ikut nama',
+    fr5: 'Jarak rawak, had harian, rehat', fr6: 'Padam dari "Siaran saya" sekali gus', fr7: 'Statistik siaran (hari ini, 7 hari, 30 hari)', fr8: 'Bersihkan siaran lama dalam kumpulan, 20 sehari',
+    paidT: 'Pro', perMonth: '/ bulan', perYear: '/ tahun', paidYear: 'atau RM159.90 / tahun, jimat 33%', paidMonthEq: 'Bersamaan RM13.33 sebulan, 33% lebih murah', billM: 'Bulanan', billY: 'Tahunan, jimat 33%', close: 'Tutup',
+    earlyT: 'Pengguna awal: separuh harga seumur hidup', earlyD: 'Daftar dalam sambungan sebelum pelancaran, dan dapat 3 bulan lagi percuma selepas itu.',
+    pd1: 'Siaran tanpa had', pd2: 'Jadual', pd3: 'Bump automatik', pd4: 'Komen selepas kelulusan', pd5: 'Padam automatik', pd6: 'Siaran dalam bahasa Cina, Inggeris dan Melayu',
+    pd7: 'Templat dan senarai kumpulan', pd8: 'Hantar berulang', pd9: 'Gambar berbeza setiap kumpulan', pd10: 'Bersihkan siaran lama tanpa had', pd11: 'Prestasi kumpulan, eksport Excel',
+    join: 'Tambah percuma dan daftar',
+    intl: 'Di luar Malaysia: Pro US$4.99 / bulan atau US$39.99 / tahun; pengguna awal US$2.49 / bulan atau US$19.99 / tahun. Belum ada caj lagi. Anda akan dimaklumkan dalam sambungan bila Pro dilancarkan.',
+    faqT: 'Soalan lazim',
+    q1: 'Boleh guna di telefon?', a1: 'Tidak. Sambungan Chrome hanya untuk Chrome di komputer (Windows atau Mac). Hantar halaman ini kepada diri sendiri dan buka di komputer untuk memasang.',
+    q2: 'Betul-betul percuma?', a2: 'Ya. Semua ciri percuma sekarang, tak perlu daftar atau kad. Bila Pro dilancarkan, versi percuma boleh siar 10 kali sehari, dan ciri asas siaran kekal percuma.',
+    q3: 'Akaun saya akan disekat?', a3: 'Tiada alat yang boleh jamin. Siar terlalu laju, terlalu banyak atau ayat yang sama lebih mudah disekat. Beri jarak 5 minit atau lebih antara kumpulan, hadkan bilangan sehari dan ikut peraturan setiap kumpulan. PostDing ada jarak rawak, had harian dan berhenti automatik.',
+    q4: 'Perlu beri kata laluan Facebook?', a4: 'Tidak, dan jangan beri kepada sesiapa pun. Sambungan ini guna akaun Facebook yang sudah log masuk dalam Chrome. Kami tak nampak kata laluan anda.',
+    q5: 'Komputer perlu dibuka?', a5: 'Ya. Ia menghantar semasa komputer dan Chrome dibuka. Jika ditutup, tidur atau Chrome ditutup, ia berhenti dan sambung apabila dibuka semula.',
+    q6: 'Kumpulan jual beli dan yang perlu kelulusan?', a6: 'Kedua-duanya boleh. Kumpulan jual beli guna siaran perbincangan biasa. Untuk kumpulan yang perlu kelulusan admin, siaran muncul selepas diluluskan, dan komen pertama boleh ditambah automatik selepas itu.',
+    q8: 'Facebook saya dalam bahasa lain. Boleh guna?', a8: 'Tetapkan bahasa Facebook kepada English, Cina (Ringkas atau Tradisional), Bahasa Melayu atau Bahasa Indonesia. PostDing mengenal butang Facebook melalui perkataannya, jadi dalam bahasa lain menyiar, mengulas atau memadam mungkin tidak berfungsi, dan sambungan ini akan mengingatkan anda. Siaran anda boleh dalam apa-apa bahasa.',
+    q9: 'Bila Pro mula dikenakan bayaran?', a9: 'Belum ditetapkan. Anda akan dimaklumkan dalam sambungan sebelum pelancaran. Daftar sebagai pengguna awal sekarang untuk dapat 3 bulan lagi percuma selepas pelancaran, kemudian separuh harga seumur hidup.',
+    q7: 'Kalau ada masalah?', a7: 'Tekan "Maklum balas" di kanan atas sambungan dan hantar mesej kepada kami, atau e-mel grouppostersupport@gmail.com.',
+    finalT: 'Jimatkan sejam itu, mulai hari ini', finalS: 'Percuma, tak perlu daftar. Siar yang pertama sebaik dipasang.',
+    support: 'Bantuan', privacy: 'Dasar privasi', fbPage: 'Halaman Facebook',
+    disclaimer: 'PostDing ialah alat bebas dan tiada kaitan dengan, tidak disokong atau ditaja oleh Meta Platforms, Inc. atau Facebook. Facebook ialah tanda dagangan Meta Platforms, Inc.'
+  }
+};
+
+// 功能那段（按钮轮播）的英文、马来文
+Object.assign(L.en, {
+  tourT: 'What it does for you',
+  tab1: 'Join as a Page', tab2: 'Varied wording', tab3: 'Follow-up', tab4: 'Schedules', tab5: 'Stats',
+  t1t: 'Find all your groups,<br>and join them as your Page', t1d: "One click lists every group you've joined and sorts them by name. New Page with hardly any groups? It joins your personal account's groups as the Page, one by one.",
+  t1a: "Finds every group you've joined, sorted by name", t1b: "Join your personal account's groups as your Page, pick by list", t1c: 'Joins slowly, one at a time, and stops when Facebook says no more',
+  t2t: 'Different wording for each group,<br>and a preview first', t2d: 'Write it once. Select a few words, press "Add other wordings" and each group gets one at random, so no two posts are the same. Press "Preview" to see how it will look in the group.',
+  t2a: 'Greetings and endings change from group to group', t2b: 'Preview: see how it looks in the group', t2c: 'Write one post in Chinese, English and Malay; each group gets its own language',
+  t3t: 'It follows up after posting,<br>and deletes mistakes in one go', t3d: "Many groups don't allow links in posts, so put them in the first comment. When your post sinks, it bumps it back up every few hours. Made a mistake? Delete it from every group at once.",
+  t3a: 'First comment: put the link, price or address here', t3b: 'Auto-bump: you choose how often and how many times', t3c: 'Know quickly when admins decline or remove a post',
+  t4t: 'Set a time,<br>it posts on schedule', t4d: 'Lunch every noon, weekend promotions, hiring every Monday and Thursday: each with its own post and groups. When the time comes and Chrome is open, it starts by itself.',
+  t4a: 'Once, daily, weekly or monthly', t4b: 'If Chrome is closed it waits, and catches up next time you open it',
+  t5t: 'See which groups<br>are worth it', t5d: 'How many you posted each day, how many went through, how many are waiting for admin approval, and which groups keep declining or removing your posts. Post stats keeps track.',
+  t5a: 'Today, 7 days or 30 days, one bar per day', t5b: 'Spots posts declined or removed by admins', t5c: 'Group performance and Excel export',
+  altT1: "Joining the personal account's groups as a Page", altT2: 'Post preview, with different wording for each group', altT3: 'My posts: follow-up and delete in one go', altT4: 'Schedules', altT5: 'Post stats',
+  freeTag: 'after Pro launches', freeNote: 'Everything works now; after Pro launches, the free plan includes these'
+});
+Object.assign(L.ms, {
+  tourT: 'Apa yang ia buat untuk anda',
+  tab1: 'Sertai sebagai Halaman', tab2: 'Ayat berbeza', tab3: 'Susulan', tab4: 'Jadual', tab5: 'Statistik',
+  t1t: 'Cari semua kumpulan anda,<br>dan sertai sebagai Halaman', t1d: 'Satu klik menyenaraikan semua kumpulan yang anda sertai dan menyusunnya ikut nama. Halaman baharu dengan sedikit kumpulan? Ia menyertai kumpulan akaun peribadi anda sebagai Halaman, satu demi satu.',
+  t1a: 'Cari semua kumpulan yang anda sertai, disusun ikut nama', t1b: 'Sertai kumpulan akaun peribadi sebagai Halaman, pilih ikut senarai', t1c: 'Sertai perlahan-lahan satu demi satu, dan berhenti bila Facebook kata cukup',
+  t2t: 'Ayat berbeza untuk setiap kumpulan,<br>dan pratonton dahulu', t2d: 'Tulis sekali. Pilih beberapa perkataan, tekan "Tambah ayat lain" dan setiap kumpulan dapat satu secara rawak, jadi siaran tidak sama. Tekan "Pratonton" untuk lihat rupanya dalam kumpulan.',
+  t2a: 'Ucapan dan penutup berubah ikut kumpulan', t2b: 'Pratonton: lihat rupanya dalam kumpulan', t2c: 'Satu siaran dalam bahasa Cina, Inggeris dan Melayu; setiap kumpulan dapat bahasanya',
+  t3t: 'Ia buat susulan selepas siar,<br>dan padam kesilapan sekali gus', t3d: 'Banyak kumpulan tak benarkan pautan dalam siaran, jadi letak dalam komen pertama. Bila siaran tenggelam, ia naikkan semula setiap beberapa jam. Tersilap? Padam dari semua kumpulan sekali gus.',
+  t3a: 'Komen pertama: letak pautan, harga atau alamat di sini', t3b: 'Bump automatik: anda pilih berapa kerap dan berapa kali', t3c: 'Cepat tahu bila admin menolak atau membuang siaran',
+  t4t: 'Tetapkan masa,<br>ia siar ikut jadual', t4d: 'Makan tengah hari setiap hari, promosi hujung minggu, jawatan kosong setiap Isnin dan Khamis: setiap satu dengan siaran dan kumpulannya. Bila tiba masa dan Chrome dibuka, ia mula sendiri.',
+  t4a: 'Sekali, harian, mingguan atau bulanan', t4b: 'Jika Chrome ditutup ia tunggu, dan sambung bila anda buka semula',
+  t5t: 'Tahu kumpulan mana<br>yang berbaloi', t5d: 'Berapa siaran setiap hari, berapa berjaya, berapa menunggu kelulusan admin, dan kumpulan mana yang selalu menolak atau membuang siaran anda. Statistik siaran rekodkan semuanya.',
+  t5a: 'Hari ini, 7 hari atau 30 hari, satu bar sehari', t5b: 'Kenal pasti siaran yang ditolak atau dibuang admin', t5c: 'Prestasi kumpulan dan eksport Excel',
+  altT1: 'Menyertai kumpulan akaun peribadi sebagai Halaman', altT2: 'Pratonton siaran, ayat berbeza untuk setiap kumpulan', altT3: 'Siaran saya: susulan dan padam sekali gus', altT4: 'Jadual', altT5: 'Statistik siaran',
+  freeTag: 'selepas Pro dilancarkan', freeNote: 'Semua boleh digunakan sekarang; selepas Pro dilancarkan, pelan percuma termasuk ini'
+});
+// 中文就是网页里原本写的字：第一次载入时记下来
+const ZH = {};
+document.querySelectorAll('[data-t]').forEach((el) => { if (ZH[el.dataset.t] === undefined) ZH[el.dataset.t] = el.innerHTML; });
+document.querySelectorAll('[data-t-alt]').forEach((el) => { ZH[el.dataset.tAlt] = el.alt; });
+Object.assign(ZH, {
+  copy: '复制链接，到电脑打开',
+  perMonth: '/ 月', perYear: '/ 年', paidYear: '或 RM159.90 / 年，省 33%', paidMonthEq: '等于每月 RM13.33，比月付省 33%', close: '关闭',
+  copied: '链接已复制，到电脑的 Chrome 打开就好',
+});
+L.zh = ZH;
+
+const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+if (isMobile) document.body.classList.add('mobile');
+const saved = (() => { try { return localStorage.getItem('gp-lang'); } catch { return null; } })();
+let lang = "zh";
+const PAGES = {"en":{"path":"/","bar":["This page is also in English","Switch to English"]},"zh":{"path":"/zh/","bar":["这个网页有中文版","看中文版"]},"ms":{"path":"/ms/","bar":["Laman ini ada dalam Bahasa Melayu","Tukar ke Bahasa Melayu"]}};
+if (!L[lang]) lang = 'en';
+
+function apply() {
+  const d = L[lang];
+  document.documentElement.lang = { zh: 'zh-CN', en: 'en', ms: 'ms' }[lang];
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = d[el.dataset.t]; if (typeof v === 'string') el.innerHTML = v; });
+  document.querySelectorAll('[data-t-alt]').forEach((el) => { const v = d[el.dataset.tAlt]; if (v) el.alt = v; });
+  document.querySelectorAll('img[data-shot]').forEach((img) => { img.src = `/media/shot-${img.dataset.shot}-${lang}.png`; });
+  // 示范视频跟着语言换；正在播的话换完接着播（从头开始）
+  document.querySelectorAll('video[data-vid]').forEach((v) => {
+    const src = `/media/demo-${lang}-${v.dataset.vid}.mp4`;
+    if (v.getAttribute('src') === src) return;
+    const playing = !v.paused;
+    v.poster = `/media/poster-${lang}-${v.dataset.vid}.jpg`;
+    v.src = src;
+    if (playing) v.play().catch(() => {});
+  });
+  document.querySelectorAll('.langs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  document.getElementById('langNow').textContent = { zh: '中文', en: 'English', ms: 'Bahasa Melayu' }[lang];
+  setBill(bill, false);
+  document.querySelector('.zclose').setAttribute('aria-label', d.close);
+  // 手机上装不了：按钮改成"复制链接"
+  document.querySelectorAll('.install').forEach((a) => {
+    a.href = STORE_URL;
+    if (isMobile) a.querySelector('span').textContent = d.copy;
+  });
+}
+// ---------- 专业版：月付 / 年付 ----------
+let bill = 'm';
+function setBill(v, anim) {
+  bill = v;
+  const d = L[lang], y = v === 'y';
+  document.querySelectorAll('.bill button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.bill === v)));
+  document.getElementById('pAmt').textContent = y ? 'RM159.90' : 'RM19.90';
+  document.getElementById('pUnit').textContent = y ? d.perYear : d.perMonth;
+  document.getElementById('pNote').textContent = y ? d.paidMonthEq : d.paidYear;
+  document.getElementById('eAmt').textContent = y ? 'RM79.90' : 'RM9.90';
+  document.getElementById('eUnit').textContent = y ? d.perYear : d.perMonth;
+  if (anim) ['pAmtBox', 'eBox'].forEach((id) => { const el = document.getElementById(id); el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); });
+}
+document.querySelectorAll('.bill button').forEach((b) => b.addEventListener('click', () => setBill(b.dataset.bill, true)));
+document.querySelectorAll('.langs button').forEach((b) => b.addEventListener('click', () => { try { localStorage.setItem('gp-lang', b.dataset.lang); } catch {} if (b.dataset.lang !== lang) location.href = PAGES[b.dataset.lang].path + location.hash; }));
+document.querySelectorAll('.install').forEach((a) => a.addEventListener('click', async (e) => {
+  if (!isMobile) return;
+  e.preventDefault();
+  const url = location.origin + location.pathname;
+  try { await navigator.clipboard.writeText(url); } catch {}
+  const t = document.getElementById('toast');
+  t.textContent = L[lang].copied;
+  t.classList.add('on');
+  setTimeout(() => t.classList.remove('on'), 3500);
+}));
+
+apply();
+// 语言提示
+(() => {
+  let saved = null;
+  try { saved = localStorage.getItem('gp-lang'); } catch {}
+  const nav = navigator.language || '';
+  const want = PAGES[saved] ? saved : /^zh/i.test(nav) ? 'zh' : /^(ms|id)/i.test(nav) ? 'ms' : 'en';
+  if (want === lang) return;
+  const box = document.getElementById('langHint'), go = document.getElementById('langHintGo');
+  document.getElementById('langHintText').textContent = PAGES[want].bar[0];
+  go.textContent = PAGES[want].bar[1];
+  go.href = PAGES[want].path + location.hash;
+  go.addEventListener('click', () => { try { localStorage.setItem('gp-lang', want); } catch {} });
+  document.getElementById('langHintX').addEventListener('click', () => { box.hidden = true; try { localStorage.setItem('gp-lang', lang); } catch {} });
+  box.hidden = false;
+})();
+// ---------- 往下滑时出现 ----------
+const REVEAL = '.math-row > *, .feat-grid > *, .video-grid > *, .steps li, .safe h2, .safe .intro, .safe-grid li, .price h2, .price .intro, .plan, .intl, .faq h2, .faq details, .final h2, .final p, .final .btn';
+const revealEls = [...document.querySelectorAll(REVEAL), document.querySelector('.final')];
+revealEls.forEach((el) => {
+  const sibs = [...el.parentElement.children].filter((x) => x.matches(REVEAL));
+  const i = sibs.indexOf(el);
+  if (i > 0) el.style.setProperty('--d', Math.min(i, 6) * 0.09 + 's');
+});
+if (!document.documentElement.classList.contains('js') || !('IntersectionObserver' in window)) revealEls.forEach((el) => el.classList.add('in'));
+else {
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach((el) => io.observe(el));
+  // 滑得很快或按导航跳过去时，经过的也要出现
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      revealEls.forEach((el) => { if (!el.classList.contains('in') && el.getBoundingClientRect().top < innerHeight * 0.95) { el.classList.add('in'); io.unobserve(el); } });
+    });
+  }, { passive: true });
+}
+
+// ---------- 顶栏滑动后加阴影 ----------
+const head = document.querySelector('header');
+const heroEl = document.querySelector('.hero');
+const navLinks = [...document.querySelectorAll('.links a')], navSecs = navLinks.map((a) => document.querySelector(a.getAttribute('href')));
+function onScroll() {
+  head.classList.toggle('light', heroEl.getBoundingClientRect().bottom < 70);
+  let on = -1;
+  navSecs.forEach((sec, i) => { if (sec && sec.getBoundingClientRect().top < innerHeight * 0.4) on = i; });
+  if (on >= 0 && navSecs[on].getBoundingClientRect().bottom < 0) on = -1;
+  navLinks.forEach((a, i) => a.classList.toggle('on', i === on));
+}
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+const langBox = document.querySelector('.lang'), langBtn = langBox.querySelector('.lang-btn');
+const setOpen = (v) => { langBox.classList.toggle('open', v); langBtn.setAttribute('aria-expanded', String(v)); };
+langBtn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!langBox.classList.contains('open')); if (langBox.classList.contains('open')) langBox.querySelector('[aria-pressed="true"]')?.focus(); });
+langBox.querySelectorAll('.lang-menu button').forEach((b) => b.addEventListener('click', () => { setOpen(false); langBtn.focus(); }));
+document.addEventListener('click', (e) => { if (!langBox.contains(e.target)) setOpen(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && langBox.classList.contains('open')) { setOpen(false); langBtn.focus(); } });
+
+// ---------- 第一屏截图跟着鼠标微微倾斜 ----------
+const device = document.querySelector('.device');
+if (document.documentElement.classList.contains('js') && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const hero = document.querySelector('.hero');
+  hero.addEventListener('pointermove', (e) => {
+    const r = hero.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+    device.style.transform = `perspective(1800px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg)`;
+  });
+  hero.addEventListener('pointerleave', () => { device.style.transform = ''; });
+}
+
+// ---------- 功能那段：一排按钮，每 5 秒自动换下一个 ----------
+// 按钮下面一条进度线；鼠标移上去先停；按了按钮或滑过一次就不再自动换；不在画面里不计时；
+// 手机左右滑也能换（按钮那排自己滑到正在看的那个）；设了"减少动画"的不自动换
+(() => {
+  const AUTO_MS = 5000;
+  const sec = document.getElementById('features'), view = sec.querySelector('.tview'), track = sec.querySelector('.ttrack');
+  const tabs = sec.querySelector('.tabs'), btns = [...tabs.children], slides = [...track.children], N = slides.length;
+  const now = () => window.__vnow ?? performance.now();
+  const ease = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+  let idx = 0, pos = 0, anim = null, elapsed = 0, lastT = null, drag = null, moved = 0;
+  let auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let visible = !!window.__manual, hover = false;
+  function go(i, byUser) {
+    if (byUser) auto = false;
+    i = Math.max(0, Math.min(N - 1, i));
+    anim = { from: pos, to: i, t0: now(), dur: 480 };
+    idx = i; elapsed = 0;
+    btns.forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
+    slides.forEach((s, k) => { s.setAttribute('aria-hidden', String(k !== i)); s.inert = k !== i; });
+  }
+  function tick() {
+    const t = now(), dt = lastT == null ? 0 : Math.min(t - lastT, 100); lastT = t;
+    if (auto && visible && !hover && !drag && !anim && !document.hidden) { elapsed += dt; if (elapsed >= AUTO_MS) go((idx + 1) % N); }
+    if (anim) { const k = Math.min(1, (t - anim.t0) / anim.dur); pos = anim.from + (anim.to - anim.from) * ease(k); if (k >= 1) { pos = anim.to; anim = null; } }
+    track.style.transform = 'translateX(' + (-pos * view.clientWidth + (drag && drag.on ? drag.dx : 0)) + 'px)';
+    btns.forEach((b, k) => { b.lastElementChild.style.width = auto && k === idx && !anim ? (elapsed / AUTO_MS * 100) + '%' : '0'; });
+    const ab = btns[idx], want = Math.max(0, Math.min(tabs.scrollWidth - tabs.clientWidth, ab.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - ab.offsetWidth) / 2));
+    if (Math.abs(want - tabs.scrollLeft) > 1) tabs.scrollLeft += (want - tabs.scrollLeft) * 0.2;
+  }
+  btns.forEach((b, k) => b.addEventListener('click', () => go(k, true)));
+  // 键盘：左右键换按钮
+  tabs.addEventListener('keydown', (e) => {
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!d) return;
+    e.preventDefault(); go((idx + d + N) % N, true); btns[idx].focus();
+  });
+  sec.addEventListener('mouseenter', () => { hover = true; });
+  sec.addEventListener('mouseleave', () => { hover = false; });
+  view.addEventListener('pointerdown', (e) => { drag = { x0: e.clientX, y0: e.clientY, dx: 0, on: false, id: e.pointerId }; moved = 0; });
+  view.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+    if (!drag.on) {
+      if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) { drag.on = true; try { view.setPointerCapture(drag.id); } catch {} }
+      else if (Math.abs(dy) > 8) { drag = null; return; } else return;
+    }
+    // 第一个往右、最后一个往左只拉得动一点
+    drag.dx = (idx === 0 && dx > 0) || (idx === N - 1 && dx < 0) ? dx / 3 : dx;
+    moved = Math.abs(dx);
+  });
+  const end = () => {
+    if (!drag) return;
+    if (drag.on) {
+      const W = view.clientWidth, dx = drag.dx;
+      pos = idx - dx / W; drag = null;
+      go(dx < -W * 0.15 ? idx + 1 : dx > W * 0.15 ? idx - 1 : idx, true);
+    } else drag = null;
+  };
+  view.addEventListener('pointerup', end);
+  view.addEventListener('pointercancel', end);
+  view.addEventListener('click', (e) => { if (moved > 8) { e.stopPropagation(); e.preventDefault(); moved = 0; } }, true);
+  addEventListener('resize', () => { lastT = null; });
+  if ('IntersectionObserver' in window && !window.__manual) new IntersectionObserver((es) => { visible = es[0].isIntersecting; }, { threshold: 0.4 }).observe(view);
+  else visible = true;
+  go(0); anim = null;
+  window.__tour = { tick };
+  if (!window.__manual) (function loop() { tick(); requestAnimationFrame(loop); })();
+})();
+
+// ---------- 点截图放大 ----------
+const zoom = document.getElementById('zoom');
+document.querySelectorAll('.panel img, .device img').forEach((img) => {
+  img.tabIndex = 0;
+  img.setAttribute('role', 'button');
+  const open = () => { const z = zoom.querySelector('img'); z.src = img.currentSrc || img.src; z.alt = img.alt; zoom.showModal(); };
+  (img.closest('.panel') || img).addEventListener('click', open);
+  img.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+});
+zoom.addEventListener('click', () => zoom.close());
+
+</script>
+</body>
+</html>
