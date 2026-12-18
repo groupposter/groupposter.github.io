@@ -797,7 +797,7 @@ else {
 // ---------- 顶栏滑动后加阴影 ----------
 const head = document.querySelector('header');
 const heroEl = document.querySelector('.hero');
-const navLinks = [...document.querySelectorAll('.links a')], navSecs = navLinks.map((a) => document.querySelector(a.getAttribute('href')));
+const navLinks = [...document.querySelectorAll('.links a[href^="#"]')], navSecs = navLinks.map((a) => document.querySelector(a.getAttribute('href')));
 function onScroll() {
   head.classList.toggle('light', heroEl.getBoundingClientRect().bottom < 70);
   let on = -1;
