@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+body{margin:0;padding:28px 32px;background:#EEF1F8;font-family:"Microsoft YaHei",sans-serif;color:#0E1640}
+h1{font-size:26px;margin:0 0 6px} p.s{margin:0 0 22px;color:#4A5275;font-size:16px}
+.row{display:grid;grid-template-columns:repeat(2,390px);gap:40px;margin-bottom:34px}
+.col h2{font-size:18px;margin:0 0 4px}.col p{margin:0 0 10px;font-size:14.5px;color:#4A5275;height:42px}
+.now h2{color:#B3261E}.new h2{color:#1A7F37}
+iframe{width:390px;height:520px;border:0;border-radius:22px;background:#fff;box-shadow:0 10px 30px -12px rgba(10,20,80,.35)}
+.rt{font-weight:700;font-size:20px;margin:0 0 12px}
+</style></head><body><script>try{localStorage.setItem("gp-lang","zh")}catch(e){}</script>
+<h1>官网手机版：两个问题的改法</h1><p class="s">左边是现在，右边是改了以后（中文首页，手机宽度）。英文、马来文首页和教程页一起改。</p>
+<div class="rt">① 手机没有菜单，去不了"教程"</div>
+<div class="row"><div class="col now"><h2>现在</h2><p>上面只有 PostDing 和语言按钮，功能、价格、常见问题、教程都看不到。</p><iframe src="./?x=1"></iframe></div>
+<div class="col new"><h2>改了以后</h2><p>语言按钮左边多一个「菜单」按钮，按了往下开：功能、价格、常见问题、教程。</p><iframe src="menu-open.built.html"></iframe></div></div>
+<div class="rt">② "它能帮你做什么"那一排按钮滑不过去</div>
+<div class="row"><div class="col now"><h2>现在</h2><p>手指往右滑，马上又被拉回正在播放的那个按钮，后面的看不到。</p><iframe src="./#features"></iframe></div>
+<div class="col new"><h2>改了以后</h2><p>滑到哪里就停在哪里（图里滑到了最右边），想看哪个就按哪个。</p><iframe src="menu-tabs.built.html"></iframe></div></div>
+</body></html>

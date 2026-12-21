@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<!-- 这个文件是 _dev/build-site.mjs 生成的，不要直接改：改 _dev/site/guides/ 里的教程或 _dev/site/guide-style.css.html -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facebook 群组帖子一直待审核、被拒绝？原因和解决办法（2026） | PostDing</title>
+<meta name="description" content="帖子一直在待审核，是因为群开了发帖审核，或者被管理员的自动规则拦下。教你看帖子现在在哪里、为什么会待审核、怎样比较容易通过，被拒绝或被删了该怎么办。">
+<link rel="canonical" href="https://postding.com/zh/guides/facebook-group-post-pending/">
+<link rel="alternate" hreflang="en" href="https://postding.com/guides/facebook-group-post-pending/">
+<link rel="alternate" hreflang="zh" href="https://postding.com/zh/guides/facebook-group-post-pending/">
+<link rel="alternate" hreflang="ms" href="https://postding.com/ms/guides/facebook-group-post-pending/">
+<link rel="alternate" hreflang="x-default" href="https://postding.com/guides/facebook-group-post-pending/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PostDing">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://postding.com/zh/guides/facebook-group-post-pending/">
+<meta property="og:title" content="Facebook 群组帖子一直待审核、被拒绝？原因和解决办法（2026） | PostDing">
+<meta property="og:description" content="帖子一直在待审核，是因为群开了发帖审核，或者被管理员的自动规则拦下。教你看帖子现在在哪里、为什么会待审核、怎样比较容易通过，被拒绝或被删了该怎么办。">
+<meta property="og:image" content="https://postding.com/media/guides/review-results-zh.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232448FF'/%3E%3Cpath fill='%23fff' d='M7.5 15.2 23.3 9c.5-.2 1 .3.8.8l-5.9 15.4c-.2.5-1 .6-1.2.1l-2.7-5.6-5.7-2.8c-.5-.3-.4-1 .9-1.7Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://postding.com/zh/guides/facebook-group-post-pending/#article","headline":"Facebook 群组帖子一直待审核、被拒绝？原因和解决办法（2026）","description":"帖子一直在待审核，是因为群开了发帖审核，或者被管理员的自动规则拦下。教你看帖子现在在哪里、为什么会待审核、怎样比较容易通过，被拒绝或被删了该怎么办。","image":"https://postding.com/media/guides/review-results-zh.webp","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"zh-CN","author":{"@type":"Organization","name":"PostDing","url":"https://postding.com/"},"publisher":{"@id":"https://postding.com/#org"},"mainEntityOfPage":"https://postding.com/zh/guides/facebook-group-post-pending/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PostDing","item":"https://postding.com/zh/"},{"@type":"ListItem","position":2,"name":"教程","item":"https://postding.com/zh/guides/"},{"@type":"ListItem","position":3,"name":"Facebook 群组帖子一直待审核、被拒绝怎么办"}]},{"@type":"FAQPage","@id":"https://postding.com/zh/guides/facebook-group-post-pending/#faq","inLanguage":"zh-CN","mainEntity":[{"@type":"Question","name":"Facebook 群组的帖子待审核要多久？","acceptedAnswer":{"@type":"Answer","text":"没有固定时间，看管理员多久上线一次。几分钟到几天都有。过了一个星期还没批，多半没人在审核了。"}},{"@type":"Question","name":"待审核的帖子别人看得到吗？","acceptedAnswer":{"@type":"Answer","text":"看不到。待审核的帖子只有你和群的管理员看得到，批准以后才会出现在群里。"}},{"@type":"Question","name":"群里没写要审核，为什么我的帖子也待审核？","acceptedAnswer":{"@type":"Answer","text":"管理员可以设自动规则，例如有链接的帖子、刚入群的人发的帖子先送审核。Facebook 觉得像垃圾信息的帖子也可能被拦下来。"}},{"@type":"Question","name":"帖子在待审核、已发布、已拒绝、已移除都找不到，是怎么回事？","acceptedAnswer":{"@type":"Answer","text":"多半是管理员没写原因就把帖子删掉了。这个群如果常常这样，可以不要再发。"}},{"@type":"Question","name":"待审核的帖子可以删掉重发吗？","acceptedAnswer":{"@type":"Answer","text":"可以删掉。但同一个群不要一直删了又发，管理员看到会更不想批准。先看群规，改好再发。"}},{"@type":"Question","name":"PostDing 能让帖子不用审核吗？","acceptedAnswer":{"@type":"Answer","text":"不能。要不要审核是群的管理员决定的。PostDing 能做的是帮你看哪些群在等审核、哪些被拒绝，批准后自动补留言，也帮你找出不会批准你的群。"}}]}]}
+</script>
+<style>
+  /* 教程页样式。改这里，再跑 node _dev/build-site.mjs */
+  :root { --blue: #2448FF; --blue-soft: #EEF1FF; --ink: #0A1450; --lime: #D7FF5A; --sub: #4F5779; --line: #E2E6F5;
+    --font: "Noto Sans SC", "Segoe UI", system-ui, -apple-system, sans-serif; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 18px/1.75 var(--font); color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; }
+  a { color: var(--blue); }
+  img { display: block; max-width: 100%; height: auto; }
+  :focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: min(1160px, 100% - 48px); margin: 0 auto; }
+  .col { width: min(760px, 100% - 48px); margin: 0 auto; }
+
+  /* 顶部：跟首页同一个亮蓝 */
+  .top { background: var(--blue); color: #fff; }
+  .nav { display: flex; align-items: center; gap: 28px; height: 76px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 19px; text-decoration: none; color: #fff; }
+  .mark { width: 34px; height: 34px; border-radius: 9px; background: #fff; display: grid; place-items: center; }
+  .mark svg { width: 19px; height: 19px; color: var(--blue); }
+  .links { display: flex; gap: 26px; margin-left: 14px; font-size: 15.5px; }
+  .links a { color: #fff; opacity: .82; text-decoration: none; }
+  .links a:hover { opacity: 1; }
+  .pill { margin-left: 8px; background: #fff; color: var(--blue); border-radius: 999px; padding: 10px 20px; font-size: 15px; font-weight: 900; text-decoration: none; white-space: nowrap; }
+  .langl { margin-left: auto; display: flex; gap: 2px; font-size: 14.5px; }
+  .langl a { color: #fff; opacity: .78; text-decoration: none; padding: 6px 10px; border-radius: 999px; }
+  .langl a:hover { opacity: 1; }
+  .langl a[aria-current] { opacity: 1; font-weight: 700; background: rgba(255,255,255,.16); }
+  /* 手机菜单：窄的时候上面那排连结藏起来，改成按钮，按了往下开 */
+  .menu { display: none; position: relative; margin-left: auto; flex: none; }
+  .menu-btn { white-space: nowrap; }
+  .brand, .langl { flex: none; }
+  .menu-btn { all: unset; cursor: pointer; display: flex; align-items: center; gap: 7px; padding: 7px 12px 7px 10px; border-radius: 999px; font-size: 14px; font-weight: 700; color: #fff; border: 1.5px solid rgba(255,255,255,.35); }
+  .menu-btn svg { width: 18px; height: 18px; }
+  .menu-btn:hover, .menu-btn[aria-expanded="true"] { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.6); }
+  .menu-btn:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
+  .menu-list { display: none; position: absolute; left: 0; top: calc(100% + 10px); z-index: 20; min-width: 180px; background: #fff; border-radius: 16px; padding: 6px; box-shadow: 0 18px 50px -12px rgba(10,20,80,.35), 0 0 0 1px rgba(10,20,80,.06); flex-direction: column; gap: 2px; }
+  .menu.open .menu-list { display: flex; }
+  .menu-list a { display: block; padding: 11px 14px; border-radius: 11px; font-size: 15.5px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .menu-list a:hover, .menu-list a:focus-visible { background: var(--blue-soft); outline: none; }
+  code { overflow-wrap: anywhere; }
+  .crumbs { font-size: 14.5px; color: rgba(255,255,255,.75); padding-top: 34px; }
+  .crumbs a { color: #fff; text-decoration: none; }
+  .crumbs a:hover { text-decoration: underline; }
+  .crumbs span { margin: 0 8px; opacity: .6; }
+  h1 { font-size: clamp(38px, 6vw, 68px); line-height: 1.06; font-weight: 900; letter-spacing: -0.03em; margin: 18px 0 0; text-wrap: balance; }
+  .meta { margin: 22px 0 0; padding-bottom: 120px; font-size: 15px; color: rgba(255,255,255,.78); }
+
+  /* 先回答问题：压在蓝色上面的白卡片 */
+  .answer { position: relative; margin-top: -84px; background: #fff; border-radius: 24px; padding: 32px 36px; box-shadow: 0 24px 60px -24px rgba(10,20,80,.35); border-left: 8px solid var(--lime); }
+  .answer h2 { font-size: 22px; margin: 0 0 10px; letter-spacing: 0; }
+  .answer p { margin: 0 0 12px; }
+  .answer p:last-child { margin: 0; }
+
+  article { padding-bottom: 40px; }
+  article h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; font-weight: 900; letter-spacing: -0.02em; margin: 72px 0 18px; text-wrap: balance; }
+  article h3 { font-size: 22px; line-height: 1.3; margin: 0 0 8px; }
+  article p, article li { color: #2A3160; }
+  article ul { padding-left: 22px; }
+  article li { margin: 6px 0; }
+  .toc { margin: 40px 0 0; padding: 22px 28px; background: var(--blue-soft); border-radius: 18px; font-size: 16px; }
+  .toc b { display: block; margin-bottom: 6px; }
+  .toc ol { margin: 0; padding-left: 22px; }
+  .toc a { color: var(--ink); text-decoration: none; }
+  .toc a:hover { color: var(--blue); text-decoration: underline; }
+
+  /* 几种方法比较 */
+  .ways { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 16px; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+  .ways th, .ways td { text-align: left; padding: 14px 16px; vertical-align: top; border-top: 1px solid var(--line); }
+  .ways thead th { background: #F6F7FC; border-top: 0; font-size: 15px; color: var(--sub); }
+  .ways td:first-child { font-weight: 700; color: var(--ink); width: 34%; }
+  .ways tr.us td { background: #F7FFE0; }
+  .yes { color: #138A55; font-weight: 700; }
+  .no { color: #B4233A; font-weight: 700; }
+
+  /* 步骤（真的有先后，所以编号） */
+  .steps { list-style: none; padding: 0; margin: 28px 0 0; counter-reset: s; }
+  .steps > li { counter-increment: s; position: relative; padding: 0 0 48px 68px; margin: 0; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: -4px; width: 46px; height: 46px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 900; font-size: 20px; display: grid; place-items: center; }
+  .steps > li::after { content: ""; position: absolute; left: 22px; top: 52px; bottom: 8px; width: 2px; background: var(--line); }
+  .steps > li:last-child::after { display: none; }
+  .steps p { margin: 0 0 16px; }
+  figure { margin: 4px 0 0; }
+  figure img { border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 16px 40px -22px rgba(10,20,80,.4); background: #F3F5FC; }
+  figcaption { font-size: 14px; color: var(--sub); margin-top: 10px; }
+
+  .note { background: #F6F7FC; border-radius: 16px; padding: 18px 22px; font-size: 16px; margin: 18px 0 0; }
+  .note b { color: var(--ink); }
+
+  .faq details { border-top: 1px solid var(--line); padding: 18px 0; }
+  .faq details:last-child { border-bottom: 1px solid var(--line); }
+  .faq summary { font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; color: var(--blue); font-size: 24px; line-height: 1; }
+  .faq details[open] summary::after { content: "–"; }
+  .faq details p { margin: 10px 0 0; }
+
+  .cta { background: var(--ink); color: #fff; border-radius: 28px; padding: 44px 40px; margin: 80px 0 0; display: grid; gap: 18px; }
+  .cta h2 { color: #fff; margin: 0; font-size: clamp(26px, 3.4vw, 36px); }
+  .cta p { color: rgba(255,255,255,.8); margin: 0; }
+  .btn { justify-self: start; display: inline-flex; align-items: center; gap: 10px; background: var(--lime); color: var(--ink); border-radius: 999px; padding: 16px 28px; font-weight: 900; font-size: 18px; text-decoration: none; }
+  .btn:hover { background: #E4FF85; }
+
+  /* 教程目录页 */
+  .lead { margin: 22px 0 0; padding-bottom: 120px; font-size: 19px; color: rgba(255,255,255,.86); max-width: 620px; }
+  .cards { position: relative; margin: -84px 0 0; padding: 0; list-style: none; display: grid; gap: 18px; }
+  .cards a { display: block; background: #fff; border-radius: 24px; padding: 30px 34px; text-decoration: none; color: var(--ink); box-shadow: 0 24px 60px -24px rgba(10,20,80,.35); border: 2px solid transparent; }
+  .cards a:hover { border-color: var(--blue); }
+  .cards h2 { font-size: clamp(22px, 2.6vw, 28px); line-height: 1.25; margin: 0 0 8px; }
+  .cards p { margin: 0; color: #2A3160; }
+  .cards span { display: block; margin-top: 14px; font-size: 14.5px; color: var(--sub); }
+
+  footer { background: var(--ink); color: rgba(255,255,255,.72); padding: 44px 0 52px; font-size: 14px; margin-top: 96px; }
+  .foot { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; }
+  .foot a { color: rgba(255,255,255,.85); text-decoration: none; }
+  .foot a:hover { color: #fff; }
+  .foot p { flex-basis: 100%; margin: 10px 0 0; font-size: 13px; color: rgba(255,255,255,.55); }
+
+  /* 中文标题别从词中间断开（"多个"拆成两行）；手机太窄就照常断 */
+  @media (min-width: 721px) { :lang(zh) h1, :lang(zh) .cards h2 { word-break: keep-all; } }
+
+  @media (max-width: 720px) {
+    body { font-size: 17px; }
+    .links { display: none; }
+    .pill { display: none; }
+    .nav { gap: 10px; }
+    .menu { display: block; }
+    .langl { margin-left: 0; }
+    .langl { gap: 0; font-size: 13.5px; }
+    .langl a { padding: 6px 5px; }
+    .menu-btn { padding: 7px 10px 7px 9px; }
+    .nav { gap: 8px; }
+    .cards a { padding: 24px 22px; }
+    .answer { padding: 24px 22px; border-left-width: 6px; }
+    .steps > li { padding-left: 0; }
+    .steps > li::before { position: static; margin-bottom: 12px; }
+    .steps > li::after { display: none; }
+    .ways { font-size: 14.5px; }
+    .ways th, .ways td { padding: 10px; }
+    .cta { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plane" viewBox="0 0 24 24"><path fill="currentColor" d="M2.6 10.4 21 3.2c.6-.2 1.1.4.9 1l-6.9 17.9c-.2.6-1.1.7-1.4.1l-3.1-6.5-6.6-3.3c-.6-.3-.5-1.2.2-1.4Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<div class="top">
+  <header class="wrap nav">
+    <a class="brand" href="/zh/"><span class="mark"><svg><use href="#i-plane"/></svg></span>PostDing</a>
+    <nav class="links" aria-label="菜单"><a href="/zh/#features">功能</a><a href="/zh/#price">价格</a><a href="/zh/#faq">常见问题</a><a href="/zh/guides/">教程</a></nav>
+    <div class="menu">
+      <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false"><svg aria-hidden="true"><use href="#i-menu"/></svg><span>菜单</span></button>
+      <nav class="menu-list" aria-label="菜单"><a href="/zh/#features">功能</a><a href="/zh/#price">价格</a><a href="/zh/#faq">常见问题</a><a href="/zh/guides/">教程</a></nav>
+    </div>
+    <nav class="langl" aria-label="Language"><a href="/guides/facebook-group-post-pending/" hreflang="en" lang="en" data-lang="en">EN</a><a href="/zh/guides/facebook-group-post-pending/" hreflang="zh" lang="zh-CN" data-lang="zh" aria-current="page">中文</a><a href="/ms/guides/facebook-group-post-pending/" hreflang="ms" lang="ms" data-lang="ms">BM</a></nav>
+    <a class="pill" href="https://chromewebstore.google.com/detail/bhmlmalkmgihoeimbohnkdndfigddnkb" target="_blank" rel="noopener">免费添加</a>
+  </header>
+  <div class="col">
+    <nav class="crumbs" aria-label="所在位置"><a href="/zh/">PostDing</a><span aria-hidden="true">/</span><a href="/zh/guides/">教程</a></nav>
+    <h1>Facebook 群组帖子一直待审核、被拒绝怎么办</h1>
+    <p class="meta">更新于 2026 年 12 月 21 日 · 约 6 分钟读完</p>
+  </div>
+</div>
+
+<main class="col">
+  <section class="answer" aria-labelledby="short">
+    <h2 id="short">简单回答</h2>
+    <p>帖子显示"待审核"，意思是要等群的管理员批准，别人才看得到。原因通常是这个群开了发帖审核，或者管理员设了自动规则（例如有链接的帖子、刚入群的人发的帖子先送去审核）。Facebook 自己觉得像垃圾信息的帖子，也可能被拦下来。</p>
+    <p>要等多久没有固定答案，几分钟到几天都有。<b>不要同一篇一直重发</b>，先到群里看帖子现在在哪里，再照下面的办法处理。</p>
+  </section>
+
+  <nav class="toc" aria-label="本页内容">
+    <b>本页内容</b>
+    <ol>
+      <li><a href="#where">先看帖子现在在哪里</a></li>
+      <li><a href="#why">为什么会待审核</a></li>
+      <li><a href="#wait">要等多久？</a></li>
+      <li><a href="#approve">怎样让帖子比较容易通过</a></li>
+      <li><a href="#declined">被拒绝、被删了怎么办</a></li>
+      <li><a href="#postding">用 PostDing 省掉等待和猜测</a></li>
+      <li><a href="#faq">常见问题</a></li>
+    </ol>
+  </nav>
+
+  <article>
+    <h2 id="where">先看帖子现在在哪里</h2>
+<p>在电脑上打开那个群，点「你的内容」（有的版本在群名下面的「更多」里）。你在这个群发过的帖子分成四个地方：</p>
+<table class="ways">
+  <thead><tr><th>在哪里</th><th>意思</th><th>你可以做什么</th></tr></thead>
+  <tbody>
+    <tr><td>待审核</td><td>还在等管理员批准，只有你和管理员看得到。</td><td>等，或者删掉改发别的群。不要再发一次一样的。</td></tr>
+    <tr><td>已发布</td><td>已经批准，大家都看得到了。</td><td>可以留言、顶帖。</td></tr>
+    <tr><td>已拒绝</td><td>管理员没有批准。</td><td>看看有没有写原因，可以修改或删除。</td></tr>
+    <tr><td>已移除</td><td>发出去以后被管理员删了。</td><td>再看一次群规，这类帖子大概不能在这里发。</td></tr>
+  </tbody>
+</table>
+<p class="note"><b>小技巧：</b>群的网址后面加上 <code>my_pending_content/</code>，例如 <code>facebook.com/groups/群组编号/my_pending_content/</code>，就会直接打开"待审核"。</p>
+<p>如果四个地方都找不到这篇帖子，多半是管理员没写原因就直接删掉了。</p>
+
+<h2 id="why">为什么会待审核</h2>
+<ul>
+  <li><b>群开了发帖审核。</b>每一篇帖子都要管理员看过。很多买卖群、房产群都是这样。群的「简介」或置顶的群规通常会写。</li>
+  <li><b>管理员的自动规则。</b>管理员可以设定某些帖子先送审核或直接拒绝，例如有链接的帖子、刚入群的成员、刚开不久的 Facebook 账号，或者有某些字眼的帖子。所以没写要审核的群，你的帖子也可能待审核。</li>
+  <li><b>Facebook 觉得像垃圾信息。</b>短时间内在很多群发一模一样的字和链接，比较容易被拦下来。</li>
+  <li><b>发的时间不对。</b>有的群只准星期几发广告，其他日子发的都会被拒绝或删掉。</li>
+</ul>
+
+<h2 id="wait">要等多久？</h2>
+<p>Facebook 没有规定管理员要多快批准。管理员常上线的群，几分钟到几个小时就批了；大群、管理员很少上线的群，可能要等好几天，也有一直没人处理的。</p>
+<p>如果过了一个星期还在待审核，这个群多半没有人在审核。可以把帖子删掉，把时间留给会批准你的群。</p>
+
+<h2 id="approve">怎样让帖子比较容易通过</h2>
+<ul>
+  <li><b>先看群规再发。</b>很多群写明了：哪几天可以发广告、要写价钱和地点、不准放链接、要用哪种格式。照着写，通过的机会大很多。</li>
+  <li><b>链接不要放在帖子里。</b>写在帖子下面的第一条评论。很多群不准帖子里有链接，评论里却可以。</li>
+  <li><b>同一篇不要重复发。</b>还在待审核时又发一次，管理员会看到两篇一样的，反而更容易两篇都被拒绝。</li>
+  <li><b>每个群的字稍微不一样。</b>在很多群发一模一样的字，管理员和 Facebook 都比较容易当成广告轰炸。</li>
+  <li><b>照片清楚、内容完整。</b>写清楚卖什么、多少钱、在哪里、怎样联络你。</li>
+  <li><b>平时也在群里参与。</b>只发广告、从来不留言的账号，比较容易被管理员拒绝。</li>
+</ul>
+
+<h2 id="declined">被拒绝、被删了怎么办</h2>
+<p><b>被拒绝：</b>到「已拒绝」看看管理员有没有写原因，照着改了再发，或者直接删掉。不知道为什么的话，可以礼貌地私讯管理员问一下。</p>
+<p><b>被删除：</b>多半是这个群不准这类帖子。同一个群常常被删，就不要再发了。一直被拒绝、被删甚至被检举，对你的 Facebook 账号也不是好事。</p>
+
+<h2 id="postding">用 PostDing 省掉等待和猜测</h2>
+<p>如果你用 <a href="/zh/">PostDing</a> 一次发到很多群（做法看<a href="/zh/guides/post-to-multiple-facebook-groups/">这篇教程</a>），不用一个个群去翻「你的内容」：</p>
+<figure><img src="/media/guides/review-results-zh.webp" width="860" height="720" loading="lazy" alt="PostDing 发完一批：2 个群已发送，2 个群等审核，1 个群被管理员拒绝，1 个群失败"><figcaption>发完以后，哪个群在等审核、哪个被拒绝，一眼就看到。</figcaption></figure>
+<ul>
+  <li><b>发完马上分类。</b>每个群写「已发送」、「等审核」或没发成功的原因，按上面的「等审核」或「被删/被拒」就只看那一类。</li>
+  <li><b>审核通过后自动补留言。</b>开了「首条评论」或「自动顶帖」的话，PostDing 之后会回去看等审核的帖子：批准了就补上首条评论、接着顶帖；被拒绝或被删就告诉你，不再跟进。想马上知道，可以按「现在检查」。</li>
+  <li><b>找出不会批准你的群。</b>「发帖统计」会标出「常要审核」的群；最近几次待审核的帖子都没通过的群，会被标成「未通过审核」。这种群可以按「暂停群组」，以后发帖会跳过。</li>
+  <li><b>清掉卡住的帖子。</b>「清理旧帖子」可以找出还在审核中的旧帖子，勾选后一起删掉。</li>
+</ul>
+
+<section class="faq" aria-labelledby="faq">
+  <h2 id="faq">常见问题</h2>
+  <details><summary>Facebook 群组的帖子待审核要多久？</summary><p>没有固定时间，看管理员多久上线一次。几分钟到几天都有。过了一个星期还没批，多半没人在审核了。</p></details>
+  <details><summary>待审核的帖子别人看得到吗？</summary><p>看不到。待审核的帖子只有你和群的管理员看得到，批准以后才会出现在群里。</p></details>
+  <details><summary>群里没写要审核，为什么我的帖子也待审核？</summary><p>管理员可以设自动规则，例如有链接的帖子、刚入群的人发的帖子先送审核。Facebook 觉得像垃圾信息的帖子也可能被拦下来。</p></details>
+  <details><summary>帖子在待审核、已发布、已拒绝、已移除都找不到，是怎么回事？</summary><p>多半是管理员没写原因就把帖子删掉了。这个群如果常常这样，可以不要再发。</p></details>
+  <details><summary>待审核的帖子可以删掉重发吗？</summary><p>可以删掉。但同一个群不要一直删了又发，管理员看到会更不想批准。先看群规，改好再发。</p></details>
+  <details><summary>PostDing 能让帖子不用审核吗？</summary><p>不能。要不要审核是群的管理员决定的。PostDing 能做的是帮你看哪些群在等审核、哪些被拒绝，批准后自动补留言，也帮你找出不会批准你的群。</p></details>
+</section>
+  </article>
+
+  <section class="cta">
+    <h2>写一次，发遍所有群组。</h2>
+    <p>免费，不用注册。你的群组和帖子只存在你自己的电脑。</p>
+    <a class="btn" href="https://chromewebstore.google.com/detail/bhmlmalkmgihoeimbohnkdndfigddnkb" target="_blank" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#i-plus"/></svg>把 PostDing 加到 Chrome</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="/zh/"><span class="mark"><svg><use href="#i-plane"/></svg></span>PostDing</a>
+    <a href="/zh/guides/">教程</a>
+    <a href="/support.html">使用帮助</a>
+    <a href="/privacy.html">隐私政策</a>
+    <a href="mailto:grouppostersupport@gmail.com">grouppostersupport@gmail.com</a>
+    <a href="https://www.facebook.com/postding.my" target="_blank" rel="noopener">Facebook 专页</a>
+    <p>PostDing 是独立开发的工具，与 Meta Platforms, Inc. 或 Facebook 没有任何关联，也没有获得它们的认可或赞助。Facebook 是 Meta Platforms, Inc. 的商标。</p>
+  </div>
+</footer>
+<script>(function(){var m=document.querySelector('.menu');if(!m)return;var b=m.querySelector('.menu-btn');function set(v){m.classList.toggle('open',v);b.setAttribute('aria-expanded',String(v))}b.addEventListener('click',function(e){e.stopPropagation();var v=!m.classList.contains('open');set(v);if(v)m.querySelector('a').focus()});document.addEventListener('click',function(e){if(!m.contains(e.target))set(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open')){set(false);b.focus()}})})();</script>
+<script>document.querySelectorAll('.langl a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('gp-lang',a.dataset.lang)}catch(e){}})});</script>
+</body>
+</html>

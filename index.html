@@ -79,7 +79,6 @@
   .trust { margin: 22px auto 0; font-size: 14.5px; color: rgba(255,255,255,.75); max-width: 40em; }
   .pc-note { display: none; max-width: 30em; margin: 20px auto 0; background: rgba(255,255,255,.12); border-radius: 16px; padding: 14px 18px; font-size: 15px; text-align: left; }
   body.mobile .pc-note { display: block; }
-  body.mobile .install svg { display: none; }
   .device { width: min(1060px, 100%); margin: 56px auto 0; border-radius: 24px 24px 0 0; background: #fff; padding: 10px 10px 0; box-shadow: 0 -24px 90px rgba(10,20,80,.45); position: relative; animation: rise 1s cubic-bezier(.2,.7,.2,1) .45s both; transition: transform .4s ease-out; will-change: transform; }
   .device img { width: 100%; border-radius: 16px 16px 0 0; aspect-ratio: 1280 / 800; cursor: zoom-in; }
   .chip { position: absolute; background: var(--ink); color: #fff; border-radius: 16px; padding: 12px 16px; font-size: 14px; font-weight: 700; display: flex; gap: 10px; align-items: center; box-shadow: 0 20px 40px -16px rgba(0,0,0,.55); white-space: nowrap; }
@@ -310,6 +309,22 @@
   .lang-menu button[aria-pressed="true"] { font-weight: 700; color: var(--blue); }
   .lang-menu button[aria-pressed="true"] svg { visibility: visible; }
   @media (max-width: 600px) { .lang-btn { padding: 7px 10px; font-size: 14px; } .lang-menu { min-width: 180px; } }
+  /* 手机菜单：窄的时候上面那排连结藏起来，改成按钮，按了往下开（样子跟语言按钮一样） */
+  .menu { display: none; position: relative; margin-left: auto; flex: none; }
+  .lang, .lang-btn, .menu-btn { flex: none; white-space: nowrap; }
+  #langNow .ls { display: none; }
+  @media (max-width: 600px) { #langNow .lf { display: none; } #langNow .ls { display: inline; } }
+  .menu-btn { all: unset; cursor: pointer; display: flex; align-items: center; gap: 7px; padding: 7px 12px 7px 10px; border-radius: 999px; font-size: 14px; font-weight: 700; color: #fff; border: 1.5px solid rgba(255,255,255,.35); transition: background .2s, border-color .2s; }
+  .menu-btn svg { width: 18px; height: 18px; }
+  .menu-btn:hover, .menu-btn[aria-expanded="true"] { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.6); }
+  .menu-btn:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
+  header.light .menu-btn { color: var(--ink); border-color: var(--line); }
+  header.light .menu-btn:hover, header.light .menu-btn[aria-expanded="true"] { background: var(--blue-soft); border-color: #C9D2FF; }
+  .menu-list { right: auto; left: 0; }
+  .menu.open .menu-list { display: flex; animation: lmIn .18s ease-out; }
+  .menu-list a { display: block; padding: 11px 14px; border-radius: 11px; font-size: 15.5px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .menu-list a:hover, .menu-list a:focus-visible { background: var(--blue-soft); outline: none; }
+  @media (max-width: 1020px) { .menu { display: block; } .lang { margin-left: 8px; } }
   .lang-hint { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 60; display: flex; align-items: center; gap: 14px; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 8px 8px 8px 20px; box-shadow: 0 12px 32px rgba(10,20,80,.16); font-size: 15px; white-space: nowrap; max-width: calc(100% - 24px); }
   .lang-hint[hidden] { display: none; }
   .lang-hint a { background: var(--blue); color: #fff; text-decoration: none; font-weight: 700; border-radius: 999px; padding: 6px 16px; }
@@ -335,6 +350,7 @@
   <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3 19c.8-3 3.2-4.5 6-4.5s5.2 1.5 6 4.5M17 11l2 2 3-3.5"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3Z"/></g></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="i-tick" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
 </svg>
 
@@ -342,8 +358,12 @@
     <div class="wrap nav">
       <a class="brand" href="#top" aria-label="PostDing"><span class="mark"><svg style="color:var(--blue)"><use href="#i-plane"/></svg></span><span data-t="name">PostDing</span></a>
       <nav class="links" aria-label="Menu"><a href="#features" data-t="navFeat">Features</a><a href="#price" data-t="navPrice">Pricing</a><a href="#faq" data-t="navFaq">Questions</a><a href="guides/" data-t="navGuides">Guides</a></nav>
+      <div class="menu">
+        <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false"><svg><use href="#i-menu"/></svg><span data-t="menu">Menu</span></button>
+        <nav class="lang-menu menu-list" aria-label="Menu"><a href="#features" data-t="navFeat">Features</a><a href="#price" data-t="navPrice">Pricing</a><a href="#faq" data-t="navFaq">Questions</a><a href="guides/" data-t="navGuides">Guides</a></nav>
+      </div>
       <div class="lang">
-        <button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Language"><svg><use href="#i-globe"/></svg><span id="langNow">English</span><svg class="chev"><use href="#i-chev"/></svg></button>
+        <button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Language"><svg><use href="#i-globe"/></svg><span id="langNow"><span class="lf">English</span><span class="ls">EN</span></span><svg class="chev"><use href="#i-chev"/></svg></button>
         <div class="langs lang-menu" role="group" aria-label="Language"><button data-lang="zh">中文<svg><use href="#i-tick"/></svg></button><button data-lang="en">English<svg><use href="#i-tick"/></svg></button><button data-lang="ms">Bahasa Melayu<svg><use href="#i-tick"/></svg></button></div>
       </div>
       <a class="btn pill install" href="https://chromewebstore.google.com/detail/bhmlmalkmgihoeimbohnkdndfigddnkb" target="_blank" rel="noopener"><span data-t="installShort">Add free</span></a>
@@ -357,7 +377,7 @@
       <a class="btn btn-lime install" href="https://chromewebstore.google.com/detail/bhmlmalkmgihoeimbohnkdndfigddnkb" target="_blank" rel="noopener"><svg><use href="#i-plus"/></svg><span data-t="install">Add to Chrome, free</span></a>
       <a class="btn btn-line" href="#video"><svg><use href="#i-play"/></svg><span data-t="watch">Watch the 40-second demo</span></a>
     </div>
-    <div class="pc-note"><b data-t="pcTitle">Install it on a computer</b><br><span data-t="pcBody">The extension only works in Chrome on a computer (Windows or Mac). Tap the button above to copy the link, send it to yourself and open it on your computer.</span></div>
+    <div class="pc-note"><b data-t="pcTitle">Install it on a computer</b><br><span data-t="pcBody">The extension only works in Chrome on a computer (Windows or Mac). You can look at the store page on your phone, then install it on your computer.</span></div>
     <p class="trust" data-t="trust">No sign-up. Your data stays on your computer. 中文, English, Bahasa Melayu.</p>
     <div class="device">
       <img data-shot="1" src="/media/shot-1-en.png" width="1280" height="800" alt="PostDing dashboard posting to groups one by one" data-t-alt="alt1">
@@ -537,12 +557,11 @@ const STORE_URL = 'https://chromewebstore.google.com/detail/bhmlmalkmgihoeimbohn
 
 const L = {
   en: {
-    name: 'PostDing', navFeat: 'Features', navPrice: 'Pricing', navFaq: 'Questions', navGuides: 'Guides', installShort: 'Add free',
+    name: 'PostDing', navFeat: 'Features', navPrice: 'Pricing', navFaq: 'Questions', navGuides: 'Guides', menu: 'Menu', installShort: 'Add free',
     h1a: 'Write once.', h1b: 'Post to every group.',
     lead: 'Tick your Facebook groups and press start. PostDing posts to them one by one, waiting a few random minutes between groups. You get on with your business while it works in the background.',
     install: 'Add to Chrome, free', watch: 'Watch the 40-second demo',
-    pcTitle: 'Install it on a computer', pcBody: 'The extension only works in Chrome on a computer (Windows or Mac). Tap the button above to copy the link, send it to yourself and open it on your computer.',
-    copy: 'Copy link for your computer', copied: 'Link copied. Open it in Chrome on your computer.',
+    pcTitle: 'Install it on a computer', pcBody: 'The extension only works in Chrome on a computer (Windows or Mac). You can look at the store page on your phone, then install it on your computer.',
     trust: 'No sign-up. Your data stays on your computer. 中文, English, Bahasa Melayu.',
     chip1: 'Random wait <b>3–6</b> min per group', chip2: 'Scheduled <b>daily 12:00</b>',
     alt1: 'PostDing dashboard posting to groups one by one', alt2: 'After posting: first comment, auto-bump, auto-delete', alt3: 'Post stats', alt4: 'Schedules', alt5: 'My posts: delete in one go',
@@ -594,12 +613,11 @@ const L = {
     disclaimer: 'PostDing is an independent tool and is not affiliated with, endorsed by or sponsored by Meta Platforms, Inc. or Facebook. Facebook is a trademark of Meta Platforms, Inc.'
   },
   ms: {
-    name: 'PostDing', navFeat: 'Ciri', navPrice: 'Harga', navFaq: 'Soalan', navGuides: 'Panduan', installShort: 'Tambah percuma',
+    name: 'PostDing', navFeat: 'Ciri', navPrice: 'Harga', navFaq: 'Soalan', navGuides: 'Panduan', menu: 'Menu', installShort: 'Tambah percuma',
     h1a: 'Tulis sekali.', h1b: 'Hantar ke semua kumpulan.',
     lead: 'Tandakan kumpulan Facebook anda dan tekan mula. PostDing menyiar satu demi satu, dengan beberapa minit rawak antara kumpulan. Anda uruskan perniagaan, ia siapkan kerja di belakang.',
     install: 'Tambah ke Chrome, percuma', watch: 'Tonton demo 40 saat',
-    pcTitle: 'Pasang di komputer', pcBody: 'Sambungan ini hanya untuk Chrome di komputer (Windows atau Mac). Tekan butang di atas untuk salin pautan, hantar kepada diri sendiri dan buka di komputer.',
-    copy: 'Salin pautan untuk komputer', copied: 'Pautan disalin. Buka dengan Chrome di komputer anda.',
+    pcTitle: 'Pasang di komputer', pcBody: 'Sambungan ini hanya untuk Chrome di komputer (Windows atau Mac). Anda boleh lihat halaman kedai di telefon, kemudian pasang di komputer.',
     trust: 'Tak perlu daftar. Data kekal dalam komputer anda. 中文, English, Bahasa Melayu.',
     chip1: 'Tunggu rawak <b>3–6</b> min', chip2: 'Jadual <b>setiap hari 12:00</b>',
     alt1: 'Papan pemuka PostDing sedang menyiar satu demi satu', alt2: 'Selepas siaran: komen pertama, bump automatik, padam automatik', alt3: 'Statistik siaran', alt4: 'Jadual', alt5: 'Siaran saya: padam sekali gus',
@@ -690,9 +708,7 @@ const ZH = {};
 document.querySelectorAll('[data-t]').forEach((el) => { if (ZH[el.dataset.t] === undefined) ZH[el.dataset.t] = el.innerHTML; });
 document.querySelectorAll('[data-t-alt]').forEach((el) => { ZH[el.dataset.tAlt] = el.alt; });
 Object.assign(ZH, {
-  copy: '复制链接，到电脑打开',
   perMonth: '/ 月', perYear: '/ 年', paidYear: '或 RM159.90 / 年，省 33%', paidMonthEq: '等于每月 RM13.33，比月付省 33%', close: '关闭',
-  copied: '链接已复制，到电脑的 Chrome 打开就好',
 });
 L.zh = ZH;
 
@@ -719,14 +735,13 @@ function apply() {
     if (playing) v.play().catch(() => {});
   });
   document.querySelectorAll('.langs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-  document.getElementById('langNow').textContent = { zh: '中文', en: 'English', ms: 'Bahasa Melayu' }[lang];
+  // 语言按钮：手机上地方不够，写短的
+  const ln = document.getElementById('langNow');
+  ln.querySelector('.lf').textContent = { zh: '中文', en: 'English', ms: 'Bahasa Melayu' }[lang];
+  ln.querySelector('.ls').textContent = { zh: '中文', en: 'EN', ms: 'BM' }[lang];
   setBill(bill, false);
   document.querySelector('.zclose').setAttribute('aria-label', d.close);
-  // 手机上装不了：按钮改成"复制链接"
-  document.querySelectorAll('.install').forEach((a) => {
-    a.href = STORE_URL;
-    if (isMobile) a.querySelector('span').textContent = d.copy;
-  });
+  document.querySelectorAll('.install').forEach((a) => { a.href = STORE_URL; });
 }
 // ---------- 专业版：月付 / 年付 ----------
 let bill = 'm';
@@ -743,16 +758,7 @@ function setBill(v, anim) {
 }
 document.querySelectorAll('.bill button').forEach((b) => b.addEventListener('click', () => setBill(b.dataset.bill, true)));
 document.querySelectorAll('.langs button').forEach((b) => b.addEventListener('click', () => { try { localStorage.setItem('gp-lang', b.dataset.lang); } catch {} if (b.dataset.lang !== lang) location.href = PAGES[b.dataset.lang].path + location.hash; }));
-document.querySelectorAll('.install').forEach((a) => a.addEventListener('click', async (e) => {
-  if (!isMobile) return;
-  e.preventDefault();
-  const url = location.origin + location.pathname;
-  try { await navigator.clipboard.writeText(url); } catch {}
-  const t = document.getElementById('toast');
-  t.textContent = L[lang].copied;
-  t.classList.add('on');
-  setTimeout(() => t.classList.remove('on'), 3500);
-}));
+
 
 apply();
 // 语言提示
@@ -807,7 +813,13 @@ function onScroll() {
 }
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 const langBox = document.querySelector('.lang'), langBtn = langBox.querySelector('.lang-btn');
-const setOpen = (v) => { langBox.classList.toggle('open', v); langBtn.setAttribute('aria-expanded', String(v)); };
+const menuBox = document.querySelector('.menu'), menuBtn = menuBox.querySelector('.menu-btn');
+const setMenu = (v) => { menuBox.classList.toggle('open', v); menuBtn.setAttribute('aria-expanded', String(v)); };
+const setOpen = (v) => { langBox.classList.toggle('open', v); langBtn.setAttribute('aria-expanded', String(v)); if (v) setMenu(false); };
+menuBtn.addEventListener('click', (e) => { e.stopPropagation(); const v = !menuBox.classList.contains('open'); setMenu(v); if (v) { setOpen(false); menuBox.querySelector('a').focus(); } });
+menuBox.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+document.addEventListener('click', (e) => { if (!menuBox.contains(e.target)) setMenu(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menuBox.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
 langBtn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!langBox.classList.contains('open')); if (langBox.classList.contains('open')) langBox.querySelector('[aria-pressed="true"]')?.focus(); });
 langBox.querySelectorAll('.lang-menu button').forEach((b) => b.addEventListener('click', () => { setOpen(false); langBtn.focus(); }));
 document.addEventListener('click', (e) => { if (!langBox.contains(e.target)) setOpen(false); });
@@ -837,7 +849,9 @@ if (document.documentElement.classList.contains('js') && matchMedia('(hover: hov
   let idx = 0, pos = 0, anim = null, elapsed = 0, lastT = null, drag = null, moved = 0;
   let auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   let visible = !!window.__manual, hover = false;
+  let center = true; // 只有换按钮时才把它拉到中间；手指滑过那一排就停在原地
   function go(i, byUser) {
+    center = true;
     if (byUser) auto = false;
     i = Math.max(0, Math.min(N - 1, i));
     anim = { from: pos, to: i, t0: now(), dur: 480 };
@@ -852,10 +866,11 @@ if (document.documentElement.classList.contains('js') && matchMedia('(hover: hov
     track.style.transform = 'translateX(' + (-pos * view.clientWidth + (drag && drag.on ? drag.dx : 0)) + 'px)';
     btns.forEach((b, k) => { b.lastElementChild.style.width = auto && k === idx && !anim ? (elapsed / AUTO_MS * 100) + '%' : '0'; });
     const ab = btns[idx], want = Math.max(0, Math.min(tabs.scrollWidth - tabs.clientWidth, ab.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - ab.offsetWidth) / 2));
-    if (Math.abs(want - tabs.scrollLeft) > 1) tabs.scrollLeft += (want - tabs.scrollLeft) * 0.2;
+    if (center) { if (Math.abs(want - tabs.scrollLeft) > 1) tabs.scrollLeft += (want - tabs.scrollLeft) * 0.2; else center = false; }
   }
   btns.forEach((b, k) => b.addEventListener('click', () => go(k, true)));
   // 键盘：左右键换按钮
+  ['pointerdown', 'touchstart', 'wheel'].forEach((ev) => tabs.addEventListener(ev, () => { center = false; auto = false; }, { passive: true }));
   tabs.addEventListener('keydown', (e) => {
     const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
     if (!d) return;
