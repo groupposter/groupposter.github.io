@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- 这个文件是 _dev/build-site.mjs 生成的，不要直接改：改 _dev/site/guides/ 里的教程或 _dev/site/guide-style.css.html -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facebook Group Post Pending or Declined? What to Do | PostDing</title>
+<meta name="description" content="Why Facebook group posts get stuck in pending, how to see where your post is, how to get approved more often, and what to do if it is declined or removed.">
+<link rel="canonical" href="https://postding.com/guides/facebook-group-post-pending/">
+<link rel="alternate" hreflang="en" href="https://postding.com/guides/facebook-group-post-pending/">
+<link rel="alternate" hreflang="zh" href="https://postding.com/zh/guides/facebook-group-post-pending/">
+<link rel="alternate" hreflang="ms" href="https://postding.com/ms/guides/facebook-group-post-pending/">
+<link rel="alternate" hreflang="x-default" href="https://postding.com/guides/facebook-group-post-pending/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PostDing">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://postding.com/guides/facebook-group-post-pending/">
+<meta property="og:title" content="Facebook Group Post Pending or Declined? What to Do | PostDing">
+<meta property="og:description" content="Why Facebook group posts get stuck in pending, how to see where your post is, how to get approved more often, and what to do if it is declined or removed.">
+<meta property="og:image" content="https://postding.com/media/guides/review-results-en.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232448FF'/%3E%3Cpath fill='%23fff' d='M7.5 15.2 23.3 9c.5-.2 1 .3.8.8l-5.9 15.4c-.2.5-1 .6-1.2.1l-2.7-5.6-5.7-2.8c-.5-.3-.4-1 .9-1.7Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://postding.com/guides/facebook-group-post-pending/#article","headline":"Facebook Group Post Pending or Declined? What to Do","description":"Why Facebook group posts get stuck in pending, how to see where your post is, how to get approved more often, and what to do if it is declined or removed.","image":"https://postding.com/media/guides/review-results-en.webp","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Organization","name":"PostDing","url":"https://postding.com/"},"publisher":{"@id":"https://postding.com/#org"},"mainEntityOfPage":"https://postding.com/guides/facebook-group-post-pending/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PostDing","item":"https://postding.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://postding.com/guides/"},{"@type":"ListItem","position":3,"name":"Facebook group post pending or declined: what to do"}]},{"@type":"FAQPage","@id":"https://postding.com/guides/facebook-group-post-pending/#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"How long does a Facebook group post stay pending?","acceptedAnswer":{"@type":"Answer","text":"There's no fixed time; it depends on how often the admins log in. Anything from minutes to days. If it's not approved after a week, nobody is probably reviewing."}},{"@type":"Question","name":"Can other members see my pending post?","acceptedAnswer":{"@type":"Answer","text":"No. Only you and the group's admins can see a pending post. It shows up in the group once it's approved."}},{"@type":"Question","name":"The group doesn't say it needs approval. Why is my post pending?","acceptedAnswer":{"@type":"Answer","text":"Admins can set rules that hold some posts, for example posts with links or posts from new members. Facebook can also hold posts that look like spam."}},{"@type":"Question","name":"My post isn't in Pending, Published, Declined or Removed. What happened?","acceptedAnswer":{"@type":"Answer","text":"An admin most likely deleted it without giving a reason. If that keeps happening in a group, stop posting there."}},{"@type":"Question","name":"Can I delete a pending post and post it again?","acceptedAnswer":{"@type":"Answer","text":"You can delete it. But don't keep deleting and reposting in the same group; admins are less likely to approve you. Read the rules, fix the post, then try again."}},{"@type":"Question","name":"Can PostDing skip admin approval?","acceptedAnswer":{"@type":"Answer","text":"No. Only the group's admins decide that. PostDing shows you which groups are pending or declined, adds your comment once a post is approved, and helps you find groups that never approve you."}}]}]}
+</script>
+<style>
+  /* 教程页样式。改这里，再跑 node _dev/build-site.mjs */
+  :root { --blue: #2448FF; --blue-soft: #EEF1FF; --ink: #0A1450; --lime: #D7FF5A; --sub: #4F5779; --line: #E2E6F5;
+    --font: "Noto Sans SC", "Segoe UI", system-ui, -apple-system, sans-serif; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 18px/1.75 var(--font); color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; }
+  a { color: var(--blue); }
+  img { display: block; max-width: 100%; height: auto; }
+  :focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: min(1160px, 100% - 48px); margin: 0 auto; }
+  .col { width: min(760px, 100% - 48px); margin: 0 auto; }
+
+  /* 顶部：跟首页同一个亮蓝 */
+  .top { background: var(--blue); color: #fff; }
+  .nav { display: flex; align-items: center; gap: 28px; height: 76px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 19px; text-decoration: none; color: #fff; }
+  .mark { width: 34px; height: 34px; border-radius: 9px; background: #fff; display: grid; place-items: center; }
+  .mark svg { width: 19px; height: 19px; color: var(--blue); }
+  .links { display: flex; gap: 26px; margin-left: 14px; font-size: 15.5px; }
+  .links a { color: #fff; opacity: .82; text-decoration: none; }
+  .links a:hover { opacity: 1; }
+  .pill { margin-left: 8px; background: #fff; color: var(--blue); border-radius: 999px; padding: 10px 20px; font-size: 15px; font-weight: 900; text-decoration: none; white-space: nowrap; }
+  .langl { margin-left: auto; display: flex; gap: 2px; font-size: 14.5px; }
+  .langl a { color: #fff; opacity: .78; text-decoration: none; padding: 6px 10px; border-radius: 999px; }
+  .langl a:hover { opacity: 1; }
+  .langl a[aria-current] { opacity: 1; font-weight: 700; background: rgba(255,255,255,.16); }
+  /* 手机菜单：窄的时候上面那排连结藏起来，改成按钮，按了往下开 */
+  .menu { display: none; position: relative; margin-left: auto; flex: none; }
+  .menu-btn { white-space: nowrap; }
+  .brand, .langl { flex: none; }
+  .menu-btn { all: unset; cursor: pointer; display: flex; align-items: center; gap: 7px; padding: 7px 12px 7px 10px; border-radius: 999px; font-size: 14px; font-weight: 700; color: #fff; border: 1.5px solid rgba(255,255,255,.35); }
+  .menu-btn svg { width: 18px; height: 18px; }
+  .menu-btn:hover, .menu-btn[aria-expanded="true"] { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.6); }
+  .menu-btn:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
+  .menu-list { display: none; position: absolute; left: 0; top: calc(100% + 10px); z-index: 20; min-width: 180px; background: #fff; border-radius: 16px; padding: 6px; box-shadow: 0 18px 50px -12px rgba(10,20,80,.35), 0 0 0 1px rgba(10,20,80,.06); flex-direction: column; gap: 2px; }
+  .menu.open .menu-list { display: flex; }
+  .menu-list a { display: block; padding: 11px 14px; border-radius: 11px; font-size: 15.5px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .menu-list a:hover, .menu-list a:focus-visible { background: var(--blue-soft); outline: none; }
+  code { overflow-wrap: anywhere; }
+  .crumbs { font-size: 14.5px; color: rgba(255,255,255,.75); padding-top: 34px; }
+  .crumbs a { color: #fff; text-decoration: none; }
+  .crumbs a:hover { text-decoration: underline; }
+  .crumbs span { margin: 0 8px; opacity: .6; }
+  h1 { font-size: clamp(38px, 6vw, 68px); line-height: 1.06; font-weight: 900; letter-spacing: -0.03em; margin: 18px 0 0; text-wrap: balance; }
+  .meta { margin: 22px 0 0; padding-bottom: 120px; font-size: 15px; color: rgba(255,255,255,.78); }
+
+  /* 先回答问题：压在蓝色上面的白卡片 */
+  .answer { position: relative; margin-top: -84px; background: #fff; border-radius: 24px; padding: 32px 36px; box-shadow: 0 24px 60px -24px rgba(10,20,80,.35); border-left: 8px solid var(--lime); }
+  .answer h2 { font-size: 22px; margin: 0 0 10px; letter-spacing: 0; }
+  .answer p { margin: 0 0 12px; }
+  .answer p:last-child { margin: 0; }
+
+  article { padding-bottom: 40px; }
+  article h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; font-weight: 900; letter-spacing: -0.02em; margin: 72px 0 18px; text-wrap: balance; }
+  article h3 { font-size: 22px; line-height: 1.3; margin: 0 0 8px; }
+  article p, article li { color: #2A3160; }
+  article ul { padding-left: 22px; }
+  article li { margin: 6px 0; }
+  .toc { margin: 40px 0 0; padding: 22px 28px; background: var(--blue-soft); border-radius: 18px; font-size: 16px; }
+  .toc b { display: block; margin-bottom: 6px; }
+  .toc ol { margin: 0; padding-left: 22px; }
+  .toc a { color: var(--ink); text-decoration: none; }
+  .toc a:hover { color: var(--blue); text-decoration: underline; }
+
+  /* 几种方法比较 */
+  .ways { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 16px; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+  .ways th, .ways td { text-align: left; padding: 14px 16px; vertical-align: top; border-top: 1px solid var(--line); }
+  .ways thead th { background: #F6F7FC; border-top: 0; font-size: 15px; color: var(--sub); }
+  .ways td:first-child { font-weight: 700; color: var(--ink); width: 34%; }
+  .ways tr.us td { background: #F7FFE0; }
+  .yes { color: #138A55; font-weight: 700; }
+  .no { color: #B4233A; font-weight: 700; }
+
+  /* 步骤（真的有先后，所以编号） */
+  .steps { list-style: none; padding: 0; margin: 28px 0 0; counter-reset: s; }
+  .steps > li { counter-increment: s; position: relative; padding: 0 0 48px 68px; margin: 0; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: -4px; width: 46px; height: 46px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 900; font-size: 20px; display: grid; place-items: center; }
+  .steps > li::after { content: ""; position: absolute; left: 22px; top: 52px; bottom: 8px; width: 2px; background: var(--line); }
+  .steps > li:last-child::after { display: none; }
+  .steps p { margin: 0 0 16px; }
+  figure { margin: 4px 0 0; }
+  figure img { border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 16px 40px -22px rgba(10,20,80,.4); background: #F3F5FC; }
+  figcaption { font-size: 14px; color: var(--sub); margin-top: 10px; }
+
+  .note { background: #F6F7FC; border-radius: 16px; padding: 18px 22px; font-size: 16px; margin: 18px 0 0; }
+  .note b { color: var(--ink); }
+
+  .faq details { border-top: 1px solid var(--line); padding: 18px 0; }
+  .faq details:last-child { border-bottom: 1px solid var(--line); }
+  .faq summary { font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; color: var(--blue); font-size: 24px; line-height: 1; }
+  .faq details[open] summary::after { content: "–"; }
+  .faq details p { margin: 10px 0 0; }
+
+  .cta { background: var(--ink); color: #fff; border-radius: 28px; padding: 44px 40px; margin: 80px 0 0; display: grid; gap: 18px; }
+  .cta h2 { color: #fff; margin: 0; font-size: clamp(26px, 3.4vw, 36px); }
+  .cta p { color: rgba(255,255,255,.8); margin: 0; }
+  .btn { justify-self: start; display: inline-flex; align-items: center; gap: 10px; background: var(--lime); color: var(--ink); border-radius: 999px; padding: 16px 28px; font-weight: 900; font-size: 18px; text-decoration: none; }
+  .btn:hover { background: #E4FF85; }
+
+  /* 教程目录页 */
+  .lead { margin: 22px 0 0; padding-bottom: 120px; font-size: 19px; color: rgba(255,255,255,.86); max-width: 620px; }
+  .cards { position: relative; margin: -84px 0 0; padding: 0; list-style: none; display: grid; gap: 18px; }
+  .cards a { display: block; background: #fff; border-radius: 24px; padding: 30px 34px; text-decoration: none; color: var(--ink); box-shadow: 0 24px 60px -24px rgba(10,20,80,.35); border: 2px solid transparent; }
+  .cards a:hover { border-color: var(--blue); }
+  .cards h2 { font-size: clamp(22px, 2.6vw, 28px); line-height: 1.25; margin: 0 0 8px; }
+  .cards p { margin: 0; color: #2A3160; }
+  .cards span { display: block; margin-top: 14px; font-size: 14.5px; color: var(--sub); }
+
+  footer { background: var(--ink); color: rgba(255,255,255,.72); padding: 44px 0 52px; font-size: 14px; margin-top: 96px; }
+  .foot { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; }
+  .foot a { color: rgba(255,255,255,.85); text-decoration: none; }
+  .foot a:hover { color: #fff; }
+  .foot p { flex-basis: 100%; margin: 10px 0 0; font-size: 13px; color: rgba(255,255,255,.55); }
+
+  /* 中文标题别从词中间断开（"多个"拆成两行）；手机太窄就照常断 */
+  @media (min-width: 721px) { :lang(zh) h1, :lang(zh) .cards h2 { word-break: keep-all; } }
+
+  @media (max-width: 720px) {
+    body { font-size: 17px; }
+    .links { display: none; }
+    .pill { display: none; }
+    .nav { gap: 10px; }
+    .menu { display: block; }
+    .langl { margin-left: 0; }
+    .langl { gap: 0; font-size: 13.5px; }
+    .langl a { padding: 6px 5px; }
+    .menu-btn { padding: 7px 10px 7px 9px; }
+    .nav { gap: 8px; }
+    .cards a { padding: 24px 22px; }
+    .answer { padding: 24px 22px; border-left-width: 6px; }
+    .steps > li { padding-left: 0; }
+    .steps > li::before { position: static; margin-bottom: 12px; }
+    .steps > li::after { display: none; }
+    .ways { font-size: 14.5px; }
+    .ways th, .ways td { padding: 10px; }
+    .cta { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plane" viewBox="0 0 24 24"><path fill="currentColor" d="M2.6 10.4 21 3.2c.6-.2 1.1.4.9 1l-6.9 17.9c-.2.6-1.1.7-1.4.1l-3.1-6.5-6.6-3.3c-.6-.3-.5-1.2.2-1.4Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<div class="top">
+  <header class="wrap nav">
+    <a class="brand" href="/"><span class="mark"><svg><use href="#i-plane"/></svg></span>PostDing</a>
+    <nav class="links" aria-label="Menu"><a href="/#features">Features</a><a href="/#price">Pricing</a><a href="/#faq">Questions</a><a href="/guides/">Guides</a></nav>
+    <div class="menu">
+      <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false"><svg aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button>
+      <nav class="menu-list" aria-label="Menu"><a href="/#features">Features</a><a href="/#price">Pricing</a><a href="/#faq">Questions</a><a href="/guides/">Guides</a></nav>
+    </div>
+    <nav class="langl" aria-label="Language"><a href="/guides/facebook-group-post-pending/" hreflang="en" lang="en" data-lang="en" aria-current="page">EN</a><a href="/zh/guides/facebook-group-post-pending/" hreflang="zh" lang="zh-CN" data-lang="zh">中文</a><a href="/ms/guides/facebook-group-post-pending/" hreflang="ms" lang="ms" data-lang="ms">BM</a></nav>
+    <a class="pill" href="https://chromewebstore.google.com/detail/bhmlmalkmgihoeimbohnkdndfigddnkb" target="_blank" rel="noopener">Add free</a>
+  </header>
+  <div class="col">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">PostDing</a><span aria-hidden="true">/</span><a href="/guides/">Guides</a></nav>
+    <h1>Facebook group post pending or declined: what to do</h1>
+    <p class="meta">Updated 21 December 2026 · 6 min read</p>
+  </div>
+</div>
+
+<main class="col">
+  <section class="answer" aria-labelledby="short">
+    <h2 id="short">Short answer</h2>
+    <p>"Pending" means a group admin has to approve your post before anyone else can see it. Usually the group has post approval turned on, or an admin has set rules that hold some posts, such as posts with links or posts from people who just joined. Facebook can also hold posts that look like spam.</p>
+    <p>There's no fixed wait: it can be minutes or days. <b>Don't keep posting the same thing again.</b> First check where the post is now, then use the steps below.</p>
+  </section>
+
+  <nav class="toc" aria-label="On this page">
+    <b>On this page</b>
+    <ol>
+      <li><a href="#where">First, see where your post is</a></li>
+      <li><a href="#why">Why posts go to pending</a></li>
+      <li><a href="#wait">How long does approval take?</a></li>
+      <li><a href="#approve">How to get approved more often</a></li>
+      <li><a href="#declined">What to do when a post is declined or removed</a></li>
+      <li><a href="#postding">Let PostDing do the checking</a></li>
+      <li><a href="#faq">Questions</a></li>
+    </ol>
+  </nav>
+
+  <article>
+    <h2 id="where">First, see where your post is</h2>
+<p>Open the group on a computer and click "Your content" (in some layouts it's under "More" below the group name). Your posts in that group are split into four places:</p>
+<table class="ways">
+  <thead><tr><th>Where</th><th>What it means</th><th>What you can do</th></tr></thead>
+  <tbody>
+    <tr><td>Pending</td><td>Waiting for an admin. Only you and the admins can see it.</td><td>Wait, or delete it and post in another group. Don't post the same one again.</td></tr>
+    <tr><td>Published</td><td>Approved and visible to everyone.</td><td>Comment on it or bump it.</td></tr>
+    <tr><td>Declined</td><td>The admin didn't approve it.</td><td>Check whether a reason is given. You can edit or delete it.</td></tr>
+    <tr><td>Removed</td><td>It was approved or posted, then an admin deleted it.</td><td>Read the group rules again; this kind of post probably isn't allowed there.</td></tr>
+  </tbody>
+</table>
+<p class="note"><b>Tip:</b> add <code>my_pending_content/</code> to the group's address, like <code>facebook.com/groups/GROUP_ID/my_pending_content/</code>, to open "Pending" directly.</p>
+<p>If the post isn't in any of the four, an admin most likely deleted it without giving a reason.</p>
+
+<h2 id="why">Why posts go to pending</h2>
+<ul>
+  <li><b>The group needs post approval.</b> An admin checks every post. Many buy-and-sell and property groups work this way. The group's "About" section or pinned rules usually say so.</li>
+  <li><b>Admin rules.</b> Admins can have some posts held or declined automatically, for example posts with links, posts from new members or very new Facebook accounts, or posts with certain words. So your post can be pending even in a group that doesn't say it needs approval.</li>
+  <li><b>Facebook thinks it looks like spam.</b> The same text and link posted in many groups in a short time is more likely to be held.</li>
+  <li><b>Wrong day.</b> Some groups only allow ads on certain days and decline or delete them on other days.</li>
+</ul>
+
+<h2 id="wait">How long does approval take?</h2>
+<p>Facebook doesn't set a time limit for admins. Groups with active admins approve within minutes or a few hours; big groups with admins who rarely log in can take days, and some posts are never looked at.</p>
+<p>If a post is still pending after a week, nobody is probably reviewing that group. Delete it and spend your time on groups that do approve you.</p>
+
+<h2 id="approve">How to get approved more often</h2>
+<ul>
+  <li><b>Read the rules first.</b> Many groups say which days ads are allowed, that you must include the price and location, that links aren't allowed, or which format to use. Following them makes approval much more likely.</li>
+  <li><b>Put links in the first comment, not the post.</b> Many groups ban links in posts but allow them in comments.</li>
+  <li><b>Don't post the same thing twice.</b> If you post again while the first one is pending, the admin sees two copies and is more likely to decline both.</li>
+  <li><b>Change the wording a little for each group.</b> Identical text in many groups looks like spam to admins and to Facebook.</li>
+  <li><b>Clear photos, complete details.</b> Say what you're selling, the price, where, and how to contact you.</li>
+  <li><b>Take part in the group.</b> Accounts that only post ads and never comment are declined more often.</li>
+</ul>
+
+<h2 id="declined">What to do when a post is declined or removed</h2>
+<p><b>Declined:</b> look in "Declined" to see if the admin gave a reason. Fix it and post again, or just delete it. If you don't know why, politely message an admin to ask.</p>
+<p><b>Removed:</b> this kind of post probably isn't allowed in that group. If it keeps happening in the same group, stop posting there. Being declined, removed or even reported again and again isn't good for your Facebook account either.</p>
+
+<h2 id="postding">Let PostDing do the checking</h2>
+<p>If you use <a href="/">PostDing</a> to post in many groups at once (see <a href="/guides/post-to-multiple-facebook-groups/">this guide</a>), you don't have to open "Your content" in every group:</p>
+<figure><img src="/media/guides/review-results-en.webp" width="860" height="720" loading="lazy" alt="A finished PostDing batch: 2 groups posted, 2 pending approval, 1 declined by the admin and 1 failed"><figcaption>When a batch is done, you can see at a glance which groups are pending and which declined.</figcaption></figure>
+<ul>
+  <li><b>Results sorted right away.</b> Each group says "Posted", pending approval, or why it failed. Press "Pending" or "Removed/declined" at the top to see only those.</li>
+  <li><b>Comments added after approval.</b> With "First comment" or "Auto-bump" on, PostDing goes back to pending posts later: once approved it adds your first comment and carries on bumping; if a post is declined or removed it tells you and stops following it. Press "Check now" to look straight away.</li>
+  <li><b>Find the groups that never approve you.</b> "Post stats" marks groups that are "Often needs approval", and a group whose last few pending posts were never approved is marked "Not approved". You can "Pause this group" so it's skipped next time.</li>
+  <li><b>Clear out stuck posts.</b> "Clean up old group posts" can find your old posts still in review, so you can tick them and delete them together.</li>
+</ul>
+
+<section class="faq" aria-labelledby="faq">
+  <h2 id="faq">Questions</h2>
+  <details><summary>How long does a Facebook group post stay pending?</summary><p>There's no fixed time; it depends on how often the admins log in. Anything from minutes to days. If it's not approved after a week, nobody is probably reviewing.</p></details>
+  <details><summary>Can other members see my pending post?</summary><p>No. Only you and the group's admins can see a pending post. It shows up in the group once it's approved.</p></details>
+  <details><summary>The group doesn't say it needs approval. Why is my post pending?</summary><p>Admins can set rules that hold some posts, for example posts with links or posts from new members. Facebook can also hold posts that look like spam.</p></details>
+  <details><summary>My post isn't in Pending, Published, Declined or Removed. What happened?</summary><p>An admin most likely deleted it without giving a reason. If that keeps happening in a group, stop posting there.</p></details>
+  <details><summary>Can I delete a pending post and post it again?</summary><p>You can delete it. But don't keep deleting and reposting in the same group; admins are less likely to approve you. Read the rules, fix the post, then try again.</p></details>
+  <details><summary>Can PostDing skip admin approval?</summary><p>No. Only the group's admins decide that. PostDing shows you which groups are pending or declined, adds your comment once a post is approved, and helps you find groups that never approve you.</p></details>
+</section>
+  </article>
+
+  <section class="cta">
+    <h2>Write once. Post to every group.</h2>
+    <p>Free, no sign-up. Your groups and posts stay on your own computer.</p>
+    <a class="btn" href="https://chromewebstore.google.com/detail/bhmlmalkmgihoeimbohnkdndfigddnkb" target="_blank" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#i-plus"/></svg>Add PostDing to Chrome</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="/"><span class="mark"><svg><use href="#i-plane"/></svg></span>PostDing</a>
+    <a href="/guides/">Guides</a>
+    <a href="/support.html">Help</a>
+    <a href="/privacy.html">Privacy policy</a>
+    <a href="mailto:grouppostersupport@gmail.com">grouppostersupport@gmail.com</a>
+    <a href="https://www.facebook.com/postding.my" target="_blank" rel="noopener">Facebook Page</a>
+    <p>PostDing is an independent tool and is not affiliated with, endorsed by or sponsored by Meta Platforms, Inc. or Facebook. Facebook is a trademark of Meta Platforms, Inc.</p>
+  </div>
+</footer>
+<script>(function(){var m=document.querySelector('.menu');if(!m)return;var b=m.querySelector('.menu-btn');function set(v){m.classList.toggle('open',v);b.setAttribute('aria-expanded',String(v))}b.addEventListener('click',function(e){e.stopPropagation();var v=!m.classList.contains('open');set(v);if(v)m.querySelector('a').focus()});document.addEventListener('click',function(e){if(!m.contains(e.target))set(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open')){set(false);b.focus()}})})();</script>
+<script>document.querySelectorAll('.langl a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('gp-lang',a.dataset.lang)}catch(e){}})});</script>
+</body>
+</html>

@@ -53,6 +53,19 @@
   .langl a { color: #fff; opacity: .78; text-decoration: none; padding: 6px 10px; border-radius: 999px; }
   .langl a:hover { opacity: 1; }
   .langl a[aria-current] { opacity: 1; font-weight: 700; background: rgba(255,255,255,.16); }
+  /* 手机菜单：窄的时候上面那排连结藏起来，改成按钮，按了往下开 */
+  .menu { display: none; position: relative; margin-left: auto; flex: none; }
+  .menu-btn { white-space: nowrap; }
+  .brand, .langl { flex: none; }
+  .menu-btn { all: unset; cursor: pointer; display: flex; align-items: center; gap: 7px; padding: 7px 12px 7px 10px; border-radius: 999px; font-size: 14px; font-weight: 700; color: #fff; border: 1.5px solid rgba(255,255,255,.35); }
+  .menu-btn svg { width: 18px; height: 18px; }
+  .menu-btn:hover, .menu-btn[aria-expanded="true"] { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.6); }
+  .menu-btn:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
+  .menu-list { display: none; position: absolute; left: 0; top: calc(100% + 10px); z-index: 20; min-width: 180px; background: #fff; border-radius: 16px; padding: 6px; box-shadow: 0 18px 50px -12px rgba(10,20,80,.35), 0 0 0 1px rgba(10,20,80,.06); flex-direction: column; gap: 2px; }
+  .menu.open .menu-list { display: flex; }
+  .menu-list a { display: block; padding: 11px 14px; border-radius: 11px; font-size: 15.5px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .menu-list a:hover, .menu-list a:focus-visible { background: var(--blue-soft); outline: none; }
+  code { overflow-wrap: anywhere; }
   .crumbs { font-size: 14.5px; color: rgba(255,255,255,.75); padding-top: 34px; }
   .crumbs a { color: #fff; text-decoration: none; }
   .crumbs a:hover { text-decoration: underline; }
@@ -137,6 +150,13 @@
     body { font-size: 17px; }
     .links { display: none; }
     .pill { display: none; }
+    .nav { gap: 10px; }
+    .menu { display: block; }
+    .langl { margin-left: 0; }
+    .langl { gap: 0; font-size: 13.5px; }
+    .langl a { padding: 6px 5px; }
+    .menu-btn { padding: 7px 10px 7px 9px; }
+    .nav { gap: 8px; }
     .cards a { padding: 24px 22px; }
     .answer { padding: 24px 22px; border-left-width: 6px; }
     .steps > li { padding-left: 0; }
@@ -151,6 +171,7 @@
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-plane" viewBox="0 0 24 24"><path fill="currentColor" d="M2.6 10.4 21 3.2c.6-.2 1.1.4.9 1l-6.9 17.9c-.2.6-1.1.7-1.4.1l-3.1-6.5-6.6-3.3c-.6-.3-.5-1.2.2-1.4Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
 </svg>
 
@@ -158,6 +179,10 @@
   <header class="wrap nav">
     <a class="brand" href="/"><span class="mark"><svg><use href="#i-plane"/></svg></span>PostDing</a>
     <nav class="links" aria-label="Menu"><a href="/#features">Features</a><a href="/#price">Pricing</a><a href="/#faq">Questions</a><a href="/guides/">Guides</a></nav>
+    <div class="menu">
+      <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false"><svg aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button>
+      <nav class="menu-list" aria-label="Menu"><a href="/#features">Features</a><a href="/#price">Pricing</a><a href="/#faq">Questions</a><a href="/guides/">Guides</a></nav>
+    </div>
     <nav class="langl" aria-label="Language"><a href="/guides/post-to-multiple-facebook-groups/" hreflang="en" lang="en" data-lang="en" aria-current="page">EN</a><a href="/zh/guides/post-to-multiple-facebook-groups/" hreflang="zh" lang="zh-CN" data-lang="zh">中文</a><a href="/ms/guides/post-to-multiple-facebook-groups/" hreflang="ms" lang="ms" data-lang="ms">BM</a></nav>
     <a class="pill" href="https://chromewebstore.google.com/detail/bhmlmalkmgihoeimbohnkdndfigddnkb" target="_blank" rel="noopener">Add free</a>
   </header>
@@ -281,6 +306,7 @@
     <p>PostDing is an independent tool and is not affiliated with, endorsed by or sponsored by Meta Platforms, Inc. or Facebook. Facebook is a trademark of Meta Platforms, Inc.</p>
   </div>
 </footer>
+<script>(function(){var m=document.querySelector('.menu');if(!m)return;var b=m.querySelector('.menu-btn');function set(v){m.classList.toggle('open',v);b.setAttribute('aria-expanded',String(v))}b.addEventListener('click',function(e){e.stopPropagation();var v=!m.classList.contains('open');set(v);if(v)m.querySelector('a').focus()});document.addEventListener('click',function(e){if(!m.contains(e.target))set(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open')){set(false);b.focus()}})})();</script>
 <script>document.querySelectorAll('.langl a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('gp-lang',a.dataset.lang)}catch(e){}})});</script>
 </body>
 </html>
