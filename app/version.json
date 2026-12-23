@@ -1,11 +1,11 @@
 {
-  "code": 6,
-  "name": "1.0 试用 5",
-  "file": "PostDing-6.apk",
+  "code": 8,
+  "name": "1.0 试用 7",
+  "file": "PostDing-8.apk",
   "size": 123929,
-  "sha256": "d25a831e4b99498cd3331e999f08df7bff5a5075d35d49beafc4a3ad617ca1ca",
+  "sha256": "2ced39fb32aaff947d0a9f102c3658ae14530db68d67975ade4cbe28d1b33035",
   "notes": [
-    "怎么锁住 PostDing，现在有动画示范，照着按就好",
-    "OPPO、vivo、三星、小米的做法照官方说明改过"
+    "锁屏测试通过以后，可以随时再测一次",
+    "怎么锁住 PostDing，现在有动画示范"
   ]
 }
