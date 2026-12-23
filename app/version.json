@@ -1,10 +1,11 @@
 {
-  "code": 4,
-  "name": "1.0 试用 3（试更新）",
-  "file": "PostDing-4.apk",
-  "size": 115739,
-  "sha256": "387948faf53c651985e1ef36670de9898fa9383691bd07f24a309100ad5955dd",
+  "code": 6,
+  "name": "1.0 试用 5",
+  "file": "PostDing-6.apk",
+  "size": 123929,
+  "sha256": "d25a831e4b99498cd3331e999f08df7bff5a5075d35d49beafc4a3ad617ca1ca",
   "notes": [
-    "这是用来试更新的，功能跟上一版一样"
+    "怎么锁住 PostDing，现在有动画示范，照着按就好",
+    "OPPO、vivo、三星、小米的做法照官方说明改过"
   ]
 }
