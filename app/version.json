@@ -1,21 +1,21 @@
 {
-  "code": 24,
-  "name": "1.0 试用 23",
-  "file": "PostDing-24.apk",
-  "size": 345661,
-  "sha256": "59f04606f2f70d845500d0825be4eb1ea1d728091cedeacdf9846f8666b63fad",
+  "code": 25,
+  "name": "1.0 试用 24",
+  "file": "PostDing-25.apk",
+  "size": 345658,
+  "sha256": "6b4935adc500a9eb748c7b51903812bc8f4388a3bbd7d1eb344bf9fb3eee544d",
   "notes": [
-    "只发照片或视频、没有写字的，也能补第一条留言、顶帖",
+    "修好：没有写字的视频、照片帖子，之后补留言和顶帖时找不到留言框",
     "可以写中文、英文、马来文几篇，每个群自动发它那种语言的",
     "照片可以每个群放不同的几张"
   ],
   "notes_en": [
-    "Posts with only photos or a video can now get a first comment and bumps too",
+    "Fixed: later comments and bumps on posts with no text could not find the comment box",
     "Write Chinese, English and Malay versions. Each group gets the one in its language",
     "Each group can get different photos"
   ],
   "notes_ms": [
-    "Siaran dengan gambar atau video sahaja kini boleh dapat komen pertama dan dinaikkan",
+    "Dibaiki: kotak komen tidak ditemui apabila menambah komen atau menaikkan siaran tanpa teks",
     "Tulis versi Cina, Inggeris dan Melayu. Setiap kumpulan dapat siaran dalam bahasanya",
     "Setiap kumpulan boleh dapat gambar yang berbeza"
   ]
