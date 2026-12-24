@@ -1,22 +1,19 @@
 {
-  "code": 21,
-  "name": "1.0 试用 20",
-  "file": "PostDing-21.apk",
-  "size": 271870,
-  "sha256": "9ba390b61467fd1c69dae2d40910187d60537be4ec040759b76de305d0fe84ae",
+  "code": 22,
+  "name": "1.0 试用 21",
+  "file": "PostDing-22.apk",
+  "size": 271871,
+  "sha256": "277f119f281893f2912c35db290b0267ae313d5a0533f1b2d76c5b860fe5815e",
   "notes": [
-    "全新的界面，换页有动画，多了首页",
-    "看得到哪些是专业版功能，也可以登记早期用户",
-    "不确定有没有发到的群，会自己到群里确认"
+    "间隔短的时候，发完下一个群就会去补上一个群的第一条留言，发视频时最有感觉",
+    "正在补留言时，发送中的画面看得到"
   ],
   "notes_en": [
-    "A brand-new look with smooth transitions and a Home page",
-    "Pro features are now marked, and you can join as an early user",
-    "If a post's result is unclear, PostDing checks the group by itself"
+    "With short intervals, the first comment is now added between groups instead of at the end. Most useful for videos",
+    "The sending screen shows when a comment is being added"
   ],
   "notes_ms": [
-    "Rupa baharu dengan peralihan lancar dan halaman Utama",
-    "Ciri Pro kini bertanda, dan anda boleh daftar sebagai pengguna awal",
-    "Jika hasil siaran tidak pasti, PostDing semak kumpulan itu sendiri"
+    "Jika selang masa pendek, komen pertama kini ditambah di antara kumpulan, bukan di akhir. Paling berguna untuk video",
+    "Skrin penghantaran menunjukkan apabila komen sedang ditambah"
   ]
 }
