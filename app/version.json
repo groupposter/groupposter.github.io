@@ -1,11 +1,19 @@
 {
-  "code": 19,
-  "name": "1.0 试用 18",
-  "file": "PostDing-19.apk",
-  "size": 218441,
-  "sha256": "7e503f1a20ac013e298f52c9e6660586915561875fb85dd98a3e932b9358e3ea",
+  "code": 20,
+  "name": "1.0 试用 19",
+  "file": "PostDing-20.apk",
+  "size": 251390,
+  "sha256": "aceddfdf344f019edaf67a13b5ae24855a6a5e0e76b723961e382bc5af167f52",
   "notes": [
-    "循环发送：发完一轮，休息一下，自己再发下一轮",
-    "定时可以选每个月几号"
+    "有英文和马来文，第一次打开会跟手机的语言",
+    "到「设置」可以换语言"
+  ],
+  "notes_en": [
+    "English and Malay added. PostDing follows your phone's language at first",
+    "You can change the language in Settings"
+  ],
+  "notes_ms": [
+    "Kini ada bahasa Inggeris dan Melayu. Mula-mula ikut bahasa telefon anda",
+    "Bahasa boleh ditukar di Tetapan"
   ]
 }
