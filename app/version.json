@@ -1,22 +1,19 @@
 {
-  "code": 25,
-  "name": "1.0 试用 24",
-  "file": "PostDing-25.apk",
-  "size": 345658,
-  "sha256": "6b4935adc500a9eb748c7b51903812bc8f4388a3bbd7d1eb344bf9fb3eee544d",
+  "code": 26,
+  "name": "1.0 试用 25",
+  "file": "PostDing-26.apk",
+  "size": 353913,
+  "sha256": "f2298de9c21b1f315538f9022b7cff9bffb02c68c02bd4c504612356cfcee7fa",
   "notes": [
-    "修好：没有写字的视频、照片帖子，之后补留言和顶帖时找不到留言框",
-    "可以写中文、英文、马来文几篇，每个群自动发它那种语言的",
-    "照片可以每个群放不同的几张"
+    "进群看语言改成在后台看：可以锁屏，或去用别的 App，也快了一些",
+    "发完那页会跟着更新：留言补上了、批准了，都看得到"
   ],
   "notes_en": [
-    "Fixed: later comments and bumps on posts with no text could not find the comment box",
-    "Write Chinese, English and Malay versions. Each group gets the one in its language",
-    "Each group can get different photos"
+    "Checking group languages now runs in the background and is faster. You can lock the phone or use other apps",
+    "The results page now updates when a comment is added or a post is approved"
   ],
   "notes_ms": [
-    "Dibaiki: kotak komen tidak ditemui apabila menambah komen atau menaikkan siaran tanpa teks",
-    "Tulis versi Cina, Inggeris dan Melayu. Setiap kumpulan dapat siaran dalam bahasanya",
-    "Setiap kumpulan boleh dapat gambar yang berbeza"
+    "Semakan bahasa kumpulan kini berjalan di latar belakang dan lebih pantas. Anda boleh kunci skrin atau guna aplikasi lain",
+    "Halaman keputusan kini dikemas kini apabila komen ditambah atau siaran diluluskan"
   ]
 }
