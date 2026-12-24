@@ -1,19 +1,22 @@
 {
-  "code": 22,
-  "name": "1.0 试用 21",
-  "file": "PostDing-22.apk",
-  "size": 271871,
-  "sha256": "277f119f281893f2912c35db290b0267ae313d5a0533f1b2d76c5b860fe5815e",
+  "code": 24,
+  "name": "1.0 试用 23",
+  "file": "PostDing-24.apk",
+  "size": 345661,
+  "sha256": "59f04606f2f70d845500d0825be4eb1ea1d728091cedeacdf9846f8666b63fad",
   "notes": [
-    "间隔短的时候，发完下一个群就会去补上一个群的第一条留言，发视频时最有感觉",
-    "正在补留言时，发送中的画面看得到"
+    "只发照片或视频、没有写字的，也能补第一条留言、顶帖",
+    "可以写中文、英文、马来文几篇，每个群自动发它那种语言的",
+    "照片可以每个群放不同的几张"
   ],
   "notes_en": [
-    "With short intervals, the first comment is now added between groups instead of at the end. Most useful for videos",
-    "The sending screen shows when a comment is being added"
+    "Posts with only photos or a video can now get a first comment and bumps too",
+    "Write Chinese, English and Malay versions. Each group gets the one in its language",
+    "Each group can get different photos"
   ],
   "notes_ms": [
-    "Jika selang masa pendek, komen pertama kini ditambah di antara kumpulan, bukan di akhir. Paling berguna untuk video",
-    "Skrin penghantaran menunjukkan apabila komen sedang ditambah"
+    "Siaran dengan gambar atau video sahaja kini boleh dapat komen pertama dan dinaikkan",
+    "Tulis versi Cina, Inggeris dan Melayu. Setiap kumpulan dapat siaran dalam bahasanya",
+    "Setiap kumpulan boleh dapat gambar yang berbeza"
   ]
 }
