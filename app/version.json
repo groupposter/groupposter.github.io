@@ -1,16 +1,25 @@
 {
-  "code": 27,
-  "name": "1.0 试用 26",
-  "file": "PostDing-27.apk",
-  "size": 358008,
-  "sha256": "3d45d304dd1f246c45763338df6a435fec0a6e9e96c0917d257d9e8d3154d5dc",
+  "code": 28,
+  "name": "1.0 试用 27",
+  "file": "PostDing-28.apk",
+  "size": 370295,
+  "sha256": "b581d3e5187cee58e174ca84e296f376def2fbd322efc6fb81276e1f0ed7aa56",
   "notes": [
-    "没有写字的帖子，补留言会多等一会；没补上的 5 分钟后就再试"
+    "可以送意见反馈：首页右上角，或设置里",
+    "备份与恢复：换手机、重装 App，帖子和群组都拿得回来",
+    "循环发送的很多轮，在记录里合成一条",
+    "在群组那一页按群名，会打开 Facebook 的那个群"
   ],
   "notes_en": [
-    "Posts without text: PostDing waits longer to add the comment, and tries again after 5 minutes if it could not"
+    "Send us feedback from the top of the home page, or in Settings",
+    "Backup and restore: keep your posts and groups when you change phones or reinstall",
+    "All rounds of a loop now show as one item in Activity",
+    "Tap a group's name on the Groups page to open it on Facebook"
   ],
   "notes_ms": [
-    "Siaran tanpa teks: PostDing menunggu lebih lama untuk menambah komen, dan mencuba lagi selepas 5 minit jika gagal"
+    "Hantar maklum balas dari bahagian atas halaman utama, atau di Tetapan",
+    "Sandaran dan pemulihan: siaran dan kumpulan kekal apabila tukar telefon atau pasang semula",
+    "Semua pusingan ulangan kini jadi satu item dalam Aktiviti",
+    "Tekan nama kumpulan di halaman Kumpulan untuk membukanya di Facebook"
   ]
 }
