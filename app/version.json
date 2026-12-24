@@ -1,22 +1,22 @@
 {
-  "code": 30,
-  "name": "1.0 试用 29",
-  "file": "PostDing-30.apk",
-  "size": 386680,
-  "sha256": "fa5585b3a9ba6ea69bc9b37ee4033c0627b4bc8a0c54cac39dde7c93a07851fa",
+  "code": 31,
+  "name": "1.0 试用 30",
+  "file": "PostDing-31.apk",
+  "size": 456371,
+  "sha256": "03ec40ae7b1a28426768d8e6eafaa76affc2642b951b27431bba440362793473",
   "notes": [
-    "可以定几天后自动删除：写帖子时选，到时间自己从群里删掉",
-    "发过的帖子，在记录里也可以补设或取消",
-    "没有删成的群会通知你，可以再删一次"
+    "清理旧帖：把你在各个群发过的帖子找出来，自己勾要删的",
+    "可以只看 3 个月前、1 年前的，或每个群只留最新一篇",
+    "可以锁屏或用别的 App，它会一篇一篇删"
   ],
   "notes_en": [
-    "Auto-delete: choose how many days after posting, and the post is removed from the groups by itself",
-    "You can also set it or turn it off for posts already in Activity",
-    "You get a notification if a group could not be deleted, and can try again"
+    "Clean up old posts: finds what you posted in your groups, and you tick what to delete",
+    "Show only posts over 3 months or 1 year old, or keep just the newest one in each group",
+    "Lock the screen or use other apps while it deletes them one by one"
   ],
   "notes_ms": [
-    "Padam automatik: pilih berapa hari selepas dihantar, dan siaran dipadam sendiri dari kumpulan",
-    "Boleh juga ditetapkan atau dimatikan untuk siaran dalam Aktiviti",
-    "Anda dimaklumkan jika ada kumpulan yang gagal dipadam, dan boleh cuba lagi"
+    "Kemas siaran lama: cari siaran anda dalam kumpulan, dan anda tandakan yang mahu dipadam",
+    "Lihat hanya siaran lebih 3 bulan atau 1 tahun, atau simpan satu yang terbaru dalam setiap kumpulan",
+    "Boleh kunci skrin atau guna aplikasi lain sementara ia memadam satu demi satu"
   ]
 }
