@@ -1,25 +1,22 @@
 {
-  "code": 28,
-  "name": "1.0 试用 27",
-  "file": "PostDing-28.apk",
-  "size": 370295,
-  "sha256": "b581d3e5187cee58e174ca84e296f376def2fbd322efc6fb81276e1f0ed7aa56",
+  "code": 29,
+  "name": "1.0 试用 28",
+  "file": "PostDing-29.apk",
+  "size": 378489,
+  "sha256": "c966304a4a64c41a93b0b28e55a980d0dfc86a0ef9eb67465ffc30b8aacf83f0",
   "notes": [
-    "可以送意见反馈：首页右上角，或设置里",
-    "备份与恢复：换手机、重装 App，帖子和群组都拿得回来",
-    "循环发送的很多轮，在记录里合成一条",
-    "在群组那一页按群名，会打开 Facebook 的那个群"
+    "新的统计：在记录那一页最上面，看今天、7 天、30 天发了几次，每个群发得怎样",
+    "哪个群一直没成功，群组那一页会提醒，也写出原因",
+    "不想发的群可以暂停，要发时再恢复"
   ],
   "notes_en": [
-    "Send us feedback from the top of the home page, or in Settings",
-    "Backup and restore: keep your posts and groups when you change phones or reinstall",
-    "All rounds of a loop now show as one item in Activity",
-    "Tap a group's name on the Groups page to open it on Facebook"
+    "New stats at the top of Activity: posts today, in 7 days and in 30 days, and how each group is doing",
+    "The Groups page tells you which groups keep failing, and why",
+    "Pause a group you don't want to post to, and resume it any time"
   ],
   "notes_ms": [
-    "Hantar maklum balas dari bahagian atas halaman utama, atau di Tetapan",
-    "Sandaran dan pemulihan: siaran dan kumpulan kekal apabila tukar telefon atau pasang semula",
-    "Semua pusingan ulangan kini jadi satu item dalam Aktiviti",
-    "Tekan nama kumpulan di halaman Kumpulan untuk membukanya di Facebook"
+    "Statistik baharu di bahagian atas Aktiviti: siaran hari ini, 7 hari dan 30 hari, serta prestasi setiap kumpulan",
+    "Halaman Kumpulan memberitahu kumpulan yang asyik gagal, dan sebabnya",
+    "Jeda kumpulan yang anda tidak mahu hantar, dan sambung bila-bila masa"
   ]
 }
