@@ -1,19 +1,22 @@
 {
-  "code": 20,
-  "name": "1.0 试用 19",
-  "file": "PostDing-20.apk",
-  "size": 251390,
-  "sha256": "aceddfdf344f019edaf67a13b5ae24855a6a5e0e76b723961e382bc5af167f52",
+  "code": 21,
+  "name": "1.0 试用 20",
+  "file": "PostDing-21.apk",
+  "size": 271870,
+  "sha256": "9ba390b61467fd1c69dae2d40910187d60537be4ec040759b76de305d0fe84ae",
   "notes": [
-    "有英文和马来文，第一次打开会跟手机的语言",
-    "到「设置」可以换语言"
+    "全新的界面，换页有动画，多了首页",
+    "看得到哪些是专业版功能，也可以登记早期用户",
+    "不确定有没有发到的群，会自己到群里确认"
   ],
   "notes_en": [
-    "English and Malay added. PostDing follows your phone's language at first",
-    "You can change the language in Settings"
+    "A brand-new look with smooth transitions and a Home page",
+    "Pro features are now marked, and you can join as an early user",
+    "If a post's result is unclear, PostDing checks the group by itself"
   ],
   "notes_ms": [
-    "Kini ada bahasa Inggeris dan Melayu. Mula-mula ikut bahasa telefon anda",
-    "Bahasa boleh ditukar di Tetapan"
+    "Rupa baharu dengan peralihan lancar dan halaman Utama",
+    "Ciri Pro kini bertanda, dan anda boleh daftar sebagai pengguna awal",
+    "Jika hasil siaran tidak pasti, PostDing semak kumpulan itu sendiri"
   ]
 }
