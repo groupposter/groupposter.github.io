@@ -1,22 +1,22 @@
 {
-  "code": 29,
-  "name": "1.0 试用 28",
-  "file": "PostDing-29.apk",
-  "size": 378489,
-  "sha256": "c966304a4a64c41a93b0b28e55a980d0dfc86a0ef9eb67465ffc30b8aacf83f0",
+  "code": 30,
+  "name": "1.0 试用 29",
+  "file": "PostDing-30.apk",
+  "size": 386680,
+  "sha256": "fa5585b3a9ba6ea69bc9b37ee4033c0627b4bc8a0c54cac39dde7c93a07851fa",
   "notes": [
-    "新的统计：在记录那一页最上面，看今天、7 天、30 天发了几次，每个群发得怎样",
-    "哪个群一直没成功，群组那一页会提醒，也写出原因",
-    "不想发的群可以暂停，要发时再恢复"
+    "可以定几天后自动删除：写帖子时选，到时间自己从群里删掉",
+    "发过的帖子，在记录里也可以补设或取消",
+    "没有删成的群会通知你，可以再删一次"
   ],
   "notes_en": [
-    "New stats at the top of Activity: posts today, in 7 days and in 30 days, and how each group is doing",
-    "The Groups page tells you which groups keep failing, and why",
-    "Pause a group you don't want to post to, and resume it any time"
+    "Auto-delete: choose how many days after posting, and the post is removed from the groups by itself",
+    "You can also set it or turn it off for posts already in Activity",
+    "You get a notification if a group could not be deleted, and can try again"
   ],
   "notes_ms": [
-    "Statistik baharu di bahagian atas Aktiviti: siaran hari ini, 7 hari dan 30 hari, serta prestasi setiap kumpulan",
-    "Halaman Kumpulan memberitahu kumpulan yang asyik gagal, dan sebabnya",
-    "Jeda kumpulan yang anda tidak mahu hantar, dan sambung bila-bila masa"
+    "Padam automatik: pilih berapa hari selepas dihantar, dan siaran dipadam sendiri dari kumpulan",
+    "Boleh juga ditetapkan atau dimatikan untuk siaran dalam Aktiviti",
+    "Anda dimaklumkan jika ada kumpulan yang gagal dipadam, dan boleh cuba lagi"
   ]
 }
