@@ -1,22 +1,19 @@
 {
-  "code": 32,
-  "name": "1.0 试用 31",
-  "file": "PostDing-32.apk",
-  "size": 464564,
-  "sha256": "37e41934458dc280fdf954b6032b6d2ec866257bf730fd9a8e8ac3c183a67053",
+  "code": 33,
+  "name": "1.0 试用 32",
+  "file": "PostDing-33.apk",
+  "size": 468659,
+  "sha256": "b5ceaa8b7c527eae1a64170bbee51ce4e1a813494d933f169aa58fff277c2913",
   "notes": [
-    "清理旧帖快很多：在活动记录找到的，一页接着删",
-    "全部删完才一起确认，还在的会再删一次",
-    "要多久写成几小时几分钟"
+    "Facebook 是认不得的语言时，首页和发之前会提醒，按一下就去改",
+    "没发成是语言的关系，会写清楚"
   ],
   "notes_en": [
-    "Clean up old posts is much faster: posts found in your activity log are deleted on one page",
-    "It checks everything once at the end, and deletes again any post still there",
-    "Time left is shown in hours and minutes"
+    "If your Facebook language isn't supported, you'll see a reminder on Home and before you post, with a button to change it",
+    "If a post fails because of the language, it says so"
   ],
   "notes_ms": [
-    "Kemas siaran lama jauh lebih pantas: siaran dalam log aktiviti dipadam pada satu halaman",
-    "Semua disemak sekali di akhir, dan yang masih ada dipadam semula",
-    "Baki masa ditunjukkan dalam jam dan minit"
+    "Jika bahasa Facebook anda belum disokong, ada peringatan di Utama dan sebelum menghantar, dengan butang untuk menukarnya",
+    "Jika siaran gagal kerana bahasa, sebabnya ditulis"
   ]
 }
