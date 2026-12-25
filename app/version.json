@@ -1,16 +1,16 @@
 {
-  "code": 42,
-  "name": "1.0 试用 41",
-  "file": "PostDing-42.apk",
+  "code": 43,
+  "name": "1.0 试用 42",
+  "file": "PostDing-43.apk",
   "size": 493237,
-  "sha256": "86ac4115c58340f62d53595ac419250fb9ce8e89a08ff13d752e4eb5c14d505f",
+  "sha256": "1c1309f2eda1f80c36358ad0db256c050850dd881db7f218f0bb8e6ebf56828b",
   "notes": [
-    "Facebook 换成别的语言，回到 App 或发送前就会提醒你改回来"
+    "发每个群以前先看 Facebook 的语言，不支持就停下来提醒，改好再发剩下的"
   ],
   "notes_en": [
-    "If your Facebook switches to a language PostDing can't use, the app now tells you when you come back or before you post"
+    "Before each group, the app checks your Facebook language. If it isn't supported, posting stops so you can change it and post the rest"
   ],
   "notes_ms": [
-    "Jika Facebook anda bertukar ke bahasa yang tidak disokong, aplikasi akan beritahu apabila anda kembali atau sebelum menghantar"
+    "Sebelum setiap kumpulan, aplikasi menyemak bahasa Facebook anda. Jika tidak disokong, penghantaran berhenti supaya anda boleh tukar dan hantar yang selebihnya"
   ]
 }
