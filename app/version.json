@@ -1,19 +1,19 @@
 {
-  "code": 44,
-  "name": "1.0 试用 43",
-  "file": "PostDing-44.apk",
-  "size": 501491,
-  "sha256": "1e7e9efc96dadacfc87779c866239f82f237b8355659ff1f0564ea7a709e6ec9",
+  "code": 45,
+  "name": "1.0 试用 44",
+  "file": "PostDing-45.apk",
+  "size": 505588,
+  "sha256": "7241da1f2e6cecd35c244e6e320901e5f164fc9e8c7b3343bbde400496aef28f",
   "notes": [
-    "Facebook 是不支持的语言时，在提醒里直接选中文、英文或马来文，PostDing 帮你换，换好了再继续发",
-    "发每个群以前先看 Facebook 的语言，不支持就停下来提醒"
+    "你点进去看 Facebook 时，后台会先让开，返回以后马上接着补留言",
+    "后台卡住时会自己重开，1 分钟后再试，不用等 10 分钟"
   ],
   "notes_en": [
-    "If your Facebook language isn't supported, pick English, Chinese or Malay right in the reminder. PostDing switches it for you, then you can keep posting",
-    "Before each group, the app checks your Facebook language and stops if it isn't supported"
+    "When you open Facebook inside PostDing, background work steps aside and carries on as soon as you come back",
+    "If background work gets stuck, it restarts itself and tries again after 1 minute instead of 10"
   ],
   "notes_ms": [
-    "Jika bahasa Facebook anda tidak disokong, pilih bahasa Melayu, Inggeris atau Cina terus dalam peringatan. PostDing akan menukarnya, kemudian anda boleh terus menghantar",
-    "Sebelum setiap kumpulan, aplikasi menyemak bahasa Facebook anda dan berhenti jika tidak disokong"
+    "Apabila anda membuka Facebook dalam PostDing, kerja latar belakang berhenti seketika dan disambung sebaik sahaja anda kembali",
+    "Jika kerja latar belakang tersekat, ia dimulakan semula sendiri dan mencuba lagi selepas 1 minit, bukan 10 minit"
   ]
 }
