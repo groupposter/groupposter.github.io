@@ -1,19 +1,19 @@
 {
-  "code": 38,
-  "name": "1.0 试用 37",
-  "file": "PostDing-38.apk",
-  "size": 485044,
-  "sha256": "29995601399c27155463a87d0356a87b57b7d0f72a429807d02842e752ed1614",
+  "code": 39,
+  "name": "1.0 试用 38",
+  "file": "PostDing-39.apk",
+  "size": 485045,
+  "sha256": "6e7b0fc9a335d65b4262ba666be3d6d437a6237d6887f933d0f4898a5f7f2520",
   "notes": [
-    "补留言的时候不下载照片，手机比较轻松",
-    "刚发的视频先补留言；没留到的，发完那个群就马上再试"
+    "App 会自己看手机快不快：慢的手机发完一个群先补留言，再发下一个；快的照旧一起做",
+    "慢的手机，留言会早一点补上，也比较稳"
   ],
   "notes_en": [
-    "Photos are no longer downloaded while adding comments, so it's lighter on your phone",
-    "Videos you just posted get their comment first. If it fails, the app tries again right after that group's post"
+    "The app now checks how fast your phone is: on slower phones it adds the comment before posting to the next group, and faster phones still do both at once",
+    "On slower phones, comments are added sooner and more reliably"
   ],
   "notes_ms": [
-    "Gambar tidak lagi dimuat turun semasa menambah komen, jadi telefon lebih ringan",
-    "Video yang baru disiarkan mendapat komen dahulu. Jika gagal, aplikasi mencuba lagi sebaik sahaja kumpulan itu selesai"
+    "Aplikasi kini menyemak kelajuan telefon anda: telefon perlahan menambah komen dahulu sebelum menyiar ke kumpulan seterusnya, telefon pantas masih buat serentak",
+    "Pada telefon perlahan, komen ditambah lebih awal dan lebih stabil"
   ]
 }
