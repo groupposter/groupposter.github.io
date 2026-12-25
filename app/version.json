@@ -1,22 +1,22 @@
 {
-  "code": 31,
-  "name": "1.0 试用 30",
-  "file": "PostDing-31.apk",
-  "size": 456371,
-  "sha256": "03ec40ae7b1a28426768d8e6eafaa76affc2642b951b27431bba440362793473",
+  "code": 32,
+  "name": "1.0 试用 31",
+  "file": "PostDing-32.apk",
+  "size": 464564,
+  "sha256": "37e41934458dc280fdf954b6032b6d2ec866257bf730fd9a8e8ac3c183a67053",
   "notes": [
-    "清理旧帖：把你在各个群发过的帖子找出来，自己勾要删的",
-    "可以只看 3 个月前、1 年前的，或每个群只留最新一篇",
-    "可以锁屏或用别的 App，它会一篇一篇删"
+    "清理旧帖快很多：在活动记录找到的，一页接着删",
+    "全部删完才一起确认，还在的会再删一次",
+    "要多久写成几小时几分钟"
   ],
   "notes_en": [
-    "Clean up old posts: finds what you posted in your groups, and you tick what to delete",
-    "Show only posts over 3 months or 1 year old, or keep just the newest one in each group",
-    "Lock the screen or use other apps while it deletes them one by one"
+    "Clean up old posts is much faster: posts found in your activity log are deleted on one page",
+    "It checks everything once at the end, and deletes again any post still there",
+    "Time left is shown in hours and minutes"
   ],
   "notes_ms": [
-    "Kemas siaran lama: cari siaran anda dalam kumpulan, dan anda tandakan yang mahu dipadam",
-    "Lihat hanya siaran lebih 3 bulan atau 1 tahun, atau simpan satu yang terbaru dalam setiap kumpulan",
-    "Boleh kunci skrin atau guna aplikasi lain sementara ia memadam satu demi satu"
+    "Kemas siaran lama jauh lebih pantas: siaran dalam log aktiviti dipadam pada satu halaman",
+    "Semua disemak sekali di akhir, dan yang masih ada dipadam semula",
+    "Baki masa ditunjukkan dalam jam dan minit"
   ]
 }
