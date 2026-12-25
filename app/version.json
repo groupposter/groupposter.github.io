@@ -1,19 +1,16 @@
 {
-  "code": 41,
-  "name": "1.0 试用 40",
-  "file": "PostDing-41.apk",
-  "size": 489141,
-  "sha256": "39bf09f92c950086c8c4964ff5993d75c16ff5828411411cc5864e10be5e5139",
+  "code": 42,
+  "name": "1.0 试用 41",
+  "file": "PostDing-42.apk",
+  "size": 493237,
+  "sha256": "86ac4115c58340f62d53595ac419250fb9ce8e89a08ff13d752e4eb5c14d505f",
   "notes": [
-    "从记录点「去 Facebook 看」：那篇已经不在了，会直接告诉你，不会以为开错帖子",
-    "不在了的帖子，记录会写「已经不在了」，也不再顶"
+    "Facebook 换成别的语言，回到 App 或发送前就会提醒你改回来"
   ],
   "notes_en": [
-    "When you open a post on Facebook from Activity, the app now tells you if it's no longer there",
-    "Posts that are gone are marked \"No longer there\" and are no longer bumped"
+    "If your Facebook switches to a language PostDing can't use, the app now tells you when you come back or before you post"
   ],
   "notes_ms": [
-    "Apabila anda buka siaran di Facebook daripada Aktiviti, aplikasi akan beritahu jika siaran itu sudah tiada",
-    "Siaran yang sudah tiada ditanda \"Sudah tiada\" dan tidak lagi di-bump"
+    "Jika Facebook anda bertukar ke bahasa yang tidak disokong, aplikasi akan beritahu apabila anda kembali atau sebelum menghantar"
   ]
 }
