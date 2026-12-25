@@ -1,19 +1,19 @@
 {
-  "code": 33,
-  "name": "1.0 试用 32",
-  "file": "PostDing-33.apk",
-  "size": 468659,
-  "sha256": "b5ceaa8b7c527eae1a64170bbee51ce4e1a813494d933f169aa58fff277c2913",
+  "code": 34,
+  "name": "1.0 试用 33",
+  "file": "PostDing-34.apk",
+  "size": 476854,
+  "sha256": "31dd55b4d36635811f46d0f7dc51e6557f11ce8015aad08497a87cac3d136f80",
   "notes": [
-    "Facebook 是认不得的语言时，首页和发之前会提醒，按一下就去改",
-    "没发成是语言的关系，会写清楚"
+    "设置最下面多了「两页测试」：锁屏时同时开两页 Facebook 约 18 分钟，看手机撑不撑得住",
+    "只看，不发帖也不留言，做完有结果"
   ],
   "notes_en": [
-    "If your Facebook language isn't supported, you'll see a reminder on Home and before you post, with a button to change it",
-    "If a post fails because of the language, it says so"
+    "New Two-page test at the bottom of Settings: opens two Facebook pages for about 18 minutes with the screen off, to see if your phone can keep up",
+    "It only looks: no posts, no comments. You get a result at the end"
   ],
   "notes_ms": [
-    "Jika bahasa Facebook anda belum disokong, ada peringatan di Utama dan sebelum menghantar, dengan butang untuk menukarnya",
-    "Jika siaran gagal kerana bahasa, sebabnya ditulis"
+    "Ujian dua halaman baharu di bahagian bawah Tetapan: buka dua halaman Facebook lebih kurang 18 minit semasa skrin mati, untuk lihat sama ada telefon mampu",
+    "Hanya melihat: tiada siaran, tiada komen. Keputusan dipaparkan apabila siap"
   ]
 }
