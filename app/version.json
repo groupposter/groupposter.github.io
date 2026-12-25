@@ -1,19 +1,19 @@
 {
-  "code": 36,
-  "name": "1.0 试用 35",
-  "file": "PostDing-36.apk",
-  "size": 480948,
-  "sha256": "917b60fdd9a88f886dec208d2f2665e8057f9e06dc20109f22019f38c02ab9fa",
+  "code": 37,
+  "name": "1.0 试用 36",
+  "file": "PostDing-37.apk",
+  "size": 485044,
+  "sha256": "534e7624a1f52c6367856c052f9bec07d1ecbe0e3d02a830f736309422b7432e",
   "notes": [
-    "手机慢的时候，发帖窗口和留言框会等久一点，比较不会没发成",
-    "发帖和补留言同时做，有一边没做成，这一批就改回一个一个来"
+    "50 MB 以下的视频，发完就马上去补第一条留言，不用再等",
+    "手机慢的时候，发帖窗口会再等久一点，比较不会没发成"
   ],
   "notes_en": [
-    "On slow phones, the app now waits longer for the post window and comment box, so fewer posts fail",
-    "If posting and commenting at the same time fails, the rest of that batch goes back to one at a time"
+    "For videos up to 50 MB, the first comment is now added right after posting, with no extra wait",
+    "On slow phones, the app now waits even longer for the post window, so fewer posts fail"
   ],
   "notes_ms": [
-    "Pada telefon yang perlahan, aplikasi kini menunggu lebih lama untuk tetingkap siaran dan kotak komen, jadi kurang siaran yang gagal",
-    "Jika siaran dan komen serentak gagal, baki kumpulan itu kembali dibuat satu demi satu"
+    "Untuk video sehingga 50 MB, komen pertama kini ditambah sebaik sahaja selesai menyiar, tanpa menunggu lagi",
+    "Pada telefon yang perlahan, aplikasi kini menunggu lebih lama untuk tetingkap siaran, jadi kurang siaran yang gagal"
   ]
 }
