@@ -1,22 +1,19 @@
 {
-  "code": 40,
-  "name": "1.0 试用 39",
-  "file": "PostDing-40.apk",
+  "code": 41,
+  "name": "1.0 试用 40",
+  "file": "PostDing-41.apk",
   "size": 489141,
-  "sha256": "f019949e281a92a2fec68b8a725c181d5bc9f38d9e60d517222d98543cda272a",
+  "sha256": "39bf09f92c950086c8c4964ff5993d75c16ff5828411411cc5864e10be5e5139",
   "notes": [
-    "清理旧帖：没有删成的，点一下就看得到原因，也可以去 Facebook 看、再试一次",
-    "群自己出现的通知（例如「把群改成公开」）不再当作帖子列出来",
-    "没有看完的群会自己再看一次，还是没看完就写清楚"
+    "从记录点「去 Facebook 看」：那篇已经不在了，会直接告诉你，不会以为开错帖子",
+    "不在了的帖子，记录会写「已经不在了」，也不再顶"
   ],
   "notes_en": [
-    "Clean up old posts: tap a post that couldn't be deleted to see why, view it on Facebook or try again",
-    "Group notices (such as changing a group to public) are no longer listed as posts",
-    "Groups that weren't fully checked are checked again, and the app tells you if any are still incomplete"
+    "When you open a post on Facebook from Activity, the app now tells you if it's no longer there",
+    "Posts that are gone are marked \"No longer there\" and are no longer bumped"
   ],
   "notes_ms": [
-    "Bersihkan siaran lama: tekan siaran yang gagal dipadam untuk lihat sebabnya, buka di Facebook atau cuba lagi",
-    "Notis kumpulan (contohnya kumpulan ditukar kepada awam) tidak lagi disenaraikan sebagai siaran",
-    "Kumpulan yang belum habis disemak akan disemak semula, dan aplikasi akan beritahu jika masih belum selesai"
+    "Apabila anda buka siaran di Facebook daripada Aktiviti, aplikasi akan beritahu jika siaran itu sudah tiada",
+    "Siaran yang sudah tiada ditanda \"Sudah tiada\" dan tidak lagi di-bump"
   ]
 }
