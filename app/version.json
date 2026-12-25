@@ -1,19 +1,19 @@
 {
-  "code": 37,
-  "name": "1.0 试用 36",
-  "file": "PostDing-37.apk",
+  "code": 38,
+  "name": "1.0 试用 37",
+  "file": "PostDing-38.apk",
   "size": 485044,
-  "sha256": "534e7624a1f52c6367856c052f9bec07d1ecbe0e3d02a830f736309422b7432e",
+  "sha256": "29995601399c27155463a87d0356a87b57b7d0f72a429807d02842e752ed1614",
   "notes": [
-    "50 MB 以下的视频，发完就马上去补第一条留言，不用再等",
-    "手机慢的时候，发帖窗口会再等久一点，比较不会没发成"
+    "补留言的时候不下载照片，手机比较轻松",
+    "刚发的视频先补留言；没留到的，发完那个群就马上再试"
   ],
   "notes_en": [
-    "For videos up to 50 MB, the first comment is now added right after posting, with no extra wait",
-    "On slow phones, the app now waits even longer for the post window, so fewer posts fail"
+    "Photos are no longer downloaded while adding comments, so it's lighter on your phone",
+    "Videos you just posted get their comment first. If it fails, the app tries again right after that group's post"
   ],
   "notes_ms": [
-    "Untuk video sehingga 50 MB, komen pertama kini ditambah sebaik sahaja selesai menyiar, tanpa menunggu lagi",
-    "Pada telefon yang perlahan, aplikasi kini menunggu lebih lama untuk tetingkap siaran, jadi kurang siaran yang gagal"
+    "Gambar tidak lagi dimuat turun semasa menambah komen, jadi telefon lebih ringan",
+    "Video yang baru disiarkan mendapat komen dahulu. Jika gagal, aplikasi mencuba lagi sebaik sahaja kumpulan itu selesai"
   ]
 }
