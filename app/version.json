@@ -1,19 +1,19 @@
 {
-  "code": 34,
-  "name": "1.0 试用 33",
-  "file": "PostDing-34.apk",
+  "code": 35,
+  "name": "1.0 试用 34",
+  "file": "PostDing-35.apk",
   "size": 476854,
-  "sha256": "31dd55b4d36635811f46d0f7dc51e6557f11ce8015aad08497a87cac3d136f80",
+  "sha256": "ab970cede607e4c611573d9577c661879eb98a76da07f5ff5eedf77a4ea1a907",
   "notes": [
-    "设置最下面多了「两页测试」：锁屏时同时开两页 Facebook 约 18 分钟，看手机撑不撑得住",
-    "只看，不发帖也不留言，做完有结果"
+    "发帖的时候，同时补上第一条留言，不用等空档（同一个身份、手机内存够才会）",
+    "手机撑不住时，自动改回一个一个来"
   ],
   "notes_en": [
-    "New Two-page test at the bottom of Settings: opens two Facebook pages for about 18 minutes with the screen off, to see if your phone can keep up",
-    "It only looks: no posts, no comments. You get a result at the end"
+    "First comments are now added while posting continues, with no need to wait for a gap (same identity, and only if your phone has enough memory)",
+    "If your phone can't keep up, it goes back to one at a time by itself"
   ],
   "notes_ms": [
-    "Ujian dua halaman baharu di bahagian bawah Tetapan: buka dua halaman Facebook lebih kurang 18 minit semasa skrin mati, untuk lihat sama ada telefon mampu",
-    "Hanya melihat: tiada siaran, tiada komen. Keputusan dipaparkan apabila siap"
+    "Komen pertama kini ditambah semasa siaran diteruskan, tanpa menunggu waktu rehat (identiti sama, dan hanya jika memori telefon mencukupi)",
+    "Jika telefon tidak mampu, ia kembali melakukannya satu demi satu secara automatik"
   ]
 }
