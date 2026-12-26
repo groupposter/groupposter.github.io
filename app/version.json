@@ -1,25 +1,25 @@
 {
-  "code": 53,
-  "name": "1.0 试用 52",
-  "file": "PostDing-53.apk",
-  "size": 530224,
-  "sha256": "4875a9a1b8ec580f54fd13a0a3581e9644db255a44ada857ee822047b3421ea0",
+  "code": 54,
+  "name": "1.0 试用 53",
+  "file": "PostDing-54.apk",
+  "size": 534319,
+  "sha256": "63c39cd9f2f8c8c15356cb10225fb1f33e90d70c1fcd0c5c973c9f87caeb9f6e",
   "notes": [
-    "修好卡死：从 Facebook 返回，或离开一下再回来，不会再停住不动",
-    "很多帖子在等审核时，顶帖照样按时间做，不会一直往后拖",
-    "发了 3 小时还没批准的，改成每 2 小时看一次，比较省电；刚发的照旧 30 分钟",
-    "有的群要管理员先批准你，才轮到帖子：现在认得出来，也会写清楚"
+    "网络断一下，1 分钟后就再试，网络好了马上接着做，不用再等半小时",
+    "发完那页写清楚现在怎样：网络断了、还没看到帖子，或在等审核",
+    "自己是管理员的群，也能确认帖子有没有发出去",
+    "首页「接下来」的时间和第几次写对了"
   ],
   "notes_en": [
-    "Fixed the freeze when you come back from Facebook or return to the app after a while",
-    "Bumps now run on time even when many posts are waiting for approval",
-    "Posts still waiting after 3 hours are checked every 2 hours to save battery. New posts are still checked every 30 minutes",
-    "Some groups must approve you before your post. PostDing now recognises this and tells you"
+    "After a short network drop, PostDing tries again in 1 minute and carries on as soon as you're back online. No more 30-minute wait",
+    "The finished page now says what is happening: no internet, post not showing yet, or waiting for approval",
+    "In groups you manage, PostDing can now confirm whether your post went out",
+    "Fixed the time and bump number under Up next on the home page"
   ],
   "notes_ms": [
-    "Masalah skrin tersekat selepas kembali dari Facebook atau membuka semula app sudah dibaiki",
-    "Bump kini berjalan ikut masa walaupun banyak siaran sedang menunggu kelulusan",
-    "Siaran yang masih menunggu selepas 3 jam disemak setiap 2 jam untuk jimat bateri. Siaran baharu masih disemak setiap 30 minit",
-    "Sesetengah kumpulan perlu luluskan anda dahulu sebelum siaran. PostDing kini mengenalinya dan memberitahu anda"
+    "Jika internet terputus sekejap, PostDing cuba lagi selepas 1 minit dan terus sambung apabila internet kembali. Tidak perlu tunggu 30 minit lagi",
+    "Halaman selepas selesai kini menunjukkan keadaan sebenar: tiada internet, siaran belum kelihatan atau menunggu kelulusan",
+    "Dalam kumpulan yang anda urus, PostDing kini boleh sahkan sama ada siaran sudah dihantar",
+    "Masa dan nombor bump di bahagian Seterusnya pada halaman utama sudah dibetulkan"
   ]
 }
