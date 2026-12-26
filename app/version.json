@@ -1,16 +1,19 @@
 {
-  "code": 46,
-  "name": "1.0 试用 45",
-  "file": "PostDing-46.apk",
-  "size": 505588,
-  "sha256": "16d51b81b785e05af6a8b6b6e1c9e0cf233e5673e8f37a463811d136687c1160",
+  "code": 47,
+  "name": "1.0 试用 46",
+  "file": "PostDing-47.apk",
+  "size": 505587,
+  "sha256": "27eb01edbf5f90b32bdc48885c66ef4f723eb75540b57dfe3cbf28442ecdfbf8",
   "notes": [
-    "找到帖子却没拿到链接时，会回去再找，第一条留言比较补得到"
+    "电少过 20% 又没充电时，等审核的帖子隔 2 小时才看一次，比较省电",
+    "发完那页可以分开看「没批准」和「被删掉了」的群"
   ],
   "notes_en": [
-    "If a post is found but its link is not, PostDing goes back for the link, so the first comment is more likely to be added"
+    "When the battery is below 20% and not charging, posts waiting for approval are checked every 2 hours to save power",
+    "The finished page now lists declined and removed groups separately"
   ],
   "notes_ms": [
-    "Jika siaran ditemui tetapi pautannya belum ada, PostDing mencari pautan itu sekali lagi supaya komen pertama lebih mudah ditambah"
+    "Apabila bateri di bawah 20% dan tidak dicas, siaran yang menunggu kelulusan disemak setiap 2 jam untuk menjimatkan kuasa",
+    "Halaman selesai kini menyenaraikan kumpulan yang ditolak dan dibuang secara berasingan"
   ]
 }
