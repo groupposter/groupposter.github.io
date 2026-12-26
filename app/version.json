@@ -1,25 +1,22 @@
 {
-  "code": 54,
-  "name": "1.0 试用 53",
-  "file": "PostDing-54.apk",
-  "size": 534319,
-  "sha256": "63c39cd9f2f8c8c15356cb10225fb1f33e90d70c1fcd0c5c973c9f87caeb9f6e",
+  "code": 55,
+  "name": "1.0 试用 54",
+  "file": "PostDing-55.apk",
+  "size": 534321,
+  "sha256": "0ed717ec5b6d905880034d448f49f5c6bc4e94c134a7d4c7c61761253923d8b6",
   "notes": [
-    "网络断一下，1 分钟后就再试，网络好了马上接着做，不用再等半小时",
-    "发完那页写清楚现在怎样：网络断了、还没看到帖子，或在等审核",
-    "自己是管理员的群，也能确认帖子有没有发出去",
-    "首页「接下来」的时间和第几次写对了"
+    "发完那页写清楚几时发的、几时再去看、几时补上留言；记录里也看得到",
+    "选群的语言时，可以先去 Facebook 看那个群，再回来选",
+    "正在发那页会写有没有分批休息、在哪里休息、几点接着发"
   ],
   "notes_en": [
-    "After a short network drop, PostDing tries again in 1 minute and carries on as soon as you're back online. No more 30-minute wait",
-    "The finished page now says what is happening: no internet, post not showing yet, or waiting for approval",
-    "In groups you manage, PostDing can now confirm whether your post went out",
-    "Fixed the time and bump number under Up next on the home page"
+    "The finished page now shows when each post went out, when PostDing will check next, and when the comment was added. Activity shows it too",
+    "When choosing a group's language, you can open the group on Facebook first, then come back and choose",
+    "The sending page now shows your rest breaks: where they are and when posting continues"
   ],
   "notes_ms": [
-    "Jika internet terputus sekejap, PostDing cuba lagi selepas 1 minit dan terus sambung apabila internet kembali. Tidak perlu tunggu 30 minit lagi",
-    "Halaman selepas selesai kini menunjukkan keadaan sebenar: tiada internet, siaran belum kelihatan atau menunggu kelulusan",
-    "Dalam kumpulan yang anda urus, PostDing kini boleh sahkan sama ada siaran sudah dihantar",
-    "Masa dan nombor bump di bahagian Seterusnya pada halaman utama sudah dibetulkan"
+    "Halaman selepas selesai kini menunjukkan bila siaran dihantar, bila PostDing akan semak lagi dan bila komen ditambah. Aktiviti juga menunjukkannya",
+    "Semasa memilih bahasa kumpulan, anda boleh buka kumpulan itu di Facebook dahulu, kemudian kembali dan pilih",
+    "Halaman penghantaran kini menunjukkan waktu rehat: di mana ia berada dan bila penghantaran disambung"
   ]
 }
