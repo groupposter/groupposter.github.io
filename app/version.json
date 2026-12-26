@@ -1,22 +1,25 @@
 {
-  "code": 52,
-  "name": "1.0 试用 51",
-  "file": "PostDing-52.apk",
+  "code": 53,
+  "name": "1.0 试用 52",
+  "file": "PostDing-53.apk",
   "size": 530224,
-  "sha256": "255b1d9c1e16865f365f0ab0e49058e8db79afa4ded29c204375017d15e3b0d2",
+  "sha256": "4875a9a1b8ec580f54fd13a0a3581e9644db255a44ada857ee822047b3421ea0",
   "notes": [
-    "从 Facebook 返回时如果卡住了，PostDing 会马上自己恢复，回到刚才那一页",
-    "PostDing 画面几秒没有反应，也会自己恢复；正在发帖或留言时，会等做完",
-    "「去 Facebook 看」卡住时，更快重新打开"
+    "修好卡死：从 Facebook 返回，或离开一下再回来，不会再停住不动",
+    "很多帖子在等审核时，顶帖照样按时间做，不会一直往后拖",
+    "发了 3 小时还没批准的，改成每 2 小时看一次，比较省电；刚发的照旧 30 分钟",
+    "有的群要管理员先批准你，才轮到帖子：现在认得出来，也会写清楚"
   ],
   "notes_en": [
-    "If Facebook was stuck when you came back, PostDing now recovers right away and returns to the page you were on",
-    "If the PostDing screen stops responding for a few seconds, it recovers by itself. While posting or commenting, it waits until that is done",
-    "\"View on Facebook\" reopens sooner when it gets stuck"
+    "Fixed the freeze when you come back from Facebook or return to the app after a while",
+    "Bumps now run on time even when many posts are waiting for approval",
+    "Posts still waiting after 3 hours are checked every 2 hours to save battery. New posts are still checked every 30 minutes",
+    "Some groups must approve you before your post. PostDing now recognises this and tells you"
   ],
   "notes_ms": [
-    "Jika Facebook tersekat semasa anda kembali, PostDing kini pulih serta-merta dan kembali ke halaman tadi",
-    "Jika skrin PostDing tidak bertindak balas beberapa saat, ia pulih sendiri. Semasa menghantar siaran atau komen, ia tunggu sehingga selesai",
-    "\"Lihat di Facebook\" dibuka semula dengan lebih cepat apabila tersekat"
+    "Masalah skrin tersekat selepas kembali dari Facebook atau membuka semula app sudah dibaiki",
+    "Bump kini berjalan ikut masa walaupun banyak siaran sedang menunggu kelulusan",
+    "Siaran yang masih menunggu selepas 3 jam disemak setiap 2 jam untuk jimat bateri. Siaran baharu masih disemak setiap 30 minit",
+    "Sesetengah kumpulan perlu luluskan anda dahulu sebelum siaran. PostDing kini mengenalinya dan memberitahu anda"
   ]
 }
