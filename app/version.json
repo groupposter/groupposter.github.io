@@ -1,19 +1,22 @@
 {
-  "code": 50,
-  "name": "1.0 试用 49",
-  "file": "PostDing-50.apk",
-  "size": 521972,
-  "sha256": "1acf66d142f31e0eee94b099fc8c8adf45a1e3478ea9757d6528f25b8d167313",
+  "code": 51,
+  "name": "1.0 试用 50",
+  "file": "PostDing-51.apk",
+  "size": 526128,
+  "sha256": "b7d31320fe51ccfb3405acb7b550fe87281007b9c307ef3177c0780b63afb8a0",
   "notes": [
-    "删除等审核的帖子时，会先对准发帖的时间（只写着「1天」的，会先找出准确的时间）；分不出是哪一篇就不删，并告诉你",
-    "手机重新开机后，不会再误以为 App 被关掉而发慢了"
+    "点「去 Facebook 看」太久没有画面，会自己重新打开一次",
+    "打开时先显示文字，照片后面才出来；返回后 3 分钟内再打开同一篇，通常不用从头等",
+    "你在用 PostDing 时，后台先不看审核，停手几秒就接着看；补第一条留言照旧"
   ],
   "notes_en": [
-    "When deleting a post that's waiting for approval, PostDing now checks its exact posting time first, even when Facebook only shows \"1d\". If it can't tell which post it is, it won't delete it and will let you know",
-    "Restarting your phone no longer makes PostDing slow down by mistake"
+    "If \"View on Facebook\" stays blank for too long, PostDing now reopens it once by itself",
+    "Text shows first and photos follow. If you reopen the same post within 3 minutes, you usually won't have to wait again",
+    "While you're using PostDing, it waits until you pause for a few seconds before checking approvals. First comments are still added as usual"
   ],
   "notes_ms": [
-    "Sebelum memadam siaran yang menunggu kelulusan, PostDing kini menyemak masa siaran yang tepat dahulu, walaupun Facebook hanya menunjukkan \"1h\". Jika tidak pasti siaran yang mana, ia tidak dipadam dan anda akan diberitahu",
-    "Memulakan semula telefon tidak lagi menyebabkan PostDing menjadi perlahan secara silap"
+    "Jika \"Lihat di Facebook\" kosong terlalu lama, PostDing akan membukanya semula sekali secara automatik",
+    "Teks dipaparkan dahulu, kemudian gambar. Jika anda buka semula siaran yang sama dalam masa 3 minit, biasanya tidak perlu menunggu lagi",
+    "Semasa anda menggunakan PostDing, semakan kelulusan menunggu sehingga anda berhenti beberapa saat. Komen pertama tetap ditambah seperti biasa"
   ]
 }
