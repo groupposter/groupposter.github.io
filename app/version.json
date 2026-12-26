@@ -1,19 +1,22 @@
 {
-  "code": 56,
-  "name": "1.0 试用 55",
-  "file": "PostDing-56.apk",
-  "size": 534320,
-  "sha256": "e795101e7b40d4ab40a9e01a3dfd35e9531a6f4c8b7311f45528afed8ac3468b",
+  "code": 57,
+  "name": "1.0 试用 56",
+  "file": "PostDing-57.apk",
+  "size": 546608,
+  "sha256": "243011adf30ae6d52f732192f8c2e3a94f8cee886eac42bbf0c567c3de30e2b8",
   "notes": [
-    "发完那页点一个群，就可以打开那篇帖子来看；记录里也一样",
-    "存好的帖子可以直接按垃圾桶删除"
+    "发到一半没有网络，会先等着，好了自己接着发",
+    "通知没打开时会提醒你，按一下就能去打开",
+    "Facebook 改了按钮名字，PostDing 会自己更新，不用等新版"
   ],
   "notes_en": [
-    "Tap a group on the finished page to open your post. It works in Activity too",
-    "Delete a saved post straight from the list with the bin button"
+    "If the internet drops while posting, PostDing waits and resumes by itself",
+    "PostDing tells you when notifications are off, with a shortcut to turn them on",
+    "When Facebook renames its buttons, PostDing updates itself without a new version"
   ],
   "notes_ms": [
-    "Ketik kumpulan di halaman selepas selesai untuk buka siaran anda. Boleh juga di Aktiviti",
-    "Padam siaran yang disimpan terus dari senarai dengan butang tong sampah"
+    "Jika internet terputus semasa menyiar, PostDing akan tunggu dan sambung sendiri",
+    "PostDing beritahu anda jika pemberitahuan ditutup, dengan pintasan untuk menghidupkannya",
+    "Jika Facebook menukar nama butang, PostDing kemas kini sendiri tanpa versi baharu"
   ]
 }
