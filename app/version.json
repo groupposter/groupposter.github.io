@@ -1,22 +1,25 @@
 {
-  "code": 57,
-  "name": "1.0 试用 56",
-  "file": "PostDing-57.apk",
-  "size": 546608,
-  "sha256": "243011adf30ae6d52f732192f8c2e3a94f8cee886eac42bbf0c567c3de30e2b8",
+  "code": 58,
+  "name": "1.0 试用 57",
+  "file": "PostDing-58.apk",
+  "size": 550763,
+  "sha256": "59fc9d7a0adea04ee7f2df3cadbfec29a2c3afe340c922b4941abc4546688164",
   "notes": [
-    "发到一半没有网络，会先等着，好了自己接着发",
-    "通知没打开时会提醒你，按一下就能去打开",
-    "Facebook 改了按钮名字，PostDing 会自己更新，不用等新版"
+    "第一次发帖前，提醒发太多、太快帐号可能会被停用",
+    "每个群隔不到 5 分钟会提醒，照样可以选",
+    "一天最多几个群，没选过的改成 20 个，可以到设置改",
+    "被 Facebook 登出时，问题报告会写下 Facebook 说的原因"
   ],
   "notes_en": [
-    "If the internet drops while posting, PostDing waits and resumes by itself",
-    "PostDing tells you when notifications are off, with a shortcut to turn them on",
-    "When Facebook renames its buttons, PostDing updates itself without a new version"
+    "Before your first post, PostDing warns that posting too much or too fast may get your account disabled",
+    "A reminder appears if you wait under 5 minutes between groups. You can still choose it",
+    "The daily limit now starts at 20 groups if you never set one. Change it in Settings",
+    "If Facebook logs you out, the problem report notes the reason Facebook gave"
   ],
   "notes_ms": [
-    "Jika internet terputus semasa menyiar, PostDing akan tunggu dan sambung sendiri",
-    "PostDing beritahu anda jika pemberitahuan ditutup, dengan pintasan untuk menghidupkannya",
-    "Jika Facebook menukar nama butang, PostDing kemas kini sendiri tanpa versi baharu"
+    "Sebelum siaran pertama, PostDing ingatkan bahawa menyiar terlalu banyak atau terlalu cepat boleh menyebabkan akaun dilumpuhkan",
+    "Peringatan muncul jika jarak antara kumpulan kurang daripada 5 minit. Anda masih boleh memilihnya",
+    "Had sehari kini bermula dengan 20 kumpulan jika anda belum menetapkannya. Ubah di Tetapan",
+    "Jika Facebook log keluar akaun anda, laporan masalah mencatat sebab yang diberi Facebook"
   ]
 }
