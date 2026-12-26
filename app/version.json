@@ -1,22 +1,19 @@
 {
-  "code": 55,
-  "name": "1.0 试用 54",
-  "file": "PostDing-55.apk",
-  "size": 534321,
-  "sha256": "0ed717ec5b6d905880034d448f49f5c6bc4e94c134a7d4c7c61761253923d8b6",
+  "code": 56,
+  "name": "1.0 试用 55",
+  "file": "PostDing-56.apk",
+  "size": 534320,
+  "sha256": "e795101e7b40d4ab40a9e01a3dfd35e9531a6f4c8b7311f45528afed8ac3468b",
   "notes": [
-    "发完那页写清楚几时发的、几时再去看、几时补上留言；记录里也看得到",
-    "选群的语言时，可以先去 Facebook 看那个群，再回来选",
-    "正在发那页会写有没有分批休息、在哪里休息、几点接着发"
+    "发完那页点一个群，就可以打开那篇帖子来看；记录里也一样",
+    "存好的帖子可以直接按垃圾桶删除"
   ],
   "notes_en": [
-    "The finished page now shows when each post went out, when PostDing will check next, and when the comment was added. Activity shows it too",
-    "When choosing a group's language, you can open the group on Facebook first, then come back and choose",
-    "The sending page now shows your rest breaks: where they are and when posting continues"
+    "Tap a group on the finished page to open your post. It works in Activity too",
+    "Delete a saved post straight from the list with the bin button"
   ],
   "notes_ms": [
-    "Halaman selepas selesai kini menunjukkan bila siaran dihantar, bila PostDing akan semak lagi dan bila komen ditambah. Aktiviti juga menunjukkannya",
-    "Semasa memilih bahasa kumpulan, anda boleh buka kumpulan itu di Facebook dahulu, kemudian kembali dan pilih",
-    "Halaman penghantaran kini menunjukkan waktu rehat: di mana ia berada dan bila penghantaran disambung"
+    "Ketik kumpulan di halaman selepas selesai untuk buka siaran anda. Boleh juga di Aktiviti",
+    "Padam siaran yang disimpan terus dari senarai dengan butang tong sampah"
   ]
 }
