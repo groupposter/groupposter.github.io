@@ -1,19 +1,19 @@
 {
-  "code": 48,
-  "name": "1.0 试用 47",
-  "file": "PostDing-48.apk",
-  "size": 509684,
-  "sha256": "5edb14241f746ee9c4e51637fd2859fdd99697d961c6ac905cffc9e1c0d40508",
+  "code": 49,
+  "name": "1.0 试用 48",
+  "file": "PostDing-49.apk",
+  "size": 517876,
+  "sha256": "6aa9bbafae07dba4ffabafdbec63270296c106caa90205e3bb8992afa6d2c555",
   "notes": [
-    "手机重新开机后，没发完的会自己接着发；被手机停掉的，打开 App 就接着发",
-    "插上充电线后，看审核会更快恢复平常的速度"
+    "删除等审核的帖子时，会先对发帖时间；分不出是哪一篇就不删，并告诉你",
+    "手机重新开机后，不会再误以为 App 被关掉而发慢了"
   ],
   "notes_en": [
-    "Unfinished posting now continues by itself after your phone restarts, or when you open the app after the phone stopped it",
-    "After you plug in the charger, approval checks return to normal speed sooner"
+    "When deleting a post that's waiting for approval, PostDing now checks the posting time first. If it can't tell which post it is, it won't delete it and will let you know",
+    "Restarting your phone no longer makes PostDing slow down by mistake"
   ],
   "notes_ms": [
-    "Siaran yang belum selesai kini disambung sendiri selepas telefon dimulakan semula, atau apabila anda membuka aplikasi selepas telefon menghentikannya",
-    "Selepas pengecas dipasang, semakan kelulusan lebih cepat kembali ke kelajuan biasa"
+    "Sebelum memadam siaran yang menunggu kelulusan, PostDing kini menyemak masa siaran dahulu. Jika tidak pasti siaran yang mana, ia tidak dipadam dan anda akan diberitahu",
+    "Memulakan semula telefon tidak lagi menyebabkan PostDing menjadi perlahan secara silap"
   ]
 }
