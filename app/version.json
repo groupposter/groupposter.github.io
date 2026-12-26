@@ -1,19 +1,19 @@
 {
-  "code": 47,
-  "name": "1.0 试用 46",
-  "file": "PostDing-47.apk",
-  "size": 505587,
-  "sha256": "27eb01edbf5f90b32bdc48885c66ef4f723eb75540b57dfe3cbf28442ecdfbf8",
+  "code": 48,
+  "name": "1.0 试用 47",
+  "file": "PostDing-48.apk",
+  "size": 509684,
+  "sha256": "5edb14241f746ee9c4e51637fd2859fdd99697d961c6ac905cffc9e1c0d40508",
   "notes": [
-    "电少过 20% 又没充电时，等审核的帖子隔 2 小时才看一次，比较省电",
-    "发完那页可以分开看「没批准」和「被删掉了」的群"
+    "手机重新开机后，没发完的会自己接着发；被手机停掉的，打开 App 就接着发",
+    "插上充电线后，看审核会更快恢复平常的速度"
   ],
   "notes_en": [
-    "When the battery is below 20% and not charging, posts waiting for approval are checked every 2 hours to save power",
-    "The finished page now lists declined and removed groups separately"
+    "Unfinished posting now continues by itself after your phone restarts, or when you open the app after the phone stopped it",
+    "After you plug in the charger, approval checks return to normal speed sooner"
   ],
   "notes_ms": [
-    "Apabila bateri di bawah 20% dan tidak dicas, siaran yang menunggu kelulusan disemak setiap 2 jam untuk menjimatkan kuasa",
-    "Halaman selesai kini menyenaraikan kumpulan yang ditolak dan dibuang secara berasingan"
+    "Siaran yang belum selesai kini disambung sendiri selepas telefon dimulakan semula, atau apabila anda membuka aplikasi selepas telefon menghentikannya",
+    "Selepas pengecas dipasang, semakan kelulusan lebih cepat kembali ke kelajuan biasa"
   ]
 }
