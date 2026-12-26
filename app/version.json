@@ -1,22 +1,22 @@
 {
-  "code": 51,
-  "name": "1.0 试用 50",
-  "file": "PostDing-51.apk",
-  "size": 526128,
-  "sha256": "b7d31320fe51ccfb3405acb7b550fe87281007b9c307ef3177c0780b63afb8a0",
+  "code": 52,
+  "name": "1.0 试用 51",
+  "file": "PostDing-52.apk",
+  "size": 530224,
+  "sha256": "255b1d9c1e16865f365f0ab0e49058e8db79afa4ded29c204375017d15e3b0d2",
   "notes": [
-    "点「去 Facebook 看」太久没有画面，会自己重新打开一次",
-    "打开时先显示文字，照片后面才出来；返回后 3 分钟内再打开同一篇，通常不用从头等",
-    "你在用 PostDing 时，后台先不看审核，停手几秒就接着看；补第一条留言照旧"
+    "从 Facebook 返回时如果卡住了，PostDing 会马上自己恢复，回到刚才那一页",
+    "PostDing 画面几秒没有反应，也会自己恢复；正在发帖或留言时，会等做完",
+    "「去 Facebook 看」卡住时，更快重新打开"
   ],
   "notes_en": [
-    "If \"View on Facebook\" stays blank for too long, PostDing now reopens it once by itself",
-    "Text shows first and photos follow. If you reopen the same post within 3 minutes, you usually won't have to wait again",
-    "While you're using PostDing, it waits until you pause for a few seconds before checking approvals. First comments are still added as usual"
+    "If Facebook was stuck when you came back, PostDing now recovers right away and returns to the page you were on",
+    "If the PostDing screen stops responding for a few seconds, it recovers by itself. While posting or commenting, it waits until that is done",
+    "\"View on Facebook\" reopens sooner when it gets stuck"
   ],
   "notes_ms": [
-    "Jika \"Lihat di Facebook\" kosong terlalu lama, PostDing akan membukanya semula sekali secara automatik",
-    "Teks dipaparkan dahulu, kemudian gambar. Jika anda buka semula siaran yang sama dalam masa 3 minit, biasanya tidak perlu menunggu lagi",
-    "Semasa anda menggunakan PostDing, semakan kelulusan menunggu sehingga anda berhenti beberapa saat. Komen pertama tetap ditambah seperti biasa"
+    "Jika Facebook tersekat semasa anda kembali, PostDing kini pulih serta-merta dan kembali ke halaman tadi",
+    "Jika skrin PostDing tidak bertindak balas beberapa saat, ia pulih sendiri. Semasa menghantar siaran atau komen, ia tunggu sehingga selesai",
+    "\"Lihat di Facebook\" dibuka semula dengan lebih cepat apabila tersekat"
   ]
 }
