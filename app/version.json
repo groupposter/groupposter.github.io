@@ -1,25 +1,25 @@
 {
-  "code": 58,
-  "name": "1.0 试用 57",
-  "file": "PostDing-58.apk",
-  "size": 550763,
-  "sha256": "59fc9d7a0adea04ee7f2df3cadbfec29a2c3afe340c922b4941abc4546688164",
+  "code": 59,
+  "name": "1.0 试用 58",
+  "file": "PostDing-59.apk",
+  "size": 554859,
+  "sha256": "8dd7e9359e6738a63f29470ce1ae8519eec7795974c857c1dbf6d1e605f7b273",
   "notes": [
-    "第一次发帖前，提醒发太多、太快帐号可能会被停用",
-    "每个群隔不到 5 分钟会提醒，照样可以选",
-    "一天最多几个群，没选过的改成 20 个，可以到设置改",
-    "被 Facebook 登出时，问题报告会写下 Facebook 说的原因"
+    "看帖子批准了没有，每个群中间隔 1 分钟，不会一口气看完",
+    "被 Facebook 登出后重新登录，后台先停 30 分钟，可以按「马上接着做」",
+    "被 Facebook 登出后按登录，会先提醒不要一直重试",
+    "第一次发帖的提醒加一句：同一个帐号，同时只用一台"
   ],
   "notes_en": [
-    "Before your first post, PostDing warns that posting too much or too fast may get your account disabled",
-    "A reminder appears if you wait under 5 minutes between groups. You can still choose it",
-    "The daily limit now starts at 20 groups if you never set one. Change it in Settings",
-    "If Facebook logs you out, the problem report notes the reason Facebook gave"
+    "When checking whether posts are approved, PostDing now waits 1 minute between groups",
+    "After Facebook logs you out and you log back in, background work pauses for 30 minutes. Tap \"Continue now\" to skip the wait",
+    "If Facebook logged you out, PostDing reminds you not to keep retrying before you log in",
+    "The first-post reminder now also says to use one device at a time for the same account"
   ],
   "notes_ms": [
-    "Sebelum siaran pertama, PostDing ingatkan bahawa menyiar terlalu banyak atau terlalu cepat boleh menyebabkan akaun dilumpuhkan",
-    "Peringatan muncul jika jarak antara kumpulan kurang daripada 5 minit. Anda masih boleh memilihnya",
-    "Had sehari kini bermula dengan 20 kumpulan jika anda belum menetapkannya. Ubah di Tetapan",
-    "Jika Facebook log keluar akaun anda, laporan masalah mencatat sebab yang diberi Facebook"
+    "Semasa menyemak sama ada siaran diluluskan, PostDing kini tunggu 1 minit antara kumpulan",
+    "Selepas Facebook log keluar akaun anda dan anda log masuk semula, kerja latar belakang dijeda 30 minit. Tekan \"Teruskan sekarang\" untuk terus",
+    "Jika Facebook log keluar akaun anda, PostDing ingatkan supaya tidak cuba berulang kali sebelum log masuk",
+    "Peringatan siaran pertama kini turut menyebut: guna satu peranti sahaja pada satu masa bagi akaun yang sama"
   ]
 }
