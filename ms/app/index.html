@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<!-- 这个文件是 _dev/build-site.mjs 生成的，不要直接改：样子改 _dev/site/app.src.html，文字改 _dev/build-app.mjs -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PostDing untuk Android: Hantar Siaran ke Kumpulan Facebook Walaupun Skrin Tutup (Percuma)</title>
+<meta name="description" content="Aplikasi Android percuma yang menghantar siaran ke kumpulan Facebook yang anda sertai, satu demi satu, walaupun skrin ditutup. Jadual, komen pertama dan bump automatik. Semua ciri percuma sekarang.">
+<link rel="canonical" href="https://postding.com/ms/app/">
+<link rel="alternate" hreflang="en" href="https://postding.com/app/">
+<link rel="alternate" hreflang="zh" href="https://postding.com/zh/app/">
+<link rel="alternate" hreflang="ms" href="https://postding.com/ms/app/">
+<link rel="alternate" hreflang="x-default" href="https://postding.com/app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PostDing">
+<meta property="og:locale" content="ms_MY">
+<meta property="og:url" content="https://postding.com/ms/app/">
+<meta property="og:title" content="PostDing untuk Android: Hantar Siaran ke Kumpulan Facebook Walaupun Skrin Tutup (Percuma)">
+<meta property="og:description" content="Aplikasi Android percuma yang menghantar siaran ke kumpulan Facebook yang anda sertai, satu demi satu, walaupun skrin ditutup. Jadual, komen pertama dan bump automatik. Semua ciri percuma sekarang.">
+<meta property="og:image" content="https://postding.com/media/app/og-ms.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232448FF'/%3E%3Cpath fill='%23fff' d='M7.5 15.2 23.3 9c.5-.2 1 .3.8.8l-5.9 15.4c-.2.5-1 .6-1.2.1l-2.7-5.6-5.7-2.8c-.5-.3-.4-1 .9-1.7Z'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MobileApplication","@id":"https://postding.com/app/#app","name":"PostDing","url":"https://postding.com/ms/app/","description":"Aplikasi Android percuma yang menghantar siaran ke kumpulan Facebook yang anda sertai, satu demi satu, walaupun skrin ditutup. Jadual, komen pertama dan bump automatik. Semua ciri percuma sekarang.","applicationCategory":"BusinessApplication","operatingSystem":"Android 8.0+","downloadUrl":"https://postding.com/ms/app/","image":"https://postding.com/media/app/og-ms.png","inLanguage":["en","zh-CN","ms"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://postding.com/#org"}},{"@type":"FAQPage","@id":"https://postding.com/ms/app/#faq","inLanguage":"ms","mainEntity":[{"@type":"Question","name":"Boleh guna di iPhone?","acceptedAnswer":{"@type":"Answer","text":"Buat masa ini untuk telefon Android sahaja. iOS mengehadkan aplikasi di latar belakang, jadi versi iPhone belum ada."}},{"@type":"Question","name":"Perlu bayar?","acceptedAnswer":{"@type":"Answer","text":"Semua ciri percuma sekarang, tak perlu daftar atau kad. Bila Pro dilancarkan, aplikasi akan beritahu anda dahulu."}},{"@type":"Question","name":"Kenapa tiada di Google Play?","acceptedAnswer":{"@type":"Answer","text":"Buat masa ini hanya ada di postding.com. Telefon akan bertanya sekali lagi semasa memasang. Tekan \"Benarkan\" untuk teruskan."}},{"@type":"Question","name":"Akaun saya akan disekat Facebook?","acceptedAnswer":{"@type":"Answer","text":"Mungkin, dan dalam kes serius akaun boleh dilumpuhkan. Tiada alat yang boleh jamin perkara ini tidak berlaku. Menghantar terlalu laju, terlalu banyak atau ayat yang sama lebih mudah disekat. Tunggu sekurang-kurangnya 5 minit antara kumpulan. PostDing berhenti sendiri jika Facebook mengehadkan anda."}},{"@type":"Question","name":"Boleh guna di Huawei, Xiaomi dan OPPO?","acceptedAnswer":{"@type":"Answer","text":"Boleh. Telefon ini kerap menutup aplikasi di latar belakang, jadi bila PostDing dibuka kali pertama, ia tunjuk cara menguncinya, kemudian buat ujian supaya anda nampak ia berfungsi."}},{"@type":"Question","name":"Boleh guna bersama versi komputer?","acceptedAnswer":{"@type":"Answer","text":"Boleh. Kumpulan dan siaran disimpan berasingan, jadi sediakan setiap satu sekali. Guna satu peranti sahaja pada satu masa bagi akaun Facebook yang sama, dan jangan hantar ke kumpulan yang sama dari kedua-duanya."}}]}]}</script>
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --blue: #2448FF; --blue-soft: #EEF1FF; --deep: #1D3BE0; --ink: #0A1450; --lime: #D7FF5A; --sub: #4F5779; --line: #E2E6F5; --green: #0B7F4F;
+    --font: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 17px/1.75 var(--font); color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; }
+  main { overflow-x: clip; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; height: auto; }
+  .wrap { width: min(1160px, 100% - 48px); margin: 0 auto; }
+  :focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; border-radius: 8px; }
+  h2 { font-size: clamp(34px, 4.4vw, 56px); line-height: 1.14; font-weight: 900; letter-spacing: -.02em; margin: 0 0 18px; text-wrap: balance; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 999px; font-weight: 900; text-decoration: none; white-space: nowrap; transition: transform .2s, box-shadow .2s, background .2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .btn-lime { background: var(--lime); color: var(--ink); padding: 18px 34px; font-size: 20px; }
+  .btn-lime:hover { background: #E4FF85; box-shadow: 0 14px 30px -10px rgba(215,255,90,.75); }
+  .btn-ink { background: var(--ink); color: #fff; padding: 18px 34px; font-size: 20px; }
+
+  /* 上面那一条：跟官网一样，多了 电脑版／手机版 */
+  .top { background: var(--blue); color: #fff; }
+  .nav { display: flex; align-items: center; gap: 22px; height: 76px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 19px; text-decoration: none; }
+  .mark { width: 34px; height: 34px; border-radius: 9px; background: #fff; display: grid; place-items: center; flex: none; color: var(--blue); }
+  .mark svg { width: 19px; height: 19px; }
+  .which { display: flex; background: rgba(10,20,80,.28); border-radius: 999px; padding: 4px; margin-left: 10px; font-size: 15px; font-weight: 700; }
+  .which a { padding: 5px 16px; border-radius: 999px; text-decoration: none; white-space: nowrap; }
+  .which a[aria-current] { background: #fff; color: var(--blue); }
+  .links { white-space: nowrap; display: flex; gap: 24px; font-size: 15.5px; margin-left: auto; }
+  .links a { text-decoration: none; opacity: .86; }
+  .links a:hover { opacity: 1; }
+  .lang { position: relative; flex: none; }
+  .lang-btn { all: unset; cursor: pointer; display: flex; align-items: center; gap: 7px; border: 1.5px solid rgba(255,255,255,.35); border-radius: 999px; padding: 7px 12px; font-size: 15px; line-height: 1.6; font-weight: 700; white-space: nowrap; transition: background .2s, border-color .2s; }
+  .lang-btn:hover, .lang-btn[aria-expanded="true"] { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.6); }
+  .lang-btn:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
+  .lang svg { width: 18px; height: 18px; }
+  .lang .chev { width: 15px; height: 15px; opacity: .8; transition: transform .2s; }
+  .lang.open .chev { transform: rotate(180deg); }
+  .lang .ls { display: none; }
+  .lang-menu { position: absolute; right: 0; top: calc(100% + 10px); z-index: 30; min-width: 200px; background: #fff; color: var(--ink); border-radius: 16px; padding: 6px; box-shadow: 0 18px 50px -12px rgba(10,20,80,.35), 0 0 0 1px rgba(10,20,80,.06); display: none; }
+  .lang.open .lang-menu { display: block; }
+  .lang-menu a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 11px 14px; border-radius: 11px; font-size: 15.5px; text-decoration: none; white-space: nowrap; }
+  .lang-menu a:hover, .lang-menu a:focus-visible { background: var(--blue-soft); outline: none; }
+  .lang-menu a svg { color: var(--blue); visibility: hidden; }
+  .lang-menu a[aria-current] { font-weight: 700; color: var(--blue); }
+  .lang-menu a[aria-current] svg { visibility: visible; }
+
+  /* 第一屏：左边字，右边是锁了屏的手机，通知一直在走 */
+  .hero { background: var(--blue); color: #fff; overflow: hidden; position: relative; }
+  .hero-in > div:first-child { position: relative; z-index: 1; }
+  .hero-in { display: grid; grid-template-columns: 1.12fr .88fr; gap: 40px; align-items: center; min-height: 660px; }
+  .hero h1 { font-size: clamp(58px, 9.2vw, 126px); line-height: 1.02; font-weight: 900; letter-spacing: -.04em; margin: 0; }
+  .hero h1 span { display: block; }
+  html:not([lang="zh-CN"]) .hero h1 { font-size: clamp(46px, 7vw, 94px); }
+  .lead { font-size: 20px; line-height: 1.7; margin: 26px 0 34px; max-width: 24em; }
+  .get { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 26px; }
+  /* 查过毒：第一屏就要看得到。整个框可以按，打开这一版在 VirusTotal 的结果 */
+  .clean { display: flex; align-items: center; gap: 14px; width: 480px; max-width: 100%; padding: 14px 18px; border-radius: 20px; background: rgba(10,20,80,.34); border: 1.5px solid rgba(215,255,90,.65); color: #fff; text-decoration: none; line-height: 1.45; }
+  .clean:hover { background: rgba(10,20,80,.5); } .clean:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
+  .clean svg { width: 40px; height: 40px; color: var(--lime); flex: none; }
+  .clean b { display: block; font-size: 18.5px; font-weight: 900; } .clean span { font-size: 15px; } .clean u { font-weight: 700; text-underline-offset: 3px; }
+  @media (min-width: 601px) { .hero-in > div:first-child { padding: 36px 0 48px; } }
+  .get p { margin: 14px 0 0; font-size: 15.5px; max-width: 24em; }
+  .get p.agree { margin-top: 4px; } .agree a { color: inherit; font-weight: 700; text-underline-offset: 3px; padding: 8px 0; }
+  .get p.tell { font-weight: 700; font-size: 16.5px; background: #fff; color: var(--ink); border-radius: 16px; padding: 12px 16px; line-height: 1.55; }
+  .qr { background: #fff; color: var(--ink); border-radius: 22px; padding: 12px 12px 8px; width: 148px; text-align: center; font-size: 14px; font-weight: 700; line-height: 1.4; flex: none; }
+  .qr svg { display: block; width: 100%; margin-bottom: 4px; }
+  .stage { align-self: end; position: relative; height: 620px; }
+  .bubble { position: absolute; right: -34px; top: 86px; width: 540px; color: var(--deep); }
+  .lock { position: absolute; left: 50%; top: 40px; width: 340px; height: 700px; margin-left: -170px; border-radius: 52px; background: #050A2B; padding: 11px; box-shadow: 0 40px 90px -20px rgba(5,10,43,.7); }
+  .glass { position: relative; height: 100%; border-radius: 42px; background: var(--ink); overflow: hidden; text-align: center; padding: 62px 14px 0; }
+  .glass::before { content: ""; position: absolute; left: 50%; top: 14px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #050A2B; }
+  .padlock { width: 24px; height: 24px; margin: 0 auto 6px; display: block; }
+  .clock { font-size: 88px; line-height: 1; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .date { font-size: 16px; margin: 8px 0 40px; }
+  .note { background: #fff; color: var(--ink); border-radius: 24px; padding: 15px 16px 14px; text-align: left; line-height: 1.45; }
+  .note .app { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--blue); margin-bottom: 6px; }
+  .note .app i { width: 20px; height: 20px; border-radius: 50%; background: var(--blue); color: #fff; display: grid; place-items: center; }
+  .note .app svg { width: 11px; height: 11px; }
+  .note b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+  .note span { font-size: 14.5px; }
+  .bar { height: 6px; border-radius: 6px; background: var(--line); margin: 12px 0; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 62.5%; background: var(--blue); border-radius: 6px; transition: width .6s cubic-bezier(.2,.7,.2,1); }
+  .acts { display: flex; gap: 26px; font-size: 14.5px; font-weight: 700; color: var(--blue); }
+  .done { position: absolute; left: -46px; top: 490px; background: var(--lime); color: var(--ink); font-weight: 700; font-size: 17px; line-height: 1.3; border-radius: 18px; padding: 14px 20px 14px 16px; display: flex; gap: 11px; align-items: center; white-space: nowrap; box-shadow: 0 22px 40px -18px rgba(5,10,43,.8); }
+  .done::after { content: ""; position: absolute; left: 26px; bottom: -13px; border: 7px solid transparent; border-top-color: var(--lime); border-left-color: var(--lime); }
+  .done svg { width: 24px; height: 24px; flex: none; }
+  html:not([lang="zh-CN"]) .done { top: 516px; } /* 英文、马来文的通知是两行 */
+  .js .done.pop { animation: pop .5s cubic-bezier(.3,1.6,.5,1); }
+  @keyframes pop { from { scale: .6; opacity: 0; } }
+
+  /* 三步装好 */
+  .how { padding: 116px 0 0; }
+  .steps { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .pic { height: 300px; border-radius: 28px; background: var(--blue-soft); position: relative; overflow: hidden; margin-bottom: 24px; }
+  .mini { position: absolute; left: 50%; top: 34px; width: 236px; height: 400px; margin-left: -118px; background: #fff; border: 7px solid var(--ink); border-radius: 34px; padding: 16px 14px; font-size: 14px; line-height: 1.5; }
+  .steps h3 { display: flex; align-items: baseline; gap: 14px; font-size: 24px; line-height: 1.35; font-weight: 900; margin: 0 0 6px; }
+  .steps h3 em { font-style: normal; color: var(--blue); font-size: 44px; line-height: 1; }
+  .steps p { margin: 0; color: var(--sub); }
+  .url { background: var(--blue-soft); border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 700; }
+  .fake { display: block; background: var(--lime); border-radius: 999px; text-align: center; font-weight: 900; padding: 9px; margin: 16px 0 0; font-size: 15px; }
+  .ask { position: absolute; left: 0; right: 0; top: 132px; padding: 15px 16px; background: var(--ink); color: #fff; border-radius: 20px 20px 0 0; height: 200px; font-weight: 700; }
+  .ask .hit { position: relative; } .hit .finger { left: 50%; top: 50%; margin: -19px 0 0 -19px; }
+  .ask div { display: flex; justify-content: flex-end; gap: 16px; white-space: nowrap; margin-top: 16px; color: var(--lime); }
+  .set { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; font-weight: 700; }
+  .appline { display: flex; gap: 11px; align-items: center; font-weight: 900; font-size: 16px; margin-top: 8px; }
+  .appline i { width: 42px; height: 42px; border-radius: 12px; background: var(--blue); color: #fff; display: grid; place-items: center; flex: none; }
+  .appline svg { width: 22px; height: 22px; }
+  .sw { width: 50px; height: 30px; border-radius: 30px; background: var(--blue); position: relative; flex: none; }
+  .sw::after { content: ""; position: absolute; right: 4px; top: 4px; width: 22px; height: 22px; border-radius: 50%; background: #fff; }
+  .js .in .sw { animation: swbg 4s infinite; }
+  .js .in .sw::after { animation: swdot 4s infinite; }
+  @keyframes swbg { 0%, 32% { background: #B9C1DD; } 40%, 100% { background: var(--blue); } }
+  @keyframes swdot { 0%, 32% { right: 24px; } 40%, 100% { right: 4px; } }
+  .finger { position: absolute; width: 38px; height: 38px; border-radius: 50%; background: rgba(36,72,255,.28); border: 3px solid var(--blue); }
+  .ask .finger { background: rgba(215,255,90,.3); border-color: var(--lime); }
+  .js .in .finger { animation: tap 4s infinite; }
+  @keyframes tap { 0% { translate: 34px 46px; opacity: 0; scale: 1; } 14% { opacity: 1; } 28% { translate: 0 0; scale: 1; } 34% { scale: .72; } 42%, 80% { scale: 1; opacity: 1; translate: 0 0; } 92%, 100% { opacity: 0; translate: 0 0; } }
+  .mini.shot { padding: 0; overflow: hidden; }
+
+  /* 会做什么：真的 App 画面 */
+  .does { padding: 124px 0 0; }
+  .phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 52px; align-items: start; }
+  .phones figure { margin: 0; }
+  .phones figure:nth-child(even) { margin-top: 64px; }
+  .phones img { border-radius: 30px; border: 7px solid var(--ink); width: 100%; }
+  .phones figcaption { margin-top: 20px; line-height: 1.6; color: var(--sub); }
+  .phones b { display: block; color: var(--ink); font-size: 21px; font-weight: 900; margin-bottom: 4px; }
+  .must { display: flex; align-items: center; gap: 18px; margin: 64px 0 0; background: var(--blue-soft); border: 2px solid var(--blue); border-radius: 22px; padding: 20px 26px; font-size: 19px; font-weight: 700; line-height: 1.55; }
+  .must svg { width: 32px; height: 32px; color: var(--blue); flex: none; }
+
+  /* 电脑版、手机版怎么选 */
+  .vs { padding: 124px 0 0; }
+  table { width: 100%; border-collapse: collapse; margin-top: 40px; }
+  th, td { text-align: left; padding: 19px 22px; border-top: 2px solid var(--line); vertical-align: middle; }
+  thead td { border-top: 0; }
+  thead th { border-top: 0; font-size: 25px; font-weight: 900; padding-top: 24px; padding-bottom: 22px; }
+  tbody th { font-weight: 700; width: 34%; padding-left: 0; }
+  th:last-child, td:last-child { background: var(--blue); color: #fff; border-top-color: rgba(255,255,255,.2); width: 33%; }
+  thead th:last-child { border-radius: 24px 24px 0 0; }
+  tbody tr:last-child td:last-child { border-radius: 0 0 24px 24px; }
+  td svg { width: 24px; height: 24px; vertical-align: -6px; color: var(--blue); }
+  td:last-child svg { color: var(--lime); }
+
+  /* 放不放心 */
+  .safe { background: var(--ink); color: #fff; padding: 104px 0; margin-top: 128px; }
+  .safe ul { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 40px 64px; }
+  .safe li { display: grid; grid-template-columns: 40px 1fr; gap: 18px; }
+  .safe svg { width: 38px; height: 38px; color: var(--lime); }
+  .safe b { display: block; font-size: 21px; line-height: 1.4; margin-bottom: 5px; }
+  .safe span { color: rgba(255,255,255,.84); }
+
+  .faq { padding: 116px 0; }
+  .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; margin-top: 26px; align-items: start; }
+  .faq details { border-top: 2px solid var(--line); }
+  .faq summary { cursor: pointer; list-style: none; padding: 18px 0; font-weight: 700; font-size: 18px; display: flex; justify-content: space-between; gap: 16px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; color: var(--blue); font-size: 26px; line-height: 1; font-weight: 500; transition: transform .3s; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq details p { margin: 0 0 20px; color: var(--sub); }
+
+  .final { background: var(--lime); padding: 96px 0; }
+  .final .wrap { display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+  .final h2 { margin: 0 0 30px; }
+  .final .qr { width: 184px; }
+  footer { padding: 40px 0 60px; font-size: 15px; color: var(--sub); }
+  .foot { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
+  .foot .brand { color: var(--ink); }
+  .foot .mark { background: var(--blue-soft); }
+  .foot p { width: 100%; margin: 14px 0 0; font-size: 14px; }
+
+  @media (max-width: 1180px) { .links { display: none; } .lang { margin-left: auto; } .bubble { width: 440px; right: -20px; top: 130px; } }
+  @media (max-width: 1100px) {
+    .hero-in { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 40px; }
+    .stage { height: 570px; } .done { left: calc(50% - 216px); } .bubble { right: calc(50% - 300px); } html:not([lang="zh-CN"]) .stage { height: 602px; }
+    .phones { grid-template-columns: repeat(2, 1fr); gap: 44px 28px; max-width: 640px; margin-left: auto; margin-right: auto; }
+  }
+  @media (max-width: 800px) {
+    .steps, .safe ul, .faq-grid { grid-template-columns: 1fr; }
+    .steps { gap: 48px; }
+    .how, .does, .vs { padding-top: 88px; } .faq { padding: 88px 0; } .safe { padding: 80px 0; margin-top: 96px; }
+  }
+  @media (max-width: 600px) {
+    .wrap { width: calc(100% - 40px); }
+    .nav { height: 64px; gap: 10px; }
+    .brand { font-size: 0; gap: 0; } .foot .brand { font-size: 19px; gap: 10px; }
+    .which { margin-left: 0; } .which a { padding: 4px 14px; }
+    .hero-in { padding-top: 34px; min-height: 0; }
+    .hero h1 { font-size: 21vw; } html:not([lang="zh-CN"]) .hero h1 { font-size: 13.4vw; }
+    .lead { font-size: 18px; margin: 20px 0 26px; }
+    .get { flex-direction: column; align-items: stretch; gap: 0; } .get > div:first-child { display: contents; }
+    .clean { order: 1; margin-top: 14px; padding: 13px 15px; gap: 12px; } .clean b { font-size: 17px; } .clean svg { width: 36px; height: 36px; } .get p { order: 2; } .get p.tell { order: 0; } .get p.tell ~ p.agree { margin-top: 14px; }
+    .get .btn, .final .btn { width: 100%; padding: 18px 16px; font-size: 19px; }
+    .qr { display: none; } .lang .lf { display: none; } .lang .ls { display: inline; } .lang-btn { padding: 6px 10px; font-size: 14px; gap: 6px; }
+    .stage { height: 506px; margin-top: 8px; }
+    @media (max-width: 370px) { .nav { gap: 8px; } .which a { padding: 4px 10px; } .lang-btn { padding: 6px 8px; } }
+    .lock { width: 300px; margin-left: -150px; height: 620px; border-radius: 46px; top: 34px; }
+    .glass { border-radius: 36px; padding-top: 52px; } .clock { font-size: 74px; } .date { margin-bottom: 26px; }
+    .done { left: 0; top: 432px; font-size: 16px; } html:not([lang="zh-CN"]) .stage { height: 532px; } html:not([lang="zh-CN"]) .done { top: 456px; }
+    .bubble { width: 350px; right: calc(50% - 175px); top: 70px; }
+    .phones { grid-template-columns: repeat(4, 74vw); gap: 20px; overflow-x: auto; max-width: none; margin: 34px -20px 0; padding: 0 20px 8px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .phones::-webkit-scrollbar { display: none; }
+    .phones figure { scroll-snap-align: center; } .phones figure:nth-child(even) { margin-top: 0; }
+    .must { margin-top: 40px; padding: 18px 20px; font-size: 17px; }
+    table, tbody, tr, th, td { display: block; } thead { display: none; }
+    tbody tr { border-top: 2px solid var(--line); padding: 18px 0; }
+    tbody th, td { border: 0; padding: 0; width: auto; } tbody th { font-size: 18px; font-weight: 900; margin-bottom: 8px; }
+    td { display: flex; gap: 12px; align-items: flex-start; } td::before { content: attr(data-v); font-weight: 700; flex: none; width: 5.4em; color: var(--sub); }
+    td:last-child { background: none; color: var(--ink); width: auto; } td:last-child::before { color: var(--blue); }
+    td:last-child svg { color: var(--blue); }
+    td svg { margin-top: 3px; }
+    .final { padding: 72px 0; } .final .wrap { display: block; }
+  }
+  @media (max-width: 400px) { .done { font-size: 14.5px; padding-right: 15px; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="plane" viewBox="0 0 24 24"><path d="M2.6 10.4 21 3.2c.6-.2 1.1.4.9 1l-6.9 17.9c-.2.6-1.1.7-1.4.1l-3.1-6.5-6.6-3.3c-.6-.3-.5-1.2.2-1.4Z" fill="currentColor"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3.5v11M7 10l5 5 5-5M4.5 20h15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></g></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3Z"/></g></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.8"/><path d="M11 18.3h2"/></g></symbol>
+  <symbol id="hand" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6l7-3zM9 12l2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="power" viewBox="0 0 24 24"><path d="M12 3.5v8M7.2 6.6a7.5 7.5 0 1 0 9.6 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="top"><div class="wrap nav">
+  <a class="brand" href="/ms/" aria-label="PostDing"><span class="mark"><svg><use href="#plane"/></svg></span>PostDing</a>
+  <nav class="which" aria-label="Versi"><a href="/ms/">Komputer</a><a href="/ms/app/" aria-current="page">Telefon</a></nav>
+  <nav class="links" aria-label="Menu"><a href="#how">Cara pasang</a><a href="#vs">Telefon atau komputer</a><a href="#faq">Soalan lazim</a></nav>
+  <div class="lang"><button type="button" class="lang-btn" aria-expanded="false" aria-label="Language"><svg><use href="#globe"/></svg><span class="lf">Bahasa Melayu</span><span class="ls">BM</span><svg class="chev"><use href="#chev"/></svg></button><nav class="lang-menu" aria-label="Language"><a href="/zh/app/" hreflang="zh" lang="zh-CN" data-lang="zh">中文<svg><use href="#tick"/></svg></a><a href="/app/" hreflang="en" lang="en" data-lang="en">English<svg><use href="#tick"/></svg></a><a href="/ms/app/" hreflang="ms" lang="ms" data-lang="ms" aria-current="page">Bahasa Melayu<svg><use href="#tick"/></svg></a></nav></div>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap hero-in">
+  <div>
+    <h1><span>Skrin tutup.</span><span>Tetap hantar.</span></h1>
+    <p class="lead">Tulis siaran sekali, tanda kumpulan Facebook anda dan tekan mula. PostDing menghantar dari telefon anda, satu kumpulan demi satu. Anda boleh kunci skrin atau guna aplikasi lain.</p>
+    <div class="get">
+      <div><a class="btn btn-lime dl" href="/app/PostDing-64.apk" download="PostDing.apk"><svg><use href="#down"/></svg>Muat turun untuk Android</a>
+      <p id="tell">Semua ciri percuma sekarang. Untuk Android 8 atau lebih baharu.</p><p class="agree">Dengan memuat turun, anda bersetuju dengan <a href="/terms.html#ms">Terma penggunaan</a></p></div>
+      <div class="qr"><svg viewBox="-2 -2 33 33" role="img" aria-label="Imbas dengan telefon: https://postding.com/ms/app/" shape-rendering="crispEdges"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM13 1h1v1h-1zM16 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM11 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM0 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM28 9h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM13 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM28 11h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM0 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM22 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM2 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM11 14h1v1h-1zM13 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM8 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM24 15h1v1h-1zM27 15h1v1h-1zM1 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM1 17h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM26 18h1v1h-1zM2 19h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM24 19h1v1h-1zM26 19h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM8 21h1v1h-1zM12 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM16 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM13 25h1v1h-1zM21 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM27 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM11 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM20 26h1v1h-1zM23 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM15 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM11 28h1v1h-1zM17 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM25 28h1v1h-1zM27 28h1v1h-1z" fill="#0A1450"/></svg>Imbas dengan telefon</div>
+      <a class="clean" id="vt" href="https://www.virustotal.com/gui/file/43c1800e0b521208c298e059374a97131ce8d2eb58d38e38ca61617e1e325503" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#hand"/></svg><div><b>Imbasan: tiada virus ditemui</b><span>Oleh VirusTotal. <u>Lihat keputusan</u></span></div></a>
+    </div>
+  </div>
+  <div class="stage" aria-label="Telefon yang dikunci, dengan pemberitahuan PostDing menunjukkan berapa kumpulan sudah siap" role="img">
+    <svg class="bubble" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 4h40a10 10 0 0 1 10 10v24a10 10 0 0 1-10 10H32L16 61V48h-4A10 10 0 0 1 2 38V14A10 10 0 0 1 12 4Z" fill="currentColor"/></svg>
+    <div class="lock"><div class="glass">
+      <svg class="padlock"><use href="#lock"/></svg>
+      <div class="clock">3:12</div><div class="date">Khamis petang</div>
+      <div class="note"><div class="app"><i><svg><use href="#plane"/></svg></i>PostDing</div><b id="cnt">5 / 8 kumpulan siap</b><span>Menunggu seterusnya. Boleh guna aplikasi lain</span><div class="bar"><i id="bar"></i></div><div class="acts"><span>Jeda</span><span>Henti</span></div></div>
+    </div></div>
+    <div class="done" id="done"><svg><use href="#tick"/></svg><span id="grp">Dihantar ke Kelab Pembakar Rumah</span></div>
+  </div>
+</div></section>
+
+<section class="wrap how" id="how">
+  <h2>Tiga langkah untuk pasang</h2>
+  <ol class="steps">
+    <li><div class="pic" aria-hidden="true"><div class="mini"><div class="url">postding.com</div><span class="fake">Muat turun untuk Android</span><div class="ask">Simpan PostDing.apk?<div><span>Batal</span><span class="hit">Tetap muat turun<i class="finger"></i></span></div></div></div></div>
+      <h3><em>1</em>Tekan &quot;Muat turun&quot;</h3><p>Jika pelayar bertanya lagi, tekan &quot;Tetap muat turun&quot;.</p></li>
+    <li><div class="pic" aria-hidden="true"><div class="mini"><div class="appline"><i style="background:var(--ink)"><svg><use href="#globe"/></svg></i>Pelayar</div><div class="set">Benarkan aplikasi dari sumber ini<span class="sw"></span></div><i class="finger" style="right:12px;top:83px"></i><div class="ask" style="top:176px">Pasang PostDing?<div><span>Batal</span><span>Pasang</span></div></div></div></div>
+      <h3><em>2</em>Hidupkan &quot;Benarkan&quot;, lalu pasang</h3><p>Telefon akan bertanya bagi aplikasi yang bukan dari Google Play.</p></li>
+    <li><div class="pic" aria-hidden="true"><div class="mini shot"><img src="/media/app/login-ms.png" width="720" height="1520" loading="lazy" alt=""></div></div>
+      <h3><em>3</em>Log masuk Facebook</h3><p>Aplikasi akan tunjuk cara supaya ia terus menghantar walaupun skrin ditutup.</p></li>
+  </ol>
+</section>
+
+<section class="wrap does">
+  <h2>Tulis sekali. Selebihnya ia uruskan.</h2>
+  <div class="phones">
+    <figure><img src="/media/app/write-ms.png" width="720" height="1520" loading="lazy" alt="Menulis siaran: teks, gambar dan kumpulan yang dipilih"><figcaption><b>Tulis, pilih kumpulan</b>Gambar, video dan komen pertama boleh disertakan.</figcaption></figure>
+    <figure><img src="/media/app/when-ms.png" width="720" height="1520" loading="lazy" alt="Memilih masa hantar: setiap hari pukul 9 pagi"><figcaption><b>Tetapkan masa</b>Sekali, harian, mingguan atau bulanan. Ia hantar sendiri.</figcaption></figure>
+    <figure><img src="/media/app/sending-ms.png" width="720" height="1520" loading="lazy" alt="Sedang menghantar, 5 kumpulan siap"><figcaption><b>Perlahan-lahan</b>Ada jarak beberapa minit antara kumpulan, dan anda nampak sampai mana.</figcaption></figure>
+    <figure><img src="/media/app/sent-ms.png" width="720" height="1520" loading="lazy" alt="Selepas menghantar, dengan bump automatik"><figcaption><b>Ada susulan</b>Bila siaran tenggelam, ia naikkan semula.</figcaption></figure>
+  </div>
+  <p class="must"><svg><use href="#power"/></svg>Semasa menghantar, pastikan telefon hidup dan ada internet. Anda boleh kunci skrin atau guna aplikasi lain, tetapi jangan tutup PostDing dari senarai aplikasi terkini.</p>
+</section>
+
+<section class="wrap vs" id="vs">
+  <h2>Komputer atau telefon?</h2>
+  <table>
+    <thead><tr><td></td><th scope="col">Komputer</th><th scope="col">Telefon</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Semasa menghantar</th><td data-v="Komputer">Komputer dan Chrome perlu dibuka</td><td data-v="Telefon">Boleh kunci skrin atau guna aplikasi lain</td></tr>
+      <tr><th scope="row">Dipasang di</th><td data-v="Komputer">Chrome di Windows atau Mac</td><td data-v="Telefon">Telefon Android</td></tr>
+      <tr><th scope="row">Jadual, komen pertama, bump automatik</th><td data-v="Komputer"><svg role="img" aria-label="Ada"><use href="#tick"/></svg></td><td data-v="Telefon"><svg role="img" aria-label="Ada"><use href="#tick"/></svg></td></tr>
+      <tr><th scope="row">Bahasa Cina, Inggeris atau Melayu ikut kumpulan</th><td data-v="Komputer"><svg role="img" aria-label="Ada"><use href="#tick"/></svg></td><td data-v="Telefon"><svg role="img" aria-label="Ada"><use href="#tick"/></svg></td></tr>
+      <tr><th scope="row">Statistik, sandaran, bersihkan siaran lama</th><td data-v="Komputer"><svg role="img" aria-label="Ada"><use href="#tick"/></svg></td><td data-v="Telefon"><svg role="img" aria-label="Ada"><use href="#tick"/></svg></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="safe"><div class="wrap">
+  <h2>Empat perkara sebelum anda pasang</h2>
+  <ul>
+    <li><svg><use href="#lock"/></svg><div><b>Kami tak nampak kata laluan anda</b><span>Anda log masuk di halaman log masuk Facebook sendiri.</span></div></li>
+    <li><svg><use href="#hand"/></svg><div><b>Tak baca mesej atau kenalan anda</b><span>Aplikasi ini tidak meminta kebenaran itu. Ia hanya guna gambar yang anda pilih.</span></div></li>
+    <li><svg><use href="#phone"/></svg><div><b>Siaran dan kumpulan kekal dalam telefon anda</b><span>Kami tidak menerimanya. Padam aplikasi, semuanya turut dipadam.</span></div></li>
+    <li><svg><use href="#down"/></svg><div><b>Muat turun dari postding.com sahaja</b><span>Jangan pasang fail yang dihantar orang lain. Aplikasi akan beritahu bila ada versi baharu.</span></div></li>
+  </ul>
+</div></section>
+
+<section class="wrap faq" id="faq">
+  <h2>Soalan lazim</h2>
+  <div class="faq-grid">
+    <div>
+      <details open><summary>Boleh guna di iPhone?</summary><p>Buat masa ini untuk telefon Android sahaja. iOS mengehadkan aplikasi di latar belakang, jadi versi iPhone belum ada.</p></details>
+      <details><summary>Perlu bayar?</summary><p>Semua ciri percuma sekarang, tak perlu daftar atau kad. Bila Pro dilancarkan, aplikasi akan beritahu anda dahulu.</p></details>
+      <details><summary>Kenapa tiada di Google Play?</summary><p>Buat masa ini hanya ada di postding.com. Telefon akan bertanya sekali lagi semasa memasang. Tekan &quot;Benarkan&quot; untuk teruskan.</p></details>
+    </div>
+    <div>
+      <details><summary>Akaun saya akan disekat Facebook?</summary><p>Mungkin, dan dalam kes serius akaun boleh dilumpuhkan. Tiada alat yang boleh jamin perkara ini tidak berlaku. Menghantar terlalu laju, terlalu banyak atau ayat yang sama lebih mudah disekat. Tunggu sekurang-kurangnya 5 minit antara kumpulan. PostDing berhenti sendiri jika Facebook mengehadkan anda.</p></details>
+      <details><summary>Boleh guna di Huawei, Xiaomi dan OPPO?</summary><p>Boleh. Telefon ini kerap menutup aplikasi di latar belakang, jadi bila PostDing dibuka kali pertama, ia tunjuk cara menguncinya, kemudian buat ujian supaya anda nampak ia berfungsi.</p></details>
+      <details><summary>Boleh guna bersama versi komputer?</summary><p>Boleh. Kumpulan dan siaran disimpan berasingan, jadi sediakan setiap satu sekali. Guna satu peranti sahaja pada satu masa bagi akaun Facebook yang sama, dan jangan hantar ke kumpulan yang sama dari kedua-duanya.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final"><div class="wrap">
+  <div><h2>Tulis siaran. Simpan telefon dalam poket.</h2><a class="btn btn-ink dl" href="/app/PostDing-64.apk" download="PostDing.apk"><svg><use href="#down"/></svg>Muat turun untuk Android</a></div>
+  <div class="qr"><svg viewBox="-2 -2 33 33" role="img" aria-label="Imbas dengan telefon: https://postding.com/ms/app/" shape-rendering="crispEdges"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM13 1h1v1h-1zM16 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM11 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM0 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM28 9h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM13 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM28 11h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM0 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM22 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM2 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM11 14h1v1h-1zM13 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM8 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM24 15h1v1h-1zM27 15h1v1h-1zM1 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM1 17h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM26 18h1v1h-1zM2 19h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM24 19h1v1h-1zM26 19h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM8 21h1v1h-1zM12 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM16 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM13 25h1v1h-1zM21 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM27 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM11 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM20 26h1v1h-1zM23 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM15 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM11 28h1v1h-1zM17 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM25 28h1v1h-1zM27 28h1v1h-1z" fill="#0A1450"/></svg>Imbas dengan telefon</div>
+</div></section>
+</main>
+<footer><div class="wrap foot"><a class="brand" href="/ms/"><span class="mark"><svg><use href="#plane"/></svg></span>PostDing</a><a href="/ms/guides/">Panduan</a><a href="/support.html#en">Bantuan</a><a href="/terms.html#ms">Terma penggunaan</a><a href="/privacy.html#en">Dasar privasi</a><a href="mailto:grouppostersupport@gmail.com">grouppostersupport@gmail.com</a><a href="https://www.facebook.com/postding.my" target="_blank" rel="noopener">Halaman Facebook</a>
+<p>PostDing ialah alat bebas dan tiada kaitan dengan, tidak disokong atau ditaja oleh Meta Platforms, Inc. atau Facebook. Facebook ialah tanda dagangan Meta Platforms, Inc.</p></div></footer>
+
+<script>
+(function () {
+  var T = {"ios":"Buat masa ini untuk telefon Android sahaja. Versi iPhone belum ada.","inApp":"Muat turun mungkin tidak berfungsi di sini. Tekan menu di kanan atas dan pilih \"Buka dalam pelayar\".","count":"{0} / {1} kumpulan siap","posted":"Dihantar ke {0}","groups":["Makan Sedap KL","Jual Beli Lembah Klang","Peminat Kek KL","Jiran Puchong","Kelab Pembakar Rumah","Cheras Jual Beli","Peta Makan Subang"]}, $ = function (i) { return document.getElementById(i); }, all = function (q) { return [].slice.call(document.querySelectorAll(q)); };
+
+  // 下载按钮：每一版的文件名都不同，去 /app/version.json 拿最新的那个。拿不到、或等了 4 秒还没来，就用网页里写好的那个
+  var links = all('.dl'), ready = false, waiting = null;
+  function go() { ready = true; if (waiting) { var a = waiting; waiting = null; a.click(); } }
+  if (window.fetch) {
+    fetch('/app/version.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) {
+      if (/^PostDing-\d{1,9}\.apk$/.test(v.file)) links.forEach(function (a) { a.href = '/app/' + v.file; });
+      if (/^[0-9a-f]{64}$/.test(v.sha256)) $('vt').href = 'https://www.virustotal.com/gui/file/' + v.sha256; // 每一版上传官网以前都要先公开查毒
+    }).catch(function () {}).then(go);
+    setTimeout(go, 4000);
+    // 还没拿到就按了：先记着，拿到马上下载。连按几下也只下载一次
+    links.forEach(function (a) { a.addEventListener('click', function (e) { if (ready) return; e.preventDefault(); waiting = a; }); });
+  }
+
+  // iPhone 装不了；在 Facebook、Instagram 里面打开的网页多半下载不了，先说
+  var ua = navigator.userAgent, tell = /iPhone|iPad|iPod/.test(ua) ? T.ios : /FBAN|FBAV|FB_IAB|Instagram/.test(ua) ? T.inApp : '';
+  if (tell) { $('tell').textContent = tell; $('tell').className = 'tell'; }
+
+  // 换语言
+  var box = document.querySelector('.lang'), b = box.querySelector('.lang-btn');
+  function open(v) { box.classList.toggle('open', v); b.setAttribute('aria-expanded', String(v)); }
+  b.addEventListener('click', function () { var v = !box.classList.contains('open'); open(v); if (v) box.querySelector('[aria-current]').focus(); });
+  document.addEventListener('click', function (e) { if (!box.contains(e.target)) open(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('open')) { open(false); b.focus(); } });
+  all('.lang-menu a').forEach(function (a) { a.addEventListener('click', function () { try { localStorage.setItem('gp-lang', a.dataset.lang); } catch (e) {} }); });
+
+  if (!document.documentElement.classList.contains('js')) return; // 设了「减少动画」
+  // 锁着屏的手机：通知一直在数。不数到 8：发完了就不会写「等着发下一个」
+  var n = 5;
+  setInterval(function () {
+    if (document.hidden) return;
+    n = n >= 7 ? 1 : n + 1;
+    $('cnt').textContent = T.count.replace('{0}', n).replace('{1}', 8); $('bar').style.width = n / 8 * 100 + '%'; $('grp').textContent = T.posted.replace('{0}', T.groups[n - 1]);
+    $('done').classList.remove('pop'); void $('done').offsetWidth; $('done').classList.add('pop');
+  }, 2600);
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('in', e.isIntersecting); }); }, { threshold: .4 });
+  all('.steps li').forEach(function (l) { io.observe(l); });
+})();
+</script>
+</body>
+</html>
