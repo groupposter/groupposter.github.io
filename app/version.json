@@ -1,10 +1,11 @@
 {
-  "code": 63,
+  "code": 64,
   "name": "1.0",
-  "file": "PostDing-63.apk",
+  "file": "PostDing-64.apk",
   "size": 567148,
-  "sha256": "6007e07863ab222fa9966a86184af0e6dfe3f197a8ca44eac21681f60abb87f3",
+  "sha256": "43c1800e0b521208c298e059374a97131ce8d2eb58d38e38ca61617e1e325503",
   "notes": [
+    "修好「清理旧帖」：一次删 3 篇以上不会再停住",
     "买卖群也可以发了，会自己转去「讨论」页",
     "重新登录 Facebook 后，后台先停 30 分钟，可以按「恢复」",
     "自动删除隔开来删，每篇隔 2 到 3 分钟",
@@ -13,6 +14,7 @@
     "设置里可以看「使用条款」"
   ],
   "notes_en": [
+    "Fixed cleaning up old posts: deleting 3 or more at once no longer gets stuck",
     "You can now post to buy and sell groups. PostDing switches to the Discussion tab for you",
     "After you log back in to Facebook, background work pauses for 30 minutes. Tap \"Resume\" to skip the wait",
     "Automatic deletion is now spaced out, 2 to 3 minutes between posts",
@@ -21,6 +23,7 @@
     "You can read the \"Terms of use\" in Settings"
   ],
   "notes_ms": [
+    "Dibaiki: memadam 3 siaran lama atau lebih sekali gus tidak lagi tersekat",
     "Kini boleh hantar ke kumpulan jual beli. PostDing beralih ke tab Perbincangan untuk anda",
     "Selepas anda log masuk semula ke Facebook, kerja latar belakang dijeda 30 minit. Tekan \"Sambung\" untuk terus",
     "Pemadaman automatik kini berselang 2 hingga 3 minit bagi setiap siaran",
