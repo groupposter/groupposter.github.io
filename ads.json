@@ -1,5 +1,48 @@
 {
   "version": 1,
   "donateUrl": "",
-  "ads": []
+  "ads": [
+    {
+      "id": "phone-app-zh",
+      "slots": [
+        "sidebar",
+        "complete"
+      ],
+      "label": "house",
+      "lang": "zh",
+      "title": "安卓手机版出来了",
+      "text": "锁了屏也照样发，免费下载",
+      "image": "https://postding.com/media/app/icon.png",
+      "url": "https://postding.com/zh/app/",
+      "cta": "看手机版"
+    },
+    {
+      "id": "phone-app-en",
+      "slots": [
+        "sidebar",
+        "complete"
+      ],
+      "label": "house",
+      "lang": "en",
+      "title": "PostDing for Android is here",
+      "text": "Keeps posting with the screen off. Free download.",
+      "image": "https://postding.com/media/app/icon.png",
+      "url": "https://postding.com/app/",
+      "cta": "See the app"
+    },
+    {
+      "id": "phone-app-ms",
+      "slots": [
+        "sidebar",
+        "complete"
+      ],
+      "label": "house",
+      "lang": "ms",
+      "title": "Aplikasi Android sudah ada",
+      "text": "Tetap menghantar walaupun skrin ditutup. Muat turun percuma.",
+      "image": "https://postding.com/media/app/icon.png",
+      "url": "https://postding.com/ms/app/",
+      "cta": "Lihat lanjut"
+    }
+  ]
 }
