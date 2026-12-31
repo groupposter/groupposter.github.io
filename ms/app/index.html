@@ -363,6 +363,13 @@
 
   // 下载按钮：每一版的文件名都不同，去 /app/version.json 拿最新的那个。拿不到、或等了 4 秒还没来，就用网页里写好的那个
   var links = all('.dl'), ready = false, waiting = null;
+  // 数下载：按了就往我们的表格记一笔，只有网页语言、是不是在 Facebook 里面打开。同一页连按几次只算一次；记不成也不影响下载
+  var counted = false;
+  function count() {
+    if (counted || location.hostname !== 'postding.com' || /iPhone|iPad|iPod/.test(navigator.userAgent)) return;
+    counted = true;
+    try { navigator.sendBeacon('https://script.google.com/macros/s/AKfycbxsioba8F8oJbjiJ2E9DnbALkdii4pnaxj5qHBAc140D7_VTMOkqin-lqZeZ2BuSCZO/exec', JSON.stringify({ app: 'group-poster', kind: 'download', lang: 'ms', inApp: /FBAN|FBAV|FB_IAB|Instagram/.test(navigator.userAgent) })); } catch (e) {}
+  }
   function go() { ready = true; if (waiting) { var a = waiting; waiting = null; a.click(); } }
   if (window.fetch) {
     fetch('/app/version.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) {
@@ -371,7 +378,7 @@
     }).catch(function () {}).then(go);
     setTimeout(go, 4000);
     // 还没拿到就按了：先记着，拿到马上下载。连按几下也只下载一次
-    links.forEach(function (a) { a.addEventListener('click', function (e) { if (ready) return; e.preventDefault(); waiting = a; }); });
+    links.forEach(function (a) { a.addEventListener('click', function (e) { if (ready) return count(); e.preventDefault(); waiting = a; }); });
   }
 
   // iPhone 装不了；在 Facebook、Instagram 里面打开的网页多半下载不了，先说
