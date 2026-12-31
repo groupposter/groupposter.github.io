@@ -1,14 +1,14 @@
 {
-  "code": 62,
+  "code": 63,
   "name": "1.0",
-  "file": "PostDing-62.apk",
-  "size": 563052,
-  "sha256": "bc395bb2b5b3051c8f49f7f5271f9fded0aec90dae726549083cebe0f55e607d",
+  "file": "PostDing-63.apk",
+  "size": 567148,
+  "sha256": "6007e07863ab222fa9966a86184af0e6dfe3f197a8ca44eac21681f60abb87f3",
   "notes": [
     "买卖群也可以发了，会自己转去「讨论」页",
     "重新登录 Facebook 后，后台先停 30 分钟，可以按「恢复」",
     "自动删除隔开来删，每篇隔 2 到 3 分钟",
-    "等审核的帖子，可以选「不再去看」",
+    "等审核的帖子，可以停止检查有没有批准，也可以只停一个群",
     "换了 Facebook 帐号，记录和统计分开算",
     "设置里可以看「使用条款」"
   ],
@@ -16,7 +16,7 @@
     "You can now post to buy and sell groups. PostDing switches to the Discussion tab for you",
     "After you log back in to Facebook, background work pauses for 30 minutes. Tap \"Resume\" to skip the wait",
     "Automatic deletion is now spaced out, 2 to 3 minutes between posts",
-    "You can stop checking posts that are waiting for approval",
+    "You can stop checking for approval, for all groups or just one",
     "If you switch Facebook accounts, history and stats are kept separate",
     "You can read the \"Terms of use\" in Settings"
   ],
@@ -24,7 +24,7 @@
     "Kini boleh hantar ke kumpulan jual beli. PostDing beralih ke tab Perbincangan untuk anda",
     "Selepas anda log masuk semula ke Facebook, kerja latar belakang dijeda 30 minit. Tekan \"Sambung\" untuk terus",
     "Pemadaman automatik kini berselang 2 hingga 3 minit bagi setiap siaran",
-    "Anda boleh berhenti menyemak siaran yang menunggu kelulusan",
+    "Anda boleh henti semak kelulusan, untuk semua kumpulan atau satu sahaja",
     "Jika anda tukar akaun Facebook, rekod dan statistik diasingkan",
     "Anda boleh baca \"Terma penggunaan\" di Tetapan"
   ]
