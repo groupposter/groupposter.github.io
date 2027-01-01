@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://postding.com/zh/guides/","name":"PostDing 教程：Facebook 群组发帖","description":"一步一步教你在 Facebook 群组发帖：怎样一次发到很多群组、怎样避免账号被限制等等。","inLanguage":"zh-CN","url":"https://postding.com/zh/guides/","publisher":{"@id":"https://postding.com/#org"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://postding.com/zh/guides/facebook-group-post-pending/","name":"Facebook 群组帖子一直待审核、被拒绝怎么办"},{"@type":"ListItem","position":2,"url":"https://postding.com/zh/guides/post-to-multiple-facebook-groups/","name":"怎样一次发帖到多个 Facebook 群组"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PostDing","item":"https://postding.com/zh/"},{"@type":"ListItem","position":2,"name":"教程"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://postding.com/zh/guides/","name":"PostDing 教程：Facebook 群组发帖","description":"一步一步教你在 Facebook 群组发帖：怎样一次发到很多群组、怎样避免账号被限制等等。","inLanguage":"zh-CN","url":"https://postding.com/zh/guides/","publisher":{"@id":"https://postding.com/#org"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://postding.com/zh/guides/facebook-group-post-pending/","name":"Facebook 群组帖子一直待审核、被拒绝怎么办"},{"@type":"ListItem","position":2,"url":"https://postding.com/zh/guides/post-to-multiple-facebook-groups/","name":"怎样一次发帖到多个 Facebook 群组"},{"@type":"ListItem","position":3,"url":"https://postding.com/zh/guides/post-to-multiple-facebook-groups-android/","name":"用安卓手机一次发到多个 Facebook 群组"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PostDing","item":"https://postding.com/zh/"},{"@type":"ListItem","position":2,"name":"教程"}]}]}
 </script>
 <style>
   /* 教程页样式。改这里，再跑 node _dev/build-site.mjs */
@@ -120,6 +120,10 @@
   .steps > li::after { content: ""; position: absolute; left: 22px; top: 52px; bottom: 8px; width: 2px; background: var(--line); }
   .steps > li:last-child::after { display: none; }
   .steps p { margin: 0 0 16px; }
+  /* 手机版教程：字在左边，手机画面在右边 */
+  .steps.phone > li:has(img) { display: grid; grid-template-columns: 1fr 236px; column-gap: 36px; align-content: start; }
+  .steps.phone > li:has(img) > * { grid-column: 1; }
+  .steps.phone > li > img { grid-column: 2; grid-row: 1 / 9; width: 236px; border: 6px solid var(--ink); border-radius: 30px; box-shadow: 0 24px 50px -26px rgba(10,20,80,.5); }
   figure { margin: 4px 0 0; }
   figure img { border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 16px 40px -22px rgba(10,20,80,.4); background: #F3F5FC; }
   figcaption { font-size: 14px; color: var(--sub); margin-top: 10px; }
@@ -180,6 +184,8 @@
     .steps > li { padding-left: 0; }
     .steps > li::before { position: static; margin-bottom: 12px; }
     .steps > li::after { display: none; }
+    .steps.phone > li:has(img) { display: block; }
+    .steps.phone > li > img { width: min(280px, 82%); margin: 20px auto 0; }
     .ways { font-size: 14.5px; }
     .ways th, .ways td { padding: 10px; }
     .cta { padding: 32px 24px; }
@@ -215,6 +221,7 @@
   <ul class="cards">
     <li><a href="/zh/guides/facebook-group-post-pending/"><h2>Facebook 群组帖子一直待审核、被拒绝怎么办</h2><p>帖子发了却一直没出现？先看它在待审核、已拒绝还是已移除，再照这里的办法处理。</p><span>约 6 分钟读完</span></a></li>
     <li><a href="/zh/guides/post-to-multiple-facebook-groups/"><h2>怎样一次发帖到多个 Facebook 群组</h2><p>Facebook 没有这个按钮，群组 API 也关掉了。这里一步一步教你现在还行得通的办法。</p><span>约 6 分钟读完</span></a></li>
+    <li><a href="/zh/guides/post-to-multiple-facebook-groups-android/"><h2>用安卓手机一次发到多个 Facebook 群组</h2><p>不用电脑。帖子写一次，勾好群，手机一个个帮你发。有一分钟的影片。</p><span>约 4 分钟读完</span></a></li>
   </ul>
 
   <section class="cta">

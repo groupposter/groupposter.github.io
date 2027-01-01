@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://postding.com/guides/","name":"PostDing Guides: Posting in Facebook Groups","description":"Step-by-step guides for posting in Facebook groups: how to post in many groups at once, avoid getting limited, and more.","inLanguage":"en","url":"https://postding.com/guides/","publisher":{"@id":"https://postding.com/#org"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://postding.com/guides/facebook-group-post-pending/","name":"Facebook group post pending or declined: what to do"},{"@type":"ListItem","position":2,"url":"https://postding.com/guides/post-to-multiple-facebook-groups/","name":"How to post in multiple Facebook groups at once"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PostDing","item":"https://postding.com/"},{"@type":"ListItem","position":2,"name":"Guides"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://postding.com/guides/","name":"PostDing Guides: Posting in Facebook Groups","description":"Step-by-step guides for posting in Facebook groups: how to post in many groups at once, avoid getting limited, and more.","inLanguage":"en","url":"https://postding.com/guides/","publisher":{"@id":"https://postding.com/#org"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://postding.com/guides/facebook-group-post-pending/","name":"Facebook group post pending or declined: what to do"},{"@type":"ListItem","position":2,"url":"https://postding.com/guides/post-to-multiple-facebook-groups/","name":"How to post in multiple Facebook groups at once"},{"@type":"ListItem","position":3,"url":"https://postding.com/guides/post-to-multiple-facebook-groups-android/","name":"How to post to multiple Facebook groups from your Android phone"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PostDing","item":"https://postding.com/"},{"@type":"ListItem","position":2,"name":"Guides"}]}]}
 </script>
 <style>
   /* 教程页样式。改这里，再跑 node _dev/build-site.mjs */
@@ -120,6 +120,10 @@
   .steps > li::after { content: ""; position: absolute; left: 22px; top: 52px; bottom: 8px; width: 2px; background: var(--line); }
   .steps > li:last-child::after { display: none; }
   .steps p { margin: 0 0 16px; }
+  /* 手机版教程：字在左边，手机画面在右边 */
+  .steps.phone > li:has(img) { display: grid; grid-template-columns: 1fr 236px; column-gap: 36px; align-content: start; }
+  .steps.phone > li:has(img) > * { grid-column: 1; }
+  .steps.phone > li > img { grid-column: 2; grid-row: 1 / 9; width: 236px; border: 6px solid var(--ink); border-radius: 30px; box-shadow: 0 24px 50px -26px rgba(10,20,80,.5); }
   figure { margin: 4px 0 0; }
   figure img { border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 16px 40px -22px rgba(10,20,80,.4); background: #F3F5FC; }
   figcaption { font-size: 14px; color: var(--sub); margin-top: 10px; }
@@ -180,6 +184,8 @@
     .steps > li { padding-left: 0; }
     .steps > li::before { position: static; margin-bottom: 12px; }
     .steps > li::after { display: none; }
+    .steps.phone > li:has(img) { display: block; }
+    .steps.phone > li > img { width: min(280px, 82%); margin: 20px auto 0; }
     .ways { font-size: 14.5px; }
     .ways th, .ways td { padding: 10px; }
     .cta { padding: 32px 24px; }
@@ -215,6 +221,7 @@
   <ul class="cards">
     <li><a href="/guides/facebook-group-post-pending/"><h2>Facebook group post pending or declined: what to do</h2><p>Posted but it never showed up? Check whether it's pending, declined or removed, then follow these steps.</p><span>6 min read</span></a></li>
     <li><a href="/guides/post-to-multiple-facebook-groups/"><h2>How to post in multiple Facebook groups at once</h2><p>Facebook has no button for it, and the Groups API is gone. Here is the way that still works, step by step.</p><span>6 min read</span></a></li>
+    <li><a href="/guides/post-to-multiple-facebook-groups-android/"><h2>How to post to multiple Facebook groups from your Android phone</h2><p>No computer needed. Write once, tick your groups, and your phone posts to them one by one. With a one-minute video.</p><span>4 min read</span></a></li>
   </ul>
 
   <section class="cta">

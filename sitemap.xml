@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://postding.com/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://postding.com/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://postding.com/zh/"/>
     <xhtml:link rel="alternate" hreflang="ms" href="https://postding.com/ms/"/>
@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://postding.com/zh/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://postding.com/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://postding.com/zh/"/>
     <xhtml:link rel="alternate" hreflang="ms" href="https://postding.com/ms/"/>
@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://postding.com/ms/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://postding.com/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://postding.com/zh/"/>
     <xhtml:link rel="alternate" hreflang="ms" href="https://postding.com/ms/"/>
@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://postding.com/app/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://postding.com/app/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://postding.com/zh/app/"/>
     <xhtml:link rel="alternate" hreflang="ms" href="https://postding.com/ms/app/"/>
@@ -34,7 +34,7 @@
   </url>
   <url>
     <loc>https://postding.com/zh/app/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://postding.com/app/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://postding.com/zh/app/"/>
     <xhtml:link rel="alternate" hreflang="ms" href="https://postding.com/ms/app/"/>
@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://postding.com/ms/app/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://postding.com/app/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://postding.com/zh/app/"/>
     <xhtml:link rel="alternate" hreflang="ms" href="https://postding.com/ms/app/"/>
@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://postding.com/guides/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://postding.com/guides/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://postding.com/zh/guides/"/>
     <xhtml:link rel="alternate" hreflang="ms" href="https://postding.com/ms/guides/"/>
@@ -58,7 +58,7 @@
   </url>
   <url>
     <loc>https://postding.com/zh/guides/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://postding.com/guides/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://postding.com/zh/guides/"/>
     <xhtml:link rel="alternate" hreflang="ms" href="https://postding.com/ms/guides/"/>
@@ -66,7 +66,7 @@
   </url>
   <url>
     <loc>https://postding.com/ms/guides/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://postding.com/guides/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://postding.com/zh/guides/"/>
     <xhtml:link rel="alternate" hreflang="ms" href="https://postding.com/ms/guides/"/>
@@ -120,7 +120,31 @@
     <xhtml:link rel="alternate" hreflang="ms" href="https://postding.com/ms/guides/post-to-multiple-facebook-groups/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://postding.com/guides/post-to-multiple-facebook-groups/"/>
   </url>
-  <url><loc>https://postding.com/support.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://postding.com/terms.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://postding.com/privacy.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url>
+    <loc>https://postding.com/guides/post-to-multiple-facebook-groups-android/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postding.com/guides/post-to-multiple-facebook-groups-android/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://postding.com/zh/guides/post-to-multiple-facebook-groups-android/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://postding.com/ms/guides/post-to-multiple-facebook-groups-android/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://postding.com/guides/post-to-multiple-facebook-groups-android/"/>
+  </url>
+  <url>
+    <loc>https://postding.com/zh/guides/post-to-multiple-facebook-groups-android/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postding.com/guides/post-to-multiple-facebook-groups-android/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://postding.com/zh/guides/post-to-multiple-facebook-groups-android/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://postding.com/ms/guides/post-to-multiple-facebook-groups-android/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://postding.com/guides/post-to-multiple-facebook-groups-android/"/>
+  </url>
+  <url>
+    <loc>https://postding.com/ms/guides/post-to-multiple-facebook-groups-android/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postding.com/guides/post-to-multiple-facebook-groups-android/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://postding.com/zh/guides/post-to-multiple-facebook-groups-android/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://postding.com/ms/guides/post-to-multiple-facebook-groups-android/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://postding.com/guides/post-to-multiple-facebook-groups-android/"/>
+  </url>
+  <url><loc>https://postding.com/support.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://postding.com/terms.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://postding.com/privacy.html</loc><lastmod>2027-01-01</lastmod></url>
 </urlset>

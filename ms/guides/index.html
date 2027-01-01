@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://postding.com/ms/guides/","name":"Panduan PostDing: Menghantar Siaran ke Kumpulan Facebook","description":"Panduan langkah demi langkah untuk menghantar siaran ke kumpulan Facebook: cara hantar ke banyak kumpulan sekali gus, elak akaun disekat dan banyak lagi.","inLanguage":"ms","url":"https://postding.com/ms/guides/","publisher":{"@id":"https://postding.com/#org"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://postding.com/ms/guides/facebook-group-post-pending/","name":"Siaran kumpulan Facebook menunggu kelulusan atau ditolak: apa perlu buat"},{"@type":"ListItem","position":2,"url":"https://postding.com/ms/guides/post-to-multiple-facebook-groups/","name":"Cara hantar siaran ke banyak kumpulan Facebook sekali gus"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PostDing","item":"https://postding.com/ms/"},{"@type":"ListItem","position":2,"name":"Panduan"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://postding.com/ms/guides/","name":"Panduan PostDing: Menghantar Siaran ke Kumpulan Facebook","description":"Panduan langkah demi langkah untuk menghantar siaran ke kumpulan Facebook: cara hantar ke banyak kumpulan sekali gus, elak akaun disekat dan banyak lagi.","inLanguage":"ms","url":"https://postding.com/ms/guides/","publisher":{"@id":"https://postding.com/#org"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://postding.com/ms/guides/facebook-group-post-pending/","name":"Siaran kumpulan Facebook menunggu kelulusan atau ditolak: apa perlu buat"},{"@type":"ListItem","position":2,"url":"https://postding.com/ms/guides/post-to-multiple-facebook-groups/","name":"Cara hantar siaran ke banyak kumpulan Facebook sekali gus"},{"@type":"ListItem","position":3,"url":"https://postding.com/ms/guides/post-to-multiple-facebook-groups-android/","name":"Cara hantar siaran ke banyak kumpulan Facebook guna telefon Android"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PostDing","item":"https://postding.com/ms/"},{"@type":"ListItem","position":2,"name":"Panduan"}]}]}
 </script>
 <style>
   /* 教程页样式。改这里，再跑 node _dev/build-site.mjs */
@@ -120,6 +120,10 @@
   .steps > li::after { content: ""; position: absolute; left: 22px; top: 52px; bottom: 8px; width: 2px; background: var(--line); }
   .steps > li:last-child::after { display: none; }
   .steps p { margin: 0 0 16px; }
+  /* 手机版教程：字在左边，手机画面在右边 */
+  .steps.phone > li:has(img) { display: grid; grid-template-columns: 1fr 236px; column-gap: 36px; align-content: start; }
+  .steps.phone > li:has(img) > * { grid-column: 1; }
+  .steps.phone > li > img { grid-column: 2; grid-row: 1 / 9; width: 236px; border: 6px solid var(--ink); border-radius: 30px; box-shadow: 0 24px 50px -26px rgba(10,20,80,.5); }
   figure { margin: 4px 0 0; }
   figure img { border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 16px 40px -22px rgba(10,20,80,.4); background: #F3F5FC; }
   figcaption { font-size: 14px; color: var(--sub); margin-top: 10px; }
@@ -180,6 +184,8 @@
     .steps > li { padding-left: 0; }
     .steps > li::before { position: static; margin-bottom: 12px; }
     .steps > li::after { display: none; }
+    .steps.phone > li:has(img) { display: block; }
+    .steps.phone > li > img { width: min(280px, 82%); margin: 20px auto 0; }
     .ways { font-size: 14.5px; }
     .ways th, .ways td { padding: 10px; }
     .cta { padding: 32px 24px; }
@@ -215,6 +221,7 @@
   <ul class="cards">
     <li><a href="/ms/guides/facebook-group-post-pending/"><h2>Siaran kumpulan Facebook menunggu kelulusan atau ditolak: apa perlu buat</h2><p>Sudah hantar tetapi siaran tak muncul? Semak sama ada ia menunggu, ditolak atau dipadam, kemudian ikut langkah ini.</p><span>6 minit bacaan</span></a></li>
     <li><a href="/ms/guides/post-to-multiple-facebook-groups/"><h2>Cara hantar siaran ke banyak kumpulan Facebook sekali gus</h2><p>Facebook tiada butang untuknya dan API Kumpulan sudah ditutup. Ini cara yang masih berfungsi, langkah demi langkah.</p><span>6 minit bacaan</span></a></li>
+    <li><a href="/ms/guides/post-to-multiple-facebook-groups-android/"><h2>Cara hantar siaran ke banyak kumpulan Facebook guna telefon Android</h2><p>Tanpa komputer. Tulis sekali, tanda kumpulan, dan telefon anda hantar satu demi satu. Ada video satu minit.</p><span>4 minit bacaan</span></a></li>
   </ul>
 
   <section class="cta">
