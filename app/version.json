@@ -5,24 +5,18 @@
   "size": 583529,
   "sha256": "15796a5cb5d81c9ea406b92ef0315f5a4927d121c5e82135f4b7cbf5d9cdafa0",
   "notes": [
-    "找群组以后，看得到每个群的照片",
-    "照片和视频可以点开看，记录里的也可以",
-    "「再用一次」会把照片和视频也带回来",
-    "写帖子时按右上角的书签，可以存下现在写的",
-    "记录里点进一篇，一打开就看到每个群的结果"
+    "找群组后，看得到每个群的照片",
+    "照片和视频可以点开看",
+    "帖子写到一半，按右上角的书签就能存起来"
   ],
   "notes_en": [
     "See each group's photo after finding your groups",
-    "Tap photos and videos to view them, in Activity too",
-    "“Use again” now brings back the photos and videos",
-    "Tap the bookmark at the top right while writing to save your post",
-    "Open a post in Activity and see the result for each group right away"
+    "Tap photos and videos to view them",
+    "Halfway through a post? Tap the bookmark at the top right to save it"
   ],
   "notes_ms": [
     "Lihat gambar setiap kumpulan selepas mencari kumpulan anda",
-    "Ketik gambar dan video untuk melihatnya, dalam Aktiviti juga",
-    "“Guna lagi” kini membawa balik gambar dan video",
-    "Ketik penanda di atas kanan semasa menulis untuk menyimpan siaran",
-    "Buka satu siaran dalam Aktiviti dan terus lihat hasil setiap kumpulan"
+    "Ketik gambar dan video untuk melihatnya",
+    "Siaran belum siap? Ketik penanda di atas kanan untuk menyimpannya"
   ]
 }
