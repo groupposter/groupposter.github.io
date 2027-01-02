@@ -1,37 +1,28 @@
 {
-  "code": 65,
+  "code": 68,
   "name": "1.0",
-  "file": "PostDing-65.apk",
-  "size": 567148,
-  "sha256": "8da604b5bcfbbd9deb73759c434414d6bd88e0d6c5d61a17eef53251804dab27",
+  "file": "PostDing-68.apk",
+  "size": 583529,
+  "sha256": "15796a5cb5d81c9ea406b92ef0315f5a4927d121c5e82135f4b7cbf5d9cdafa0",
   "notes": [
-    "可以给 PostDing 打分，写一句哪里好用、哪里要改",
-    "修好「清理旧帖」：一次删 3 篇以上不会再停住",
-    "买卖群也可以发了，会自己转去「讨论」页",
-    "重新登录 Facebook 后，后台先停 30 分钟，可以按「恢复」",
-    "自动删除隔开来删，每篇隔 2 到 3 分钟",
-    "等审核的帖子，可以停止检查有没有批准，也可以只停一个群",
-    "换了 Facebook 帐号，记录和统计分开算",
-    "设置里可以看「使用条款」"
+    "找群组以后，看得到每个群的照片",
+    "照片和视频可以点开看，记录里的也可以",
+    "「再用一次」会把照片和视频也带回来",
+    "写帖子时按右上角的书签，可以存下现在写的",
+    "记录里点进一篇，一打开就看到每个群的结果"
   ],
   "notes_en": [
-    "You can now rate PostDing and tell us what works or what to fix",
-    "Fixed cleaning up old posts: deleting 3 or more at once no longer gets stuck",
-    "You can now post to buy and sell groups. PostDing switches to the Discussion tab for you",
-    "After you log back in to Facebook, background work pauses for 30 minutes. Tap \"Resume\" to skip the wait",
-    "Automatic deletion is now spaced out, 2 to 3 minutes between posts",
-    "You can stop checking for approval, for all groups or just one",
-    "If you switch Facebook accounts, history and stats are kept separate",
-    "You can read the \"Terms of use\" in Settings"
+    "See each group's photo after finding your groups",
+    "Tap photos and videos to view them, in Activity too",
+    "“Use again” now brings back the photos and videos",
+    "Tap the bookmark at the top right while writing to save your post",
+    "Open a post in Activity and see the result for each group right away"
   ],
   "notes_ms": [
-    "Kini anda boleh menilai PostDing dan beritahu kami apa yang bagus atau perlu dibaiki",
-    "Dibaiki: memadam 3 siaran lama atau lebih sekali gus tidak lagi tersekat",
-    "Kini boleh hantar ke kumpulan jual beli. PostDing beralih ke tab Perbincangan untuk anda",
-    "Selepas anda log masuk semula ke Facebook, kerja latar belakang dijeda 30 minit. Tekan \"Sambung\" untuk terus",
-    "Pemadaman automatik kini berselang 2 hingga 3 minit bagi setiap siaran",
-    "Anda boleh henti semak kelulusan, untuk semua kumpulan atau satu sahaja",
-    "Jika anda tukar akaun Facebook, rekod dan statistik diasingkan",
-    "Anda boleh baca \"Terma penggunaan\" di Tetapan"
+    "Lihat gambar setiap kumpulan selepas mencari kumpulan anda",
+    "Ketik gambar dan video untuk melihatnya, dalam Aktiviti juga",
+    "“Guna lagi” kini membawa balik gambar dan video",
+    "Ketik penanda di atas kanan semasa menulis untuk menyimpan siaran",
+    "Buka satu siaran dalam Aktiviti dan terus lihat hasil setiap kumpulan"
   ]
 }
