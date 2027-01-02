@@ -33,7 +33,7 @@
 <p>你用的是安卓手机版的话，请看下面的<a href="#zh-app">手机版</a>那一节。</p>
 
 <h2>一句话总结</h2>
-<p>你的数据只保存在你自己的电脑上。开发者收不到你的群组、帖子、图片、视频、日志或账号信息，也不做任何使用统计或追踪（"发帖统计"页面只在你自己的电脑上算）。例外只有两个：你自己按"意见反馈"的"发送"时，开发者会收到你写的内容；你自己登记早期用户时，开发者会收到你留的邮箱。</p>
+<p>你的数据只保存在你自己的电脑上。开发者收不到你的群组、帖子、图片、视频、日志或账号信息，也不做任何使用统计或追踪（"发帖统计"页面只在你自己的电脑上算）。例外只有三个：你自己按"意见反馈"的"发送"时，开发者会收到你写的内容；你自己登记早期用户时，开发者会收到你留的邮箱；删掉扩展后，你在打开的网页上自己点了原因时，开发者会收到那个原因。</p>
 
 <h2>扩展保存的数据</h2>
 <p>以下数据保存在你电脑上 Chrome 的扩展本地存储（chrome.storage.local；视频放在扩展自己的 IndexedDB 里）里，只供扩展自己使用：</p>
@@ -75,6 +75,7 @@
   <li><strong>广告和外部链接</strong>：控制面板里的广告和"请作者喝杯咖啡"等链接，只有在你点击时才会打开第三方网站。那些网站有各自的隐私政策。部分广告是推广链接（会标明"推广链接"），通过它购买时，开发者可能获得佣金。</li>
   <li><strong>意见反馈</strong>：只有你在"意见反馈"里按"发送"时，扩展才会把你写的内容、你选填的联系方式，以及你选择附上的问题报告（扩展版本、设置、群组和帖子列表的数量、最近的运行记录，记录里可能有群组名称和 Facebook 账号名字）发送到开发者的 Google Apps Script，再转寄到开发者的邮箱 grouppostersupport@gmail.com。这些只用来回复你和改进扩展，不会出售或分享给别人。</li>
   <li><strong>登记早期用户</strong>：只有你自己在控制面板里填上邮箱、按"登记"时，扩展才会把你的邮箱、第一次安装的日期、扩展版本、界面语言和上面说的安装编号发送到开发者的 Google Apps Script，记进开发者自己的 Google 表格。这些只用来在专业版推出时把早期用户的优惠码寄给你，不会出售或分享给别人，也不会拿去发广告。不登记也可以正常使用扩展的全部功能。</li>
+  <li><strong>删掉扩展时</strong>：Chrome 会打开 postding.com 的一页，问你为什么不用了，网址里带着扩展版本。只有你点了原因，网页才会把这个原因、你写的话（可以不写）、扩展版本、网页的语言和一个随机编号发送到开发者的 Google Apps Script。编号每次打开网页都会换，只用来把原因和你写的话放在一起。请不要在里面写个人资料。你也可以直接关掉网页。</li>
   <li>除此之外，扩展不会把数据发送到任何地方。</li>
 </ul>
 
@@ -131,7 +132,7 @@
 <p>If you use the Android app, see the <a href="#en-app">Phone app</a> section below.</p>
 
 <h2>In short</h2>
-<p>Your data stays on your own computer. The developer never receives your groups, posts, images, videos, logs or account details, and the extension does no analytics or tracking (the Post stats page is worked out only on your own computer). There are only two exceptions: when you press "Send" in Feedback, the developer receives what you wrote; and when you register as an early user, the developer receives the email address you enter.</p>
+<p>Your data stays on your own computer. The developer never receives your groups, posts, images, videos, logs or account details, and the extension does no analytics or tracking (the Post stats page is worked out only on your own computer). There are only three exceptions: when you press "Send" in Feedback, the developer receives what you wrote; when you register as an early user, the developer receives the email address you enter; and when you pick a reason on the page that opens after you remove the extension, the developer receives that reason.</p>
 
 <h2>Data the extension stores</h2>
 <p>The following is kept in Chrome's local extension storage (chrome.storage.local; videos are kept in the extension's own IndexedDB) on your computer and used only by the extension:</p>
@@ -173,6 +174,7 @@
   <li><strong>Ads and outside links</strong>: ads and links such as "Buy the author a coffee" in the dashboard open third-party websites only when you click them. Those sites have their own privacy policies. Some ads are affiliate links and are labelled as such; the developer may earn a commission if you buy through them.</li>
   <li><strong>Feedback</strong>: only when you press "Send" in Feedback, the extension sends what you wrote, the contact details you chose to give, and the problem report if you chose to attach it (extension version, settings, number of groups and post lists, and recent activity, which may include group names and Facebook account names) to the developer's Google Apps Script, which forwards it to the developer's mailbox grouppostersupport@gmail.com. It is used only to reply to you and improve the extension, and is never sold or shared.</li>
   <li><strong>Early user registration</strong>: only when you enter your email in the dashboard and press "Register", the extension sends your email, the date you first installed it, the extension version, the interface language and the install ID mentioned above to the developer's Google Apps Script, which records them in the developer's own Google Sheet. They are used only to send you your early-user coupon code when Pro launches, and are never sold, shared or used for advertising. You can use every feature of the extension without registering.</li>
+  <li><strong>When you remove the extension</strong>: Chrome opens a page on postding.com that asks why you left, with the extension version in the page address. Only if you pick a reason, that page sends the reason, anything you write, the extension version, the page's language and a random number to the developer's Google Apps Script. The number is new each time the page opens and is only used to keep the reason and your message together. Please don't write personal details there. You can also just close the page.</li>
   <li>Apart from this, the extension sends no data anywhere.</li>
 </ul>
 
